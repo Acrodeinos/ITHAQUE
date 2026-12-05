@@ -235,6 +235,7 @@ require("./hotte.js")(maille,mm,K);
 require("./animaux.js")(maille,mm);
 require("./deco.js")(ajoute,maille,mm,K);
 require("./salon.js")(ajoute,K,maille,mm);
+require("./meubletv.js")(ajoute,K);
 require("./electricite.js")(ajoute,K);
 const BUREAU=require("./bureau.js")(ajoute,K);
 // Cuisine Schmidt (cuisine.js) : angle de référence A = angle sud-ouest du séjour (pt PDF 346 ; 145,3)
