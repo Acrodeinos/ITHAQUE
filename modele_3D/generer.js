@@ -140,6 +140,17 @@ for(const[id,nom,r,mat]of[["SE2","Seuil chambre 2",R(278.6,533.8,308.7,535.7),"c
 // du dessus du bac (12 cm) jusqu'au haut du mur ; petit retour au sol à droite du bac
 ajoute("FM1","Carrelage mural douche","Sanitaires","carrelage mural",R(195.2,530-10/K,269.2,530),120,H,"grès mural Uniq Purest Black");
 ajoute("FM2","Carrelage mural douche - retour","Sanitaires","carrelage mural",R(268.1,530-10/K,269.2,530),0,120,"grès mural Uniq Purest Black");
+// Lit 140 x 190 de la chambre 1, emprise relevée sur le plan A3, tête contre la cloison côté circulation
+// (hauteurs et finitions supposées)
+{let n=0;const lit=(nom,x0,y0,x1,y1,z0,z1,mat)=>ajoute("LIT"+(++n),nom,"Mobilier","lit",R(x0,y0,x1,y1),z0,z1,mat);
+ lit("Lit - tête",321.3,545,322.2,597.9,0,1000,"lit tissu");
+ for(const x of[323,390.5])for(const y of[546,595.1])lit("Lit - pied",x,y,x+1.8,y+1.8,0,100,"bois");
+ lit("Lit - sommier",322.2,545,393.1,597.9,100,300,"lit tissu");
+ lit("Lit - matelas",322.2,545.3,392.9,597.6,300,520,"matelas");
+ lit("Lit - oreiller",323.6,547.3,339.5,569.2,520,650,"oreiller");
+ lit("Lit - oreiller",323.6,573.7,339.5,595.6,520,650,"oreiller");
+ lit("Lit - couette",343.5,545,393.1,597.9,520,570,"couette");
+ lit("Lit - plaid",374,545,386,597.9,570,590,"plaid");}
 // Jardin privatif du logement 02 (zones vertes du plan A3), supposé plat au niveau 0
 const jardin=[
  ["J01","Jardin privatif","jardin",[[156.2,658.1],[156.3,772.3],[817,771.9],[804.5,669.5],[821.4,625.1],[867.2,535.6],[903.5,484.8],[954.5,389.6],[982.7,306.6],[987.4,274.1],[984.2,208.7],[685.2,150.8],[685.2,153.7],[653.5,251.1],[609.3,386.6],[616.5,389],[598.4,444.5],[591.2,442.2],[520.9,658.1]],"pelouse"],
@@ -159,7 +170,7 @@ for(const k of require("./cuisine.js")()){const x=u=>346+u/K,y=v=>145.3+v/K;
 const rooms=pieces.map(([id,nom,lue,p])=>{const c=ccw(p.map(mm));return{id,nom,contour:c,surface_lue_m2:lue,surface_modele_m2:+(area(c)/1e6).toFixed(2)}});
 for(const r of rooms)objets.push({id:r.id,nom:r.nom,balise:r.id=="S6"?"Terrasse":r.id=="S7"?"Garage":"Pièces",type:"pièce",base:r.contour,z0:4,z1:4,mat:r.id=="S6"?"terrasse":r.id=="S7"?"solgarage":["S3","S4","S5"].includes(r.id)?"carrelage Novastone gris clair":"parquet Solorovere Loft"});
 for(const o of objets)o.tri=o.z0==o.z1?earcut(o.base).map(t=>t.map(i=>[...o.base[i],o.z1])):prisme(o.base,o.z0,o.z1);
-const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.97,0.97,0.96],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"riviere":[0.36,0.60,0.74],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"terrasse":[0.78,0.80,0.80],"solgarage":[0.70,0.68,0.65],"portegarage":[0.30,0.22,0.20],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
+const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.97,0.97,0.96],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"riviere":[0.36,0.60,0.74],"lit tissu":[0.56,0.53,0.49],"matelas":[0.95,0.94,0.91],"oreiller":[0.99,0.98,0.96],"couette":[0.82,0.78,0.72],"plaid":[0.38,0.38,0.40],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"terrasse":[0.78,0.80,0.80],"solgarage":[0.70,0.68,0.65],"portegarage":[0.30,0.22,0.20],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
 // Textures fabriquées d'après les photos du dossier carrelage (taille réelle du motif en mm, origine du calepinage)
 const TEX={"carrelage Novastone gris clair":{f:"textures/novastone_gris_clair_60x60.jpg",w:2400,h:2400,o:mm([346,145.3]),produit:"60x60 Novastone White (gris clair), code W03915"},
  "parquet Solorovere Loft":{f:"textures/parquet_solorovere_loft_20x120.jpg",w:3200,h:3600,o:mm([170.6,645.2]),produit:"20x120 Solorovere Loft rectifié « Compiègne »"},
@@ -283,6 +294,7 @@ fs.mkdirSync(path.join(OUT,"github"),{recursive:true});
 W("github/index.html",page(TK.map(k=>TEX[k].f),"Visite 3D de l'appartement",n=>n.replace(" G7","")));}
 
 // Contrôles
+{const l=objets.filter(o=>o.type=="lit").flatMap(o=>o.base),X=l.map(p=>p[0]),Y=l.map(p=>p[1]);console.log("Lit chambre 1 :",((Math.max(...X)-Math.min(...X))/1000).toFixed(2),"x",((Math.max(...Y)-Math.min(...Y))/1000).toFixed(2),"m")}
 console.log("Cours d'eau : largeur",LARGEUR_EAU,"mm, surface",(Math.abs(area(objets.find(o=>o.id=="EAU1").base))/1e6).toFixed(1),"m2");
 console.log("Mur de douche : largeur",((269.2-195.2)*K/1000).toFixed(3),"m, surface",(((269.2-195.2)*K*(H-120)+1.1*K*120)/1e6).toFixed(2),"m2");
 for(const k of TK.filter(k=>!TEX[k].mur))console.log(k,":",objets.filter(o=>o.mat==k).reduce((t,o)=>t+Math.abs(area(o.base)),0).toFixed(0)/1e6,"m2");
