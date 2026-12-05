@@ -27,6 +27,29 @@ button.actif{background:#2563eb;border-color:#2563eb;color:#fff}
 <div id="joy" aria-label="Manette de déplacement"><div id="pouce"></div></div>
 <div id="barre" class="carte"><button id="b3">3D</button><button id="bp">Plan</button><button id="bv">Visite</button><button id="lb" class="actif">Pièces</button></div>
 <script>
+// décompression « deflate » (RFC 1951) des données de la page
+function gonfle(b64){
+ const s=atob(b64);let p=0,tampon=0,nb=0,o=new Uint8Array(1<<20),n=0;
+ const bits=k=>{while(nb<k){tampon|=s.charCodeAt(p++)<<nb;nb+=8}const v=tampon&((1<<k)-1);tampon>>>=k;nb-=k;return v};
+ const arbre=l=>{const c=new Array(16).fill(0),d=[0],t=[];for(const x of l)c[x]++;c[0]=0;for(let i=1;i<16;i++)d[i]=d[i-1]+c[i-1];l.forEach((x,i)=>{if(x)t[d[x]++]=i});return{c,t}};
+ const lire=a=>{let code=0,premier=0,i=0;for(let l=1;l<16;l++){code|=bits(1);const c=a.c[l];if(code-premier<c)return a.t[i+code-premier];i+=c;premier=(premier+c)<<1;code<<=1}throw new Error("données illisibles")};
+ const ecrire=x=>{if(n==o.length){const g=new Uint8Array(n*2);g.set(o);o=g}o[n++]=x};
+ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+ const DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+ for(let fin=0;!fin;){
+  fin=bits(1);const type=bits(2);
+  if(type==0){tampon=0;nb=0;const l=s.charCodeAt(p)|s.charCodeAt(p+1)<<8;p+=4;for(let i=0;i<l;i++)ecrire(s.charCodeAt(p++));continue}
+  let L,D;
+  if(type==1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);L=arbre(l);D=arbre(new Array(30).fill(5))}
+  else{const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,c=new Array(19).fill(0),l=[];
+   for(let i=0;i<nc;i++)c[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]]=bits(3);
+   const C=arbre(c);while(l.length<nl+nd){const x=lire(C);if(x<16)l.push(x);else{const v=x==16?l[l.length-1]:0;let r=x==16?3+bits(2):x==17?3+bits(3):11+bits(7);while(r--)l.push(v)}}
+   L=arbre(l.slice(0,nl));D=arbre(l.slice(nl))}
+  for(;;){const x=lire(L);if(x<256){ecrire(x);continue}if(x==256)break;
+   let l=LB[x-257]+bits(LE[x-257]);const y=lire(D),d=DB[y]+bits(DE[y]);while(l--)ecrire(o[n-d])}
+ }
+ return new TextDecoder().decode(o.subarray(0,n));
+}
 const D=/*DATA*/null;
 const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antialias:true});
 if(!gl)$("aide").textContent="Ce navigateur ne permet pas l'affichage 3D (WebGL).";
@@ -43,16 +66,18 @@ function decoupe(p){const idx=p.map((_,i)=>i),T=[],cr=(a,b,c)=>(b[0]-a[0])*(c[1]
   if(idx.some(j=>j!=a&&j!=b&&j!=c&&cr(p[a],p[b],p[j])>=-1e-6&&cr(p[b],p[c],p[j])>=-1e-6&&cr(p[c],p[a],p[j])>=-1e-6))continue;T.push([a,b,c]);idx.splice(i,1);fait=true;break}if(!fait)break}
  if(idx.length==3)T.push(idx.slice());return T}
 const ALPHA="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",entiers=s=>Array.from({length:s.length/2},(_,i)=>ALPHA.indexOf(s[2*i])*64+ALPHA.indexOf(s[2*i+1]));
-for(const o of D.o){if(o.m){const M={g:o.m.g,v:entiers(o.m.v)};o.t=entiers(o.m.i).flatMap(k=>[M.g[0]+10*M.v[3*k],M.g[1]+10*M.v[3*k+1],10*M.v[3*k+2]]);o.c=D.m[o.c];if(o.b)o.b=o.p;if(o.x!==undefined){const T=D.x[o.x];o.u=[];for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>o.t.slice(i+j,i+j+3)),a=q[1].map((x,k)=>x-q[0][k]),b=q[2].map((x,k)=>x-q[0][k]),N=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]].map(Math.abs),[h,v]=N[2]>=N[0]&&N[2]>=N[1]?[0,1]:N[1]>=N[0]?[0,2]:[1,2];for(const p of q)o.u.push(p[h]/T.w,-p[v]/T.h)}}continue}const b=[];for(let i=0;i<o.p.length;i+=2)b.push([o.p[i],o.p[i+1]]);const t=decoupe(b),tri=[],z1=o.z[o.z.length-1],z0=o.z[0];
+for(const o of D.o){if(o.m){const M={g:o.m.g,v:entiers(o.m.v)},s=o.m.s||10;o.t=entiers(o.m.i).flatMap(k=>[M.g[0]+s*M.v[3*k],M.g[1]+s*M.v[3*k+1],s*M.v[3*k+2]]);o.c=D.m[o.c];if(o.b)o.b=o.p;o.l=!!o.m.s;if(o.x!==undefined){const T=D.x[o.x];o.u=[];for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>o.t.slice(i+j,i+j+3)),a=q[1].map((x,k)=>x-q[0][k]),b=q[2].map((x,k)=>x-q[0][k]),N=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]].map(Math.abs),[h,v]=N[2]>=N[0]&&N[2]>=N[1]?[0,1]:N[1]>=N[0]?[0,2]:[1,2];for(const p of q)o.u.push(p[h]/T.w,-p[v]/T.h)}}continue}const b=[];for(let i=0;i<o.p.length;i+=2)b.push([o.p[i],o.p[i+1]]);const t=decoupe(b),tri=[],z1=o.z[o.z.length-1],z0=o.z[0];
  for(const[a,c,d]of t){tri.push([[...b[a],z1],[...b[c],z1],[...b[d],z1]]);if(o.z.length>1)tri.push([[...b[a],z0],[...b[d],z0],[...b[c],z0]])}
  if(o.z.length>1)b.forEach((p,i)=>{const s=b[(i+1)%b.length];tri.push([[...p,z0],[...s,z0],[...s,z1]],[[...p,z0],[...s,z1],[...p,z1]])});
  o.t=tri.flat(2).map(Math.round);o.c=D.m[o.c];if(o.b)o.b=o.p;
  if(o.x!==undefined){const T=D.x[o.x];o.u=tri.flatMap(f=>{const e=k=>Math.max(f[0][k],f[1][k],f[2][k])-Math.min(f[0][k],f[1][k],f[2][k]),en_y=T.mur&&e(1)>e(0);return f.flatMap(p=>T.mur?[(en_y?p[1]-(o.d??T.y):p[0]-(o.d??T.x))/T.w,-(p[2]-T.z)/T.h]:[(p[0]-T.o[0])/T.w,(p[1]-T.o[1])/T.h])})}}
 
 // ---- géométrie ----
-function mesh(list){const v=[],e=[];for(const o of list)for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);const d=Math.abs(n[0]*.352-n[1]*.553+n[2]*.755),k=o.pt?o.c.map(x=>x*(.88+.12*d)/(.66+.34*d)):o.c;q.forEach((p,s)=>v.push(...p,...n,...k,...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0])));
+function douceur(o){const S=new Map(),F=[];for(let i=0;i<o.t.length;i+=9){const t=o.t,u=[0,1,2].map(k=>t[i+3+k]-t[i+k]),w=[0,1,2].map(k=>t[i+6+k]-t[i+k]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1,f={n,u:n.map(x=>x/l)};F.push(f);for(let s=0;s<3;s++){const k=t.slice(i+3*s,i+3*s+3).join();(S.get(k)||S.set(k,[]).get(k)).push(f)}}
+ return(i,s)=>{const f=F[i/9],m=[0,0,0];for(const g of S.get(o.t.slice(i+3*s,i+3*s+3).join()))if(g.u[0]*f.u[0]+g.u[1]*f.u[1]+g.u[2]*f.u[2]>.45)for(let k=0;k<3;k++)m[k]+=g.n[k];const l=Math.hypot(...m)||1;return m.map(x=>x/l)}}
+function mesh(list){const v=[],e=[];for(const o of list){const lisse=o.l&&douceur(o);for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);const d=Math.abs(n[0]*.352-n[1]*.553+n[2]*.755),k=o.pt?o.c.map(x=>x*(.88+.12*d)/(.66+.34*d)):o.c;q.forEach((p,s)=>{const m=lisse?lisse(i,s):n,t=lisse?.9+.11*m[2]:1;v.push(...p,...m,...k.map(x=>x*t),...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0]))});
  const trait=o.c.map(x=>x*.52);
- for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(!o.m&&!(o.x!==undefined&&D.x[o.x].mur)&&d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))for(const[g,h]of o.f?raccords(o,a,b):[[a,b]])e.push(...g,0,0,1,...trait,0,0,...h,0,0,1,...trait,0,0)}}
+ for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(!o.m&&!(o.x!==undefined&&D.x[o.x].mur)&&d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))for(const[g,h]of o.f?raccords(o,a,b):[[a,b]])e.push(...g,0,0,1,...trait,0,0,...h,0,0,1,...trait,0,0)}}}
  return[v,e].map(d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return[b,d.length/11]})}
 // une arête n'est dessinée que si ses deux faces voisines font un angle franc (plus de 32°) : les arrondis restent lisses
 function diag(o,a,b){if(!o.E){o.E=new Map();for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>o.t.slice(i+j,i+j+3));const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;for(let s=0;s<3;s++){const k=[q[s].join(),q[(s+1)%3].join()].sort().join("|");(o.E.get(k)||o.E.set(k,[]).get(k)).push(n.map(x=>x/l))}}}

@@ -3,36 +3,76 @@
 //   2 places   : L 170 x H 74 x P 106 cm, dossier contre la façade qui sépare le séjour de la terrasse,
 //                extrémité à 3 cm de la gaine technique, côté chambre 1
 // Implantation d'après le croquis du propriétaire, recalée sur les murs du plan A3 (repère en points PDF).
-module.exports = function salon(ajoute, K) {
+module.exports = function salon(ajoute, K, maille, mm) {
   const CANAPES = [
     // centre (pt PDF), axe de la longueur u, axe "vers l'avant" f
     { id: "SA", nom: "Canapé 2,5 places", L: 2000, c: [436.54, 326.13], u: [0.9507, 0.3103], f: [-0.3103, 0.9507] },
     { id: "SB", nom: "Canapé 2 places", L: 1700, c: [476.77, 413.15], u: [-0.3099, 0.9508], f: [-0.9508, -0.3099] },
   ];
-  const P = 1060, H = 740, ACC = 250;          // profondeur, hauteur, largeur d'accoudoir (mm)
+  const P = 1060, ACC = 250;                   // profondeur, largeur d'accoudoir (mm) ; hauteur hors tout 74 cm
   for (const s of CANAPES) {
     let n = 0;
     const pt = (a, b) => [s.c[0] + (s.u[0] * a + s.f[0] * b) / K, s.c[1] + (s.u[1] * a + s.f[1] * b) / K];
     // a : le long du canapé ; b : du dossier (-P/2) vers l'avant (+P/2) ; z : hauteur
-    const bloc = (nom, a0, a1, b0, b1, z0, z1, mat) =>
-      ajoute(s.id + String(++n).padStart(2, "0"), s.nom + " - " + nom, "Mobilier", "canapé", [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)], z0, z1, mat);
+    const Q = (a, b, z) => [...mm(pt(a, b)), z];
+    const pose = (nom, tri, mat) => maille(s.id + String(++n).padStart(2, "0"), s.nom + " - " + nom, "canapé", tri, mat, "Mobilier", true);
+    const coussin = (nom, boite, r, mat, o) => pose(nom, galbe(boite, r, o || {}).map(t => t.map(p => Q(...p))), mat);
     const g = s.L / 2, p = P / 2;
-    // piétement métal fin
-    for (const a of [-g + 50, g - 90]) for (const b of [-p + 50, p - 90]) bloc("pied", a, a + 40, b, b + 40, 0, 150, "pied métal");
-    // accoudoirs larges, surpiqués en quatre carreaux
-    for (const a0 of [-g, g - ACC])
-      for (const [b0, b1] of [[-p, 0], [0, p]])
-        for (const [z0, z1] of [[150, 365], [365, 580]]) bloc("accoudoir", a0, a0 + ACC, b0, b1, z0, z1, "cuir taupe");
-    // deux places : socle (avec repose-pieds de relaxation replié), assise, dossier et têtière réglable
+    // piétement métal : quatre pieds ronds fuselés
+    for (const a of [-g + 90, g - 90]) for (const b of [-p + 90, p - 100]) pose("pied", fuseau(a, b, [[16, 0], [20, 8], [27, 175]]).map(t => t.map(q => Q(...q))), "pied métal");
+    // accoudoirs enveloppants aux angles très arrondis, avec les deux surpiqûres marquées en creux
+    for (const a0 of [-g, g - ACC]) coussin("accoudoir", [a0, a0 + ACC, -p, p - 6, 150, 578], 105, "cuir taupe", { dessus: 12, plis: [[1, 0], [2, 365]] });
+    // socle d'un seul tenant, puis deux places : assise moelleuse, dossier incliné et galbé, têtière arrondie
+    coussin("socle", [-g + ACC - 45, g - ACC + 45, -p + 15, p - 45, 148, 305], 55, "cuir taupe", { plis: [[0, 0]] });
     const w = (s.L - 2 * ACC) / 2;
     for (const i of [0, 1]) {
       const a0 = -g + ACC + i * w, a1 = a0 + w;
-      bloc("socle", a0 + 3, a1 - 3, -p, p - 25, 150, 290, "cuir taupe");
-      bloc("assise", a0 + 3, a1 - 3, -p + 300, p, 290, 450, "cuir taupe clair");
-      bloc("dossier", a0 + 3, a1 - 3, -p, -p + 300, 290, 615, "cuir taupe clair");
-      for (const a of [a0 + w * 0.25, a1 - w * 0.25 - 25]) bloc("tige de têtière", a, a + 25, -p + 110, -p + 135, 615, 630, "pied métal");
-      bloc("têtière", a0 + 25, a1 - 25, -p + 30, -p + 250, 630, H, "cuir taupe");
+      coussin("assise", [a0 - 4, a1 + 4, -p + 250, p - 12, 278, 442], 72, "cuir taupe clair", { dessus: 26, devant: 12 });
+      coussin("dossier", [a0 - 2, a1 + 2, -p + 45, -p + 330, 285, 645], 105, "cuir taupe clair", { devant: 34, recul: 40, plis: [[2, 520]] });
+      coussin("têtière", [a0 + 30, a1 - 30, -p + 8, -p + 225, 618, 734], 56, "cuir taupe", { devant: 18, dessus: 8, recul: 8 });
     }
+  }
+
+  // volume capitonné : boîte [a0,a1,b0,b1,z0,z1] aux arêtes arrondies de rayon r ; "dessus" et "devant" la bombent,
+  // "recul" l'incline vers l'arrière, "plis" creuse une surpiqûre à la cote donnée sur l'axe 0 (a), 1 (b) ou 2 (z)
+  function galbe([a0, a1, b0, b1, z0, z1], r, { dessus = 0, devant = 0, recul = 0, plis = [] }) {
+    const c = [(a0 + a1) / 2, (b0 + b1) / 2, (z0 + z1) / 2], h = [(a1 - a0) / 2, (b1 - b0) / 2, (z1 - z0) / 2];
+    r = Math.min(r, ...h.map(v => v - 1));
+    const axes = h.map((H, k) => {
+      const fin = H - r, bord = [45, 30, 15].map(d => fin + r * Math.tan(d * Math.PI / 180)), pas = Math.max(1, Math.min(5, Math.round(fin / 70)));
+      let l = [...bord.map(v => -v), ...[...Array(pas + 1)].map((_, i) => -fin + 2 * fin * i / pas), ...bord.slice().reverse()];
+      for (const [axe, cote] of plis) if (axe === k) { const q = cote - c[k]; l = [...l.filter(v => Math.abs(v - q) > 24), q - 18, q, q + 18]; }
+      return l.sort((x, y) => x - y);
+    });
+    const forme = q => {
+      const noyau = q.map((v, k) => Math.max(r - h[k], Math.min(h[k] - r, v))), d = q.map((v, k) => v - noyau[k]), L = Math.hypot(...d) || 1, N = d.map(v => v / L);
+      const P = noyau.map((v, k) => v + r * N[k]), t = P.map((v, k) => v / h[k]), cl = k => Math.max(0, 1 - t[k] * t[k]);
+      for (const [axe, cote] of plis) if (Math.abs(q[axe] - (cote - c[axe])) < 0.01) for (let k = 0; k < 3; k++) if (k !== axe) P[k] -= 7 * N[k];
+      P[2] += dessus * cl(0) * cl(1) * Math.max(0, t[2]);
+      P[1] += devant * cl(0) * cl(2) * Math.max(0, t[1]) - recul * (t[2] + 1) / 2;
+      return P.map((v, k) => v + c[k]);
+    };
+    const tri = [];
+    for (let k = 0; k < 3; k++) for (const sens of [-1, 1]) {
+      const i = (k + 1) % 3, j = (k + 2) % 3, A = axes[i], B = axes[j];
+      const S = (x, y) => { const q = []; q[k] = axes[k][sens < 0 ? 0 : axes[k].length - 1]; q[i] = A[x]; q[j] = B[y]; return forme(q); };
+      for (let x = 0; x < A.length - 1; x++) for (let y = 0; y < B.length - 1; y++) {
+        const [p0, p1, p2, p3] = [S(x, y), S(x + 1, y), S(x + 1, y + 1), S(x, y + 1)];
+        tri.push(...(sens > 0 ? [[p0, p1, p2], [p0, p2, p3]] : [[p0, p2, p1], [p0, p3, p2]]));
+      }
+    }
+    return tri;
+  }
+  // pied de révolution : profil [rayon, hauteur] de bas en haut
+  function fuseau(a, b, profil, seg = 12) {
+    const R = profil.map(([r, z]) => [...Array(seg)].map((_, k) => { const t = k / seg * 2 * Math.PI; return [a + r * Math.cos(t), b + r * Math.sin(t), z]; }));
+    const tri = [], h = R.length - 1, bas = [a, b, profil[0][1]], haut = [a, b, profil[h][1]];
+    for (let k = 0; k < seg; k++) {
+      const j = (k + 1) % seg;
+      for (let i = 0; i < h; i++) tri.push([R[i][k], R[i][j], R[i + 1][j]], [R[i][k], R[i + 1][j], R[i + 1][k]]);
+      tri.push([bas, R[0][j], R[0][k]], [haut, R[h][k], R[h][j]]);
+    }
+    return tri;
   }
 
   // ---- Table basse Cuir Center "Barcelona", en position fermée (fiche du dossier "sallon") ----
@@ -71,7 +111,7 @@ module.exports = function salon(ajoute, K) {
   const disque = (cu, cv, r, n = 32) => [...Array(n)].map((_, i) => A3(cu + r * Math.cos(2 * Math.PI * i / n), cv + r * Math.sin(2 * Math.PI * i / n)));
   let t = 0;
   const table = (nom, poly, z0, z1, mat) => ajoute("TAB" + (++t), "Table à manger - " + nom, "Mobilier", "table", poly, z0, z1, mat);
-  table("plateau", disque(C[0], C[1], RT), 715, 750, "bois table");
+  table("plateau", disque(C[0], C[1], RT), 715, 750, "chêne Treveris");     // même teinte que la commode
   table("platine", disque(C[0], C[1], 200, 16), 690, 715, "pied métal");
   table("fût", disque(C[0], C[1], 70, 12), 40, 690, "pied métal");
   const barre = (ang, r0, r1) => { const a = ang * Math.PI / 180, c = Math.cos(a), q = Math.sin(a), l = 45; return [[r0, -l], [r1, -l], [r1, l], [r0, l]].map(([r, e]) => A3(C[0] + c * r - q * e, C[1] + q * r + c * e)); };
