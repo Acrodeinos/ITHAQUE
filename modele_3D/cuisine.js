@@ -91,8 +91,19 @@ module.exports = function cuisine() {
 
   // ---- Réseaux (repères de la légende Schmidt), pastilles 70 x 70 mm ----
   const R = "Cuisine réseaux";
-  const mur2 = (rep, u, z, mat = "prise") => box("Point " + rep, mat, u - 35, u + 35, 0, 12, z - 35, z + 35, R);
-  const mur3 = (rep, v, z, mat = "prise") => { const u = v < 720 && z > 920 ? 18 : 0; box("Point " + rep, mat, u, u + 12, v - 35, v + 35, z - 35, z + 35, R); };
+  // points électriques : même appareillage blanc que dans le reste du logement (voir electricite.js) ;
+  // les arrivées d'eau et les évacuations gardent leur couleur de repérage
+  const appareil = (rep, mettre, z) => {
+    mettre("", "appareillage", 41, 0, 9, z - 41, z + 41);
+    mettre(" - enjoliveur", "appareillage blanc", 29, 9, 11, z - 29, z + 29);
+    if (/interrupteur/.test(rep)) mettre(" - bascule", "appareillage blanc", 24, 11, 14, z - 24, z + 24);
+    else for (const s of [-10, 10]) mettre(" - alvéole", "noir", 3.5, 11, 12, z - 3.5, z + 3.5, s);
+  };
+  const mur2 = (rep, u, z, mat) => mat ? box("Point " + rep, mat, u - 35, u + 35, 0, 12, z - 35, z + 35, R)
+    : appareil(rep, (suite, m, demi, d0, d1, z0, z1, s = 0) => box("Point " + rep + suite, m, u + s - demi, u + s + demi, d0, d1, z0, z1, R), z);
+  const mur3 = (rep, v, z, mat) => { const u = v < 720 && z > 920 ? 18 : 0;
+    if (mat) return box("Point " + rep, mat, u, u + 12, v - 35, v + 35, z - 35, z + 35, R);
+    appareil(rep, (suite, m, demi, d0, d1, z0, z1, s = 0) => box("Point " + rep + suite, m, u + d0, u + d1, v + s - demi, v + s + demi, z0, z1, R), z); };
   for (const u of [4350, 4250, 4150, 2564, 2464, 1050, 950]) mur2("11 prise 16A", u, 1100);
   mur2("5 plaque 32A", 3400, 780); mur2("9 hotte 16A", 3150, 1850);
   mur2("4 prise 16A", 2050, 450); mur2("4a prise 16A", 1450, 450);
@@ -102,6 +113,8 @@ module.exports = function cuisine() {
   mur3("15 cave à vin 16A", 1000, 450); mur3("2b eau froide", 2050, 450, "eau");
   mur3("8 prise", 2150, 450); mur3("6 four 20A", 2250, 450); mur3("7 micro-ondes 16A", 2250, 1600);
   mur3("10a interrupteur", 3300, 1400); mur3("10a interrupteur", 3400, 1400);
-  box("Point sol îlot 16A", "prise", 2715, 2785, 2265, 2335, 4, 16, R);
+  box("Point sol îlot 16A", "appareillage", 2709, 2791, 2259, 2341, 4, 13, R);
+  box("Point sol îlot 16A - enjoliveur", "appareillage blanc", 2721, 2779, 2271, 2329, 13, 15, R);
+  for (const s of [-10, 10]) box("Point sol îlot 16A - alvéole", "noir", 2746.5 + s, 2753.5 + s, 2296.5, 2303.5, 15, 16, R);
   return L;
 };
