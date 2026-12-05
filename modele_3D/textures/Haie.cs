@@ -34,7 +34,7 @@ public static class TextureHaie
                     g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                     g.DrawImage(img, 0, 0, 256, 256);
                 }
-                web.Save(Path.Combine(dossier, "haie_web.jpg"), Jpeg(), Qualite(45));
+                web.Save(Path.Combine(dossier, "haie_web.jpg"), Jpeg(), Qualite(34));
             }
         }
     }

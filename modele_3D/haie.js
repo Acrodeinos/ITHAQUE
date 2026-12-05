@@ -66,4 +66,43 @@ module.exports = function haie(maille, mm) {
     }
     if (jeunes) maille(id + "P", "Haie - jeunes pousses", "herbacée", pousses, "feuillage");
   }
+
+  // ---- Haie en limite droite (sud) du terrain, de la terrasse à la rivière : même feuillage et même hauteur, 2 m ----
+  {
+    const limite = x => 150.8 + (x - 685.2) * (208.7 - 150.8) / (984.2 - 685.2);     // limite sud du jardin (points PDF)
+    const NS = 34, E = 33;                                                          // tronçons, épaisseur comme la haie nord
+    const R = [...Array(NS + 1)].map((_, i) => {
+      const t = i / NS, creux = alea(-55, 45);
+      return S.map(([s, z], k) => {
+        const v = Math.min(1, Math.max(0, (s - 739) / 33)), d = (1 - v) * E;       // v = 1 côté limite
+        let xa = 685.5, xb = 1055;
+        for (let it = 0; it < 4; it++) {                                            // bouts calés sur la terrasse et sur la rive
+          xa = 685.8 - 0.3255 * (limite(xa) + d - 153.7);
+          xb = 1063.4 - 0.282 * (limite(xb) + d - 224.1);
+        }
+        const x = xa + (xb - xa) * t + (i % NS ? alea(-3, 3) : 0);
+        const bord = k === 0 || k === M - 1;
+        const y = Math.min(limite(x) + E + 2.5, Math.max(limite(x), limite(x) + d + (bord ? 0 : alea(-2.6, 2.6))));
+        const zz = bord ? 0 : Math.min(2000, z + alea(-75, 75) + (z > 1700 ? creux : 0));
+        return [...mm([x, y]), Math.round(zz)];
+      });
+    });
+    const t = [];
+    for (let i = 0; i < NS; i++) for (let k = 0; k < M; k++) { const j = (k + 1) % M; t.push([R[i][k], R[i + 1][j], R[i + 1][k]], [R[i][k], R[i][j], R[i + 1][j]]); }
+    for (const [i, sens] of [[0, -1], [NS, 1]]) {
+      const A = R[i], c = [0, 1, 2].map(d => A.reduce((s, p) => s + p[d], 0) / M);
+      for (let k = 0; k < M; k++) { const j = (k + 1) % M; t.push(sens > 0 ? [c, A[k], A[j]] : [c, A[j], A[k]]); }
+    }
+    maille("J04", "Haie limite droite", "haie", t, "haie feuillage");
+    for (const [n, mat] of [[1, "feuillage"], [2, "feuillage clair"]]) {
+      const pousses = [];
+      for (let i = 0; i < 75; i++) {
+        const a = R[1 + Math.floor(alea(0, NS - 1))], k = 1 + Math.floor(alea(0, 7)), p = a[k], dehors = k < 4 ? 1 : k > 6 ? -1 : 0;
+        const q = [p[0] + alea(-70, 70), p[1] + dehors * alea(40, 110) + alea(-25, 25), Math.min(2080, p[2] + (dehors ? alea(-60, 90) : alea(70, 140)))];
+        const r = alea(28, 45), s = [[p[0] - r, p[1], p[2] - 15], [p[0] + r, p[1], p[2] - 15], [p[0], p[1], p[2] + r]];
+        pousses.push([s[0], s[2], s[1]], [s[0], s[1], q], [s[1], s[2], q], [s[2], s[0], q]);
+      }
+      maille("J04P" + n, "Haie limite droite - jeunes pousses", "herbacée", pousses, mat);
+    }
+  }
 };

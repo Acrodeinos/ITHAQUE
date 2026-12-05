@@ -342,7 +342,7 @@ public static class Textures
     }
     public static string Nature(string sortie)
     {
-        var g = Gazon(1024); g.Enregistrer(sortie + "\\gazon.jpg", 80L); g.Moitie().Enregistrer(sortie + "\\gazon_web.jpg", 48L);
+        var g = Gazon(1024); g.Enregistrer(sortie + "\\gazon.jpg", 80L); g.Moitie().Enregistrer(sortie + "\\gazon_web.jpg", 36L);
         var e = Eau(1024); e.Enregistrer(sortie + "\\eau.jpg", 82L); e.Moitie().Enregistrer(sortie + "\\eau_web.jpg", 55L);
         return "gazon " + Teinte(g) + " | eau " + Teinte(e);
     }
@@ -370,7 +370,7 @@ public static class Textures
         }
         for (int i = 0; i < 4; i++) { Joint(tc, i * 512, 0, 3, 2048, 0.80); Joint(tc, 0, i * 512, 2048, 3, 0.80); }
         tc.Enregistrer(sortie + "\\novastone_gris_clair_60x60.jpg");
-        tc.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x60_web.jpg", 52L);
+        tc.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x60_web.jpg", 28L);
 
         // ---- Même grès Novastone White au format 60 x 120 posé à l'horizontale (murs de la salle d'eau) : 2 x 2 dalles = 2,40 x 1,20 m
         // chaque grande dalle fond deux relevés de 60 x 60 sur 25 cm, pour garder l'échelle du grain sans raccord visible
@@ -390,7 +390,7 @@ public static class Textures
         }
         for (int i = 0; i < 2; i++) { Joint(tm, i * 1024, 0, 3, 1024, 0.80); Joint(tm, 0, i * 512, 2048, 3, 0.80); }
         tm.Enregistrer(sortie + "\\novastone_gris_clair_60x120.jpg");
-        tm.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x120_web.jpg", 55L);
+        tm.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x120_web.jpg", 34L);
 
         // ---- Grès imitation parquet 20 x 120 : 48 lames différentes sur 3,20 x 3,60 m, sens vertical
         var p60 = Img.Charger(carrelage + "\\IMG_1060.jpeg");
@@ -398,7 +398,7 @@ public static class Textures
         Egaliser(src, 85, 256, 0.92, Moyenne(src));
         string bilan; var tb = Parquet(src, out bilan);
         tb.Enregistrer(sortie + "\\parquet_solorovere_loft_20x120.jpg");
-        tb.Moitie().Enregistrer(sortie + "\\parquet_solorovere_loft_20x120_web.jpg", 52L);
+        tb.Moitie().Enregistrer(sortie + "\\parquet_solorovere_loft_20x120_web.jpg", 28L);
 
         // ---- Grès mural de douche 60 x 120 Uniq Intensity Purest Black, posé à l'horizontale : 2 x 2 dalles = 2,40 x 1,20 m
         var p61 = Img.Charger(bain + "\\IMG_1061.jpeg");

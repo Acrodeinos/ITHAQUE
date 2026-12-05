@@ -108,9 +108,41 @@ module.exports = function bosquets(ajoute, maille, mm, K) {
   lavande(P(313, 1420), 225);
   arbuste("Boule de buis", P(293, 1400), 210, 380, "feuillage sombre");
   pierre(P(337, 1520), 140);
-  // massif 4 : en fin de berge
-  paillage(250, 920, 750, 580);
-  arbuste("Cornouiller", P(259, 720), 400, 900, "feuillage", "feuillage pourpre");
-  arbuste("Spirée", P(246, 1120), 270, 470, "feuillage clair"); fleurs("Spirée - fleurs", P(246, 1120), 270, 470, "fleur blanche", 18, 45);
-  graminee(P(268, 1180), 270, 520, "graminée");
+  // ---- parterre devant la haie de limite droite (sud), mêmes essences ; il reprend à l'angle de la rive les sujets
+  // de l'ancien massif de fin de berge, dont la haie occupe désormais l'emplacement ----
+  const limite = x => 150.8 + (x - 685.2) * (208.7 - 150.8) / (984.2 - 685.2), FACE = 33;   // limite sud et épaisseur de la haie
+  const s = Math.hypot(1, 0.19365), le = [1 / s, 0.19365 / s], dv = [-le[1], le[0]];          // le long de la haie, et vers le jardin
+  const pt = (x, d) => [x + dv[0] * d / K, limite(x) + FACE + dv[1] * d / K];                 // d : mm devant la haie
+  const S = (x, d) => mm(pt(x, d));
+  const lit = (x, a, b) => {
+    const c = pt(x, b * 1.08);
+    const poly = [...Array(18)].map((_, i) => { const t = 2 * Math.PI * i / 18, k = alea(0.84, 1.12), u1 = a * Math.cos(t) * k / K, w = b * Math.sin(t) * k / K;
+      return [c[0] + le[0] * u1 + dv[0] * w, c[1] + le[1] * u1 + dv[1] * w]; });
+    ++m; ajoute("MAS" + m, "Massif - paillage d'écorces", "Jardin", "massif", poly, 5, 12 + m, "paillage");
+  };
+  // près de la terrasse : bas et fleuri
+  lit(722, 640, 480);
+  arbuste("Spirée", S(715, 400), 300, 520, "feuillage clair"); fleurs("Spirée - fleurs", S(715, 400), 300, 520, "fleur rose", 22, 48);
+  lavande(S(736, 720), 215); lavande(S(702, 760), 180);
+  pierre(S(740, 330), 120);
+  // massif principal, avec hortensia
+  lit(800, 1300, 610);
+  arbuste("Laurier-tin", S(808, 440), 460, 1150, "feuillage sombre", "feuillage");
+  arbuste("Hortensia", S(779, 650), 430, 760, "feuillage", "feuillage clair"); fleurs("Hortensia - fleurs", S(779, 650), 430, 760, "fleur blanche", 30, 66);
+  graminee(S(834, 600), 360, 860, "graminée");
+  lavande(S(763, 1010), 200); lavande(S(820, 1000), 225);
+  arbuste("Boule de buis", S(842, 980), 200, 370, "feuillage sombre");
+  pierre(S(798, 1090), 140);
+  // feuillages clairs et argentés
+  lit(895, 1060, 560);
+  arbuste("Saule crevette", S(886, 450), 440, 1000, "feuillage clair", "feuillage argenté");
+  arbuste("Photinia pourpre", S(918, 560), 340, 740, "feuillage pourpre", "feuillage sombre");
+  arbuste("Spirée", S(868, 800), 270, 470, "feuillage clair"); fleurs("Spirée - fleurs", S(868, 800), 270, 470, "fleur blanche", 18, 45);
+  lavande(S(902, 920), 205);
+  pierre(S(928, 960), 115);
+  // angle de la rive
+  lit(975, 760, 520);
+  arbuste("Cornouiller", S(982, 420), 390, 900, "feuillage", "feuillage pourpre");
+  arbuste("Spirée", S(958, 650), 260, 460, "feuillage clair"); fleurs("Spirée - fleurs", S(958, 650), 260, 460, "fleur rose", 18, 45);
+  graminee(S(988, 820), 260, 520, "graminée");
 };
