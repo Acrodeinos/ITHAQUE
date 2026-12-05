@@ -300,7 +300,7 @@ public static class Textures
         }
         for (int i = 0; i < 4; i++) { Joint(tc, i * 512, 0, 3, 2048, 0.80); Joint(tc, 0, i * 512, 2048, 3, 0.80); }
         tc.Enregistrer(sortie + "\\novastone_gris_clair_60x60.jpg");
-        tc.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x60_web.jpg", 66L);
+        tc.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x60_web.jpg", 52L);
 
         // ---- Grès imitation parquet 20 x 120 : 48 lames différentes sur 3,20 x 3,60 m, sens vertical
         var p60 = Img.Charger(carrelage + "\\IMG_1060.jpeg");
@@ -308,7 +308,7 @@ public static class Textures
         Egaliser(src, 85, 256, 0.92, Moyenne(src));
         string bilan; var tb = Parquet(src, out bilan);
         tb.Enregistrer(sortie + "\\parquet_solorovere_loft_20x120.jpg");
-        tb.Moitie().Enregistrer(sortie + "\\parquet_solorovere_loft_20x120_web.jpg", 66L);
+        tb.Moitie().Enregistrer(sortie + "\\parquet_solorovere_loft_20x120_web.jpg", 52L);
 
         // ---- Grès mural de douche 60 x 120 Uniq Intensity Purest Black, posé à l'horizontale : 2 x 2 dalles = 2,40 x 1,20 m
         var p61 = Img.Charger(bain + "\\IMG_1061.jpeg");
