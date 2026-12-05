@@ -180,24 +180,27 @@ module.exports = function exterieur(ajoute, R, K) {
       let m = 0;
       const p = (x, y) => q(ca + lat[0] * x + av[0] * y, cb + lat[1] * x + av[1] * y);
       const piece = (nom, poly, z0, z1) => pose("AS" + id, modele + " " + id + " - " + nom, "Terrasse", "chaise", poly, z0, z1, COUL);
-      const tube = (x, y, ray, z0, z1, nom) => piece(nom, [...Array(8)].map((_, i) => p(x + ray * Math.cos(i * Math.PI / 4), y + ray * Math.sin(i * Math.PI / 4))), z0, z1);
+      const tube = (x, y, ray, z0, z1, nom) => piece(nom, [...Array(12)].map((_, i) => p(x + ray * Math.cos(i * Math.PI / 6), y + ray * Math.sin(i * Math.PI / 6))), z0, z1);
       const barre = (x0, y0, x1, y1, e, z0, z1, nom) => { const l = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / l * e / 2, ny = (x1 - x0) / l * e / 2; piece(nom, [p(x0 + nx, y0 + ny), p(x1 + nx, y1 + ny), p(x1 - nx, y1 - ny), p(x0 - nx, y0 - ny)], z0, z1); };
       // assise ronde : jonc tubulaire et disque perforé
-      const CY = 20, an = (r, i) => p(r * Math.cos(i * Math.PI / 6), CY + r * Math.sin(i * Math.PI / 6));
-      for (let i = 0; i < 12; i++) piece("jonc d'assise", [an(196, i), an(224, i), an(224, i + 1), an(196, i + 1)], 432, 468);
-      piece("assise perforée", [...Array(12)].map((_, i) => an(196, i)), 446, 460);
+      const CY = 20, an = (r, i) => p(r * Math.cos(i * Math.PI / 12), CY + r * Math.sin(i * Math.PI / 12));
+      for (const d of [6, 18]) {                                       // deux demi-anneaux, raccordés à l'avant et à l'arrière
+        const demi = r => [...Array(13)].map((_, i) => an(r, d + i));
+        piece("jonc d'assise", [...demi(224), ...demi(196).reverse()], 432, 468);
+      }
+      piece("assise perforée", [...Array(24)].map((_, i) => an(196, i)), 446, 460);
       for (const x of [-165, 165]) {
         tube(x, 178, 19, 0, 432, "pied avant");
         tube(x * 1.18, -232, 19, 0, 805, "pied arrière et montant");
         barre(x * 0.93, -128, x * 1.18, -218, 26, 436, 462, "raccord");
       }
       // dossier cintré : traverses et panneau perforé entre les deux montants
-      const arc = [[-176, -232], [-90, -258], [0, -267], [90, -258], [176, -232]];
-      for (let i = 0; i < 4; i++) {
-        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 26, 776, 805, "traverse haute");
-        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 12, 628, 776, "dossier perforé");
-        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 26, 605, 628, "traverse basse");
-      }
+      const cintre = (e, z0, z1, nom) => {                             // arc d'un seul tenant, d'épaisseur e
+        const bord = c => [...Array(15)].map((_, i) => { const x = -176 + i * 352 / 14, y = -267 + 35 * (x / 176) ** 2,
+          t = 70 * x / 176 ** 2, l = Math.hypot(1, t); return p(x - c * t / l, y + c / l); });
+        piece(nom, [...bord(-e / 2), ...bord(e / 2).reverse()], z0, z1);
+      };
+      cintre(26, 776, 805, "traverse haute"); cintre(12, 628, 776, "dossier perforé"); cintre(26, 605, 628, "traverse basse");
       if (bras) for (const c of [-1, 1]) {
         barre(c * 215, -232, c * 278, -165, 34, 642, 672, "accoudoir");
         barre(c * 278, -165, c * 278, 135, 34, 642, 672, "accoudoir");

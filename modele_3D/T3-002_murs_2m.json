@@ -3975,8 +3975,8 @@
    "y": 0,
    "z": 0
   },
-  "chêne brun foncé": {
-   "f": "textures/chene_brun.jpg",
+  "hêtre massif": {
+   "f": "textures/hetre.jpg",
    "w": 800,
    "h": 2000,
    "o": [

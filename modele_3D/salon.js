@@ -89,7 +89,8 @@ module.exports = function salon(ajoute, K) {
     for (const x of [-190, 165]) for (const y of [-190, 165]) chaise("pied", [loc(x, y), loc(x + 25, y), loc(x + 25, y + 25), loc(x, y + 25)], 0, 420, "pied métal");
     chaise("assise", [loc(-230, -170), loc(-170, -230), loc(150, -230), loc(230, -150), loc(230, 150), loc(150, 230), loc(-170, 230), loc(-230, 170)], 420, 485, "tissu chaise");
     for (const e of [-0.85, 0.85]) chaise("montant", [pol(215, b + e - 0.05), pol(245, b + e - 0.05), pol(245, b + e + 0.05), pol(215, b + e + 0.05)], 485, 600, "pied métal");
-    for (let k = 0; k < 4; k++) { const e0 = b - 1.05 + k * 0.525, e1 = e0 + 0.525; chaise("dossier matelassé", [pol(200, e0), pol(270, e0), pol(278, (e0 + e1) / 2), pol(270, e1), pol(200, e1)], 600, 825, "tissu chaise"); }
+    const cintre = r => [...Array(17)].map((_, k) => pol(r, b - 1.05 + k * 2.1 / 16));      // dossier d'un seul tenant
+    chaise("dossier matelassé", [...cintre(200), ...cintre(272).reverse()], 600, 825, "tissu chaise");
   });
 
   // ---- Télévision : écran plat de format LG OLED 65 pouces (environ 144,1 x 82,6 cm), au mur face au canapé ----

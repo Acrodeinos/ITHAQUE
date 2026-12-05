@@ -1,5 +1,5 @@
 // Chambre 2 : bureau assis-debout à quatre pieds FlexiSpot E7 Plus (lien du dossier "chambre 2"), plateau en bois
-// massif "Chêne brun foncé" de 160 x 80 cm (choix du propriétaire, après un premier essai en 200 cm), piètement noir. Adossé au mur qui sépare les chambres 1 et 2, côté chambre 2,
+// massif "Hêtre massif" (hêtre naturel, choix du propriétaire) de 160 x 80 cm, piètement noir. Adossé au mur qui sépare les chambres 1 et 2, côté chambre 2,
 // et rangé vers la façade nord pour laisser le passage devant la porte.
 // Représenté en position assise (dessus à 750 mm ; le piètement se règle de 660 à 1310 mm sans le plateau).
 // Épaisseur du plateau (25 mm) et sections du piètement supposées d'après les photos de la fiche.
@@ -13,8 +13,8 @@ module.exports = function bureau(ajoute, K) {
   const pt = (a, b) => [c[0] + b / K, c[1] + a / K];
   const bloc = (nom, a0, a1, b0, b1, z0, z1, mat) =>
     ajoute("BU" + String(++n).padStart(2, "0"), "Bureau E7 Plus - " + nom, "Mobilier", "bureau", [pt(a0, b0), pt(a1, b0), pt(a1, b1), pt(a0, b1)], z0, z1, mat);
-  bloc("plateau, chant", -L / 2, L / 2, -P / 2, P / 2, H - EP, H - 2, "chêne brun chant");
-  bloc("plateau", -L / 2, L / 2, -P / 2, P / 2, H - 2, H, "chêne brun foncé");
+  bloc("plateau, chant", -L / 2, L / 2, -P / 2, P / 2, H - EP, H - 2, "hêtre chant");
+  bloc("plateau", -L / 2, L / 2, -P / 2, P / 2, H - 2, H, "hêtre massif");
   for (const s of [-1, 1]) {
     const a = s * (L / 2 - 220);
     bloc("semelle", a - 37, a + 37, -350, 350, 8, 38, "pied métal");
