@@ -88,7 +88,7 @@ module.exports = function electricite(ajoute, K) {
   for (const x of [199.2, 205.6]) prise("salle d'eau", sdeP(x), 0, H_SDE);
   {// miroir LED au-dessus du meuble vasque : largeur du meuble (1,20 m), hauteur supposée 0,70 m
     const f = face([195.2 + T, 472.35], [1, 0]), N = "Miroir LED Domao";
-    eq(N + " - éclairage", f, -600, 600, 0, 24, 1150, 1850, "led"); eq(N + " - glace", f, -565, 565, 24, 28, 1185, 1815, "miroir");}
+    eq(N + " - éclairage", f, -600, 600, 0, 24, 1150, 1850, "led"); eq(N + " - glace", f, -565, 565, 24, 28, 1185, 1815, "glace miroir");}
   {// sèche-serviettes électrique Atlantic 2012, 750 W, blanc : sur la gaine technique, face à la pièce
     const f = face([212.4 + T, 433.3], [1, 0]), N = "Sèche-serviettes Atlantic 750 W";
     for (const a of [-275, 240]) { eq(N + " - montant", f, a, a + 35, 45, 75, 620, 1800, "radiateur"); for (const z of [700, 1700]) eq(N + " - fixation", f, a + 8, a + 27, 0, 45, z, z + 30, "inox"); }

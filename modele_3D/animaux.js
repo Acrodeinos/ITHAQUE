@@ -43,7 +43,7 @@ module.exports = function animaux(maille, mm) {
 
   // ---- canards colverts ----
   const pattes = o => { for (const s of [-1, 1]) { o.membre("palme", [[0, s * 4, 11, 1.3], [1.5, s * 4.2, 5, 1], [2.5, s * 4.2, 1, 0.9]]); o.oeuf("palme", [5, s * 4.2, 0.9], [4.2, 3.1, 0.8]); } };
-  animal("Canard colvert mâle", [853, 660], 232, 0.9, o => {
+  animal("Canard colvert mâle", [853, 660], 14, 0.9, o => {
     pattes(o);
     o.oeuf("plume grise", [-1, 0, 17], [21, 10.5, 10], 7, 16);
     o.oeuf("plume marron", [11.5, 0, 18.3], [10.8, 9.9, 9.4], 20, 14);        // poitrail
@@ -60,7 +60,7 @@ module.exports = function animaux(maille, mm) {
     o.oeuf("plume verte", [23.5, 0, 34], [6, 4.5, 4.8], -6, 14);
     o.membre("bec jaune", [[27.5, 0, 33.4, 2.7], [31.5, 0, 32, 2.2], [35, 0, 31.3, 1.7]], 0.5, 10);
   });
-  animal("Cane colvert", [875, 640], 205, 0.84, o => {
+  animal("Cane colvert", [875, 640], 32, 0.84, o => {
     pattes(o);
     o.oeuf("plume fauve", [-1, 0, 16.5], [20.5, 10.4, 9.8], 6, 16);
     o.oeuf("plume fauve", [11.5, 0, 17.6], [10, 9.4, 8.8], 18, 14);

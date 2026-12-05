@@ -105,8 +105,11 @@ function raccords(o,a,b){const mm=p=>[(p[0]+CX)*1000,(p[1]+CY)*1000,p[2]*1000],A
  if(debut!==null)R.push([debut,L]);
  const pt=t=>[0,1,2].map(k=>a[k]+(b[k]-a[k])*t/L);return R.map(([x,y])=>[pt(x),pt(y)])}
 const solid=mesh(D.o.filter(o=>!o.v&&!o.mr&&o.x===undefined)),glass=mesh(D.o.filter(o=>o.v));
-// miroirs plans posés sur un mur, face tournée vers les x croissants : leur face avant reflète la scène
-const miroirs=D.o.filter(o=>o.mr).map(o=>{const x=Math.max(...o.t.filter((_,i)=>i%3==0)),t=[];for(let i=0;i<o.t.length;i+=9)if([0,3,6].every(j=>o.t[i+j]==x))t.push(...o.t.slice(i,i+9));return{x:x/1000-CX,face:mesh([{t,c:o.c}]),tout:mesh([o])}});
+// miroirs plans verticaux : mr donne la normale vers la pièce ; ceux d'un même plan partagent un seul reflet
+const miroirs=[];for(const o of D.o.filter(o=>o.mr)){const[a,b]=o.mr,h=i=>a*(o.t[i]/1000-CX)+b*(o.t[i+1]/1000-CY);let k=-1e9;for(let i=0;i<o.t.length;i+=3)k=Math.max(k,h(i));
+ const t=[];for(let i=0;i<o.t.length;i+=9)if([0,3,6].every(j=>h(i+j)>k-.003))t.push(...o.t.slice(i,i+9));
+ let g=miroirs.find(g=>g.n[0]==a&&g.n[1]==b&&Math.abs(g.k-k)<.004);if(!g)miroirs.push(g={n:[a,b],k,t:[],o:[],c:o.c});g.t.push(...t);g.o.push(o)}
+for(const g of miroirs){g.face=mesh([{t:g.t,c:g.c}]);g.tout=mesh(g.o)}
 // revêtements texturés : un maillage et une image par produit
 const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null,k:src.t||[.98,.98,.98],mur:src.mur?1:0},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=D.img[src.i];return g});
 // en visite, un terrain neutre sous le modèle évite qu'il flotte dans le ciel
@@ -137,19 +140,19 @@ function matrix(){const asp=aspect(),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];le
 function draw(){const r=Math.min(devicePixelRatio||1,2.5),W=Math.round(innerWidth*r),H=Math.round(innerHeight*r);if(c.width!=W||c.height!=H){c.width=W;c.height=H}
  gl.viewport(0,0,W,H);if(mode=="visite")gl.clearColor(.80,.87,.94,1);else gl.clearColor(.933,.941,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const m=matrix();gl.uniformMatrix4fv(um,false,new Float32Array(m));
  const go=([b,n],type)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);A.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,44,i*12)});gl.enableVertexAttribArray(aq);gl.vertexAttribPointer(aq,2,gl.FLOAT,false,44,36);if(n)gl.drawArrays(type,0,n)};
- const opaque=()=>{gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite")go(terrain,gl.TRIANGLES);go(solid[0],gl.TRIANGLES);
+ const opaque=()=>{gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite")go(terrain,gl.TRIANGLES);go(solid[0],gl.TRIANGLES);for(const g of miroirs)go(g.tout[0],gl.TRIANGLES);
  for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(uom,g.mur);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);gl.uniform1f(ut,0)}
  gl.disable(gl.POLYGON_OFFSET_FILL);go(solid[1],gl.LINES);for(const g of sols)go(g.m[1],gl.LINES)},
  vitres=()=>{gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(ua,.37);go(glass[0],gl.TRIANGLES);gl.depthMask(true)};
  opaque();
- for(const g of miroirs){const oeil=mode=="visite"?pos[0]:T[0]-Math.sin(yaw)*Math.cos(pitch)*dist;
-  if(mode=="plan"||oeil<=g.x){go(g.tout[0],gl.TRIANGLES);go(g.tout[1],gl.LINES);continue}
+ for(const g of miroirs){const[a,b]=g.n,oeil=mode=="visite"?a*pos[0]+b*pos[1]:a*(T[0]-Math.sin(yaw)*Math.cos(pitch)*dist)+b*(T[1]-Math.cos(yaw)*Math.cos(pitch)*dist);
+  go(g.tout[1],gl.LINES);if(mode=="plan"||oeil<=g.k)continue;
   // 1. repérer au pochoir les points visibles de la glace
   gl.enable(gl.STENCIL_TEST);gl.clear(gl.STENCIL_BUFFER_BIT);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);gl.colorMask(false,false,false,false);gl.depthMask(false);gl.depthFunc(gl.LEQUAL);go(g.face[0],gl.TRIANGLES);
   // 2. y effacer la profondeur, puis y dessiner la scène symétrique (seul ce qui est devant le miroir se reflète)
   gl.stencilFunc(gl.EQUAL,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);gl.colorMask(true,true,true,true);gl.depthMask(true);gl.depthFunc(gl.ALWAYS);gl.depthRange(1,1);go(g.face[0],gl.TRIANGLES);gl.depthRange(0,1);gl.depthFunc(gl.LESS);
-  const r=m.slice();for(let i=0;i<4;i++){r[i]=-m[i];r[12+i]=m[12+i]+2*g.x*m[i]}
-  gl.uniformMatrix4fv(um,false,new Float32Array(r));gl.uniform4f(upc,1,0,0,-g.x-.001);opaque();vitres();
+  const r=m.slice();for(let i=0;i<4;i++){const v=a*m[i]+b*m[4+i];r[i]=m[i]-2*a*v;r[4+i]=m[4+i]-2*b*v;r[12+i]=m[12+i]+2*g.k*v}
+  gl.uniformMatrix4fv(um,false,new Float32Array(r));gl.uniform4f(upc,a,b,0,-g.k-.002);opaque();vitres();
   // 3. rétablir la vue directe et la profondeur de la glace, avec un léger voile
   gl.uniformMatrix4fv(um,false,new Float32Array(m));gl.uniform4f(upc,0,0,0,1);gl.depthFunc(gl.ALWAYS);gl.enable(gl.BLEND);gl.uniform1f(ua,.07);go(g.face[0],gl.TRIANGLES);gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);gl.uniform1f(ua,1);gl.disable(gl.STENCIL_TEST)}
  vitres();
