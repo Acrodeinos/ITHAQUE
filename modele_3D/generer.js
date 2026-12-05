@@ -84,6 +84,10 @@ const pieces=[
  ["S5","Espace de vie",41.58,[[314.5,348.6],[314.5,389.9],[321.3,389.9],[321.3,415.4],[352.3,415.4],[352.3,426.4],[468.7,464.4],[474.2,447.3],[487.4,451.6],[554.9,244.5],[542.4,240.5],[547.7,224.1],[560.2,228.2],[587.2,145.3],[346,145.3],[346,348.6]]],
  ["S6","Terrasse",31.12,[[433.6,658.1],[xo(140.9),140.9],[684.2,156.8],[520.9,658.1]]],
  ["S7","Garage G7",15.18,[[-35.1,517.5],[-27.47,517.5],[-27.47,515],[79.13,515],[79.13,517.5],[90.47,517.5],[90.47,515],[183.5,515],[183.5,607.1],[155.9,607.1],[155.9,614.8],[-35.1,614.8]]],
+ ["S8","Garage G6",15.31,[[-35.1,415],[-27.47,415],[-27.47,412.6],[79.13,412.6],[79.13,415],[90.47,415],[90.47,412.6],[161.5,412.6],[161.5,405],[183.5,405],[183.5,512.3],[90.47,512.3],[90.47,509.9],[79.13,509.9],[79.13,512.3],[-27.47,512.3],[-27.47,509.9],[-35.1,509.9]]],
+ ["S9","Garage G5",13.51,[[-35.1,310.2],[158.8,310.2],[158.8,409.9],[90.47,409.9],[90.47,407.5],[79.13,407.5],[79.13,409.9],[-27.47,409.9],[-27.47,407.5],[-35.1,407.5]]],
+ ["S10","Hall d'immeuble",15.80,[[170.6,29.8],[226.1,29.8],[226.1,172.6],[333,172.6],[333,239.1],[226.1,239.1],[226.1,302.6],[170.6,302.6]]],
+ ["S11","Abri vélos",10.08,[[-42.5,230],[155.9,230],[155.9,302.6],[-42.5,302.6]]],
 ];
 const emprise=[[155.9,658.1],[155.9,607.1],[183.5,607.1],[183.5,405],[158.9,405],[158.9,302.6],[238.3,302.6],[238.3,337],[333,337],[333,133.7],[xo(133.7),133.7],[433.6,658.1]];
 
@@ -164,17 +168,18 @@ const LARGEUR_EAU=3000;                              // mm ; à changer ici (200
  const n=rive.slice(1).map((b,i)=>{const dx=b[0]-rive[i][0],dy=b[1]-rive[i][1],l=Math.hypot(dx,dy);return[-dy/l,dx/l]});
  const autre=rive.map((p,i)=>{const a=n[Math.max(0,i-1)],b=n[Math.min(n.length-1,i)],k=w/(1+a[0]*b[0]+a[1]*b[1]);return[p[0]+(a[0]+b[0])*k,p[1]+(a[1]+b[1])*k]});
  ajoute("EAU1","Cours d'eau","Cours d'eau","cours d'eau",[...rive,...autre.reverse()],-300,-120,"riviere");}
+require("./exterieur.js")(ajoute,R,K);
 // Cuisine Schmidt (cuisine.js) : angle de référence A = angle sud-ouest du séjour (pt PDF 346 ; 145,3)
 for(const k of require("./cuisine.js")()){const x=u=>346+u/K,y=v=>145.3+v/K;
  ajoute(k.id,k.nom,k.balise,"cuisine",R(x(k.u0),y(k.v0),x(k.u1),y(k.v1)),k.z0,k.z1,k.mat)}
 const rooms=pieces.map(([id,nom,lue,p])=>{const c=ccw(p.map(mm));return{id,nom,contour:c,surface_lue_m2:lue,surface_modele_m2:+(area(c)/1e6).toFixed(2)}});
-for(const r of rooms)objets.push({id:r.id,nom:r.nom,balise:r.id=="S6"?"Terrasse":r.id=="S7"?"Garage":"Pièces",type:"pièce",base:r.contour,z0:4,z1:4,mat:r.id=="S6"?"terrasse":r.id=="S7"?"solgarage":["S3","S4","S5"].includes(r.id)?"carrelage Novastone gris clair":"parquet Solorovere Loft"});
+for(const r of rooms)objets.push({id:r.id,nom:r.nom,balise:{S6:"Terrasse",S7:"Garage",S8:"Garage",S9:"Garage",S10:"Entrée immeuble",S11:"Extérieur"}[r.id]||"Pièces",type:"pièce",base:r.contour,z0:4,z1:4,mat:{S8:"solgarage",S9:"solgarage",S10:"sol hall",S11:"sol abri vélos"}[r.id]||(r.id=="S6"?"terrasse":r.id=="S7"?"solgarage":["S3","S4","S5"].includes(r.id)?"carrelage Novastone gris clair":"parquet Solorovere Loft")});
 for(const o of objets)o.tri=o.z0==o.z1?earcut(o.base).map(t=>t.map(i=>[...o.base[i],o.z1])):prisme(o.base,o.z0,o.z1);
-const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.97,0.97,0.96],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"riviere":[0.36,0.60,0.74],"lit tissu":[0.56,0.53,0.49],"matelas":[0.95,0.94,0.91],"oreiller":[0.99,0.98,0.96],"couette":[0.82,0.78,0.72],"plaid":[0.38,0.38,0.40],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"terrasse":[0.78,0.80,0.80],"solgarage":[0.70,0.68,0.65],"portegarage":[0.30,0.22,0.20],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
+const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.97,0.97,0.96],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"riviere":[0.36,0.60,0.74],"chaussée":[0.67,0.55,0.43],"pavés":[0.74,0.73,0.70],"sol hall":[0.68,0.68,0.66],"sol abri vélos":[0.77,0.76,0.73],"escalier":[0.76,0.74,0.70],"place pmr":[0.65,0.75,0.52],"marquage":[0.97,0.97,0.97],"clôture":[0.27,0.29,0.32],"canapé":[0.46,0.52,0.56],"coussin":[0.62,0.68,0.71],"porte immeuble":[0.26,0.28,0.31],"lit tissu":[0.56,0.53,0.49],"matelas":[0.95,0.94,0.91],"oreiller":[0.99,0.98,0.96],"couette":[0.82,0.78,0.72],"plaid":[0.38,0.38,0.40],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"terrasse":[0.78,0.80,0.80],"solgarage":[0.70,0.68,0.65],"portegarage":[0.30,0.22,0.20],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
 // Textures fabriquées d'après les photos du dossier carrelage (taille réelle du motif en mm, origine du calepinage)
 const TEX={"carrelage Novastone gris clair":{f:"textures/novastone_gris_clair_60x60.jpg",w:2400,h:2400,o:mm([346,145.3]),produit:"60x60 Novastone White (gris clair), code W03915"},
  "parquet Solorovere Loft":{f:"textures/parquet_solorovere_loft_20x120.jpg",w:3200,h:3600,o:mm([170.6,645.2]),produit:"20x120 Solorovere Loft rectifié « Compiègne »"},
- "grès mural Uniq Purest Black":{f:"textures/uniq_purest_black_60x120.jpg",w:1200,h:2400,mur:true,x:mm([269.2,0])[0],z:120,produit:"60x120 Uniq Intensity Purest Black rectifié, code W06223"}};
+ "grès mural Uniq Purest Black":{f:"textures/uniq_purest_black_60x120.jpg",w:2400,h:1200,mur:true,x:mm([269.2,0])[0],z:120,produit:"60x120 Uniq Intensity Purest Black rectifié, code W06223"}};
 const TK=Object.keys(TEX);
 const uv=(o,p)=>{const t=TEX[o.mat];if(t.mur)return[+((p[0]-t.x)/t.w).toFixed(5),+(-(p[2]-t.z)/t.h).toFixed(5)];return[+((p[0]-t.o[0])/t.w).toFixed(5),+((p[1]-t.o[1])/t.h).toFixed(5)]};
 const key=s=>s.normalize("NFD").replace(/[^A-Za-z0-9]/g,"");
@@ -182,7 +187,7 @@ const W=(f,d)=>fs.writeFileSync(path.join(OUT,f),d);
 const NOM="T3-002_murs_2m";
 
 // JSON intermédiaire (mm)
-W(NOM+".json",JSON.stringify({source:{fichier:"2026-07-02 - PLAN A3.pdf",echelle:"1:75",complement:{fichier:"2026-05-29 - PLAN DE MASSE.pdf",echelle:"1:50",objets:"Garage G7"},cuisine:{fichier:"2026-05-22 - PLAN TECHNIQUE CUISINE.pdf",reference:"26HV26125",elements:require("./cuisine.js")()},mm_par_point_pdf:+K.toFixed(4)},niveaux:[{id:"RDC",altitude:0,hauteur:H,dalle:DALLE}],murs:mur,fenetres:fenetres.map(([id,nom,f,vantaux,allege])=>({id,nom,largeur:Math.round(f.w*K),hauteur_modele:H,hauteur_plan:2400,vantaux,allege_fixe:allege||0})),pieces:rooms.map(r=>({...r,revetement:objets.find(o=>o.id==r.id).mat})),revetements:TEX,cours_eau:{largeur:LARGEUR_EAU,niveau_eau:-120,contour:objets.find(o=>o.id=="EAU1").base}},null,1));
+W(NOM+".json",JSON.stringify({source:{fichier:"2026-07-02 - PLAN A3.pdf",echelle:"1:75",complement:{fichier:"2026-05-29 - PLAN DE MASSE.pdf",echelle:"1:50",objets:"Garages G5 à G7, entrée de l'immeuble, escalier, allées, place PMR"},cuisine:{fichier:"2026-05-22 - PLAN TECHNIQUE CUISINE.pdf",reference:"26HV26125",elements:require("./cuisine.js")()},mm_par_point_pdf:+K.toFixed(4)},niveaux:[{id:"RDC",altitude:0,hauteur:H,dalle:DALLE}],murs:mur,fenetres:fenetres.map(([id,nom,f,vantaux,allege])=>({id,nom,largeur:Math.round(f.w*K),hauteur_modele:H,hauteur_plan:2400,vantaux,allege_fixe:allege||0})),pieces:rooms.map(r=>({...r,revetement:objets.find(o=>o.id==r.id).mat})),revetements:TEX,cours_eau:{largeur:LARGEUR_EAU,niveau_eau:-120,contour:objets.find(o=>o.id=="EAU1").base}},null,1));
 
 // COLLADA (mètres, Z en haut)
 {const mats=Object.keys(MAT);let g="",n="";
@@ -280,18 +285,18 @@ let js=Buffer.from(JSON.stringify(j));js=Buffer.concat([js,Buffer.alloc((4-js.le
 
 // Visionneuse HTML autonome (WebGL, sans bibliothèque) : ordinateur et iPhone
 {// obstacles de la visite à pied : tout volume à hauteur de corps, sauf portes et portes-fenêtres (l'allège V04 bloque)
-const bloque=o=>o.balise!="Cuisine réseaux"&&o.z1>300&&o.z0<1500&&!["porte de garage","porte","seuil","pièce"].includes(o.type)&&(o.type!="fenêtre"||o.id.startsWith("V04"));
+const bloque=o=>o.balise!="Cuisine réseaux"&&o.z1>300&&o.z0<1500&&!["porte de garage","porte","portillon","marquage","seuil","pièce"].includes(o.type)&&(o.type!="fenêtre"||o.id.startsWith("V04"));
 const obj=objets.map(o=>({c:MAT[o.mat],v:o.mat=="verre",t:o.tri.flat(2).map(Math.round),...(bloque(o)?{b:o.base.flat().map(Math.round)}:{}),...(TEX[o.mat]?{x:TK.indexOf(o.mat),u:o.tri.flat().flatMap(p=>uv(o,p))}:{})}));
 const etiquettes=rooms.map(r=>{const t=earcut(r.contour);let A=0,x=0,y=0;for(const tr of t){const p=tr.map(i=>r.contour[i]),a=Math.abs(area(p));A+=a;x+=a*(p[0][0]+p[1][0]+p[2][0])/3;y+=a*(p[0][1]+p[1][1]+p[2][1])/3}return{n:r.nom,s:r.surface_modele_m2,p:[x/A,y/A],c:r.contour}})
- .concat([{n:"Jardin privatif",s:objets.filter(o=>o.type=="jardin").reduce((t,o)=>t+Math.abs(area(o.base)),0)/1e6,p:mm([650,705])},{n:"Cours d'eau",p:mm([1045,600])}]);
+ .concat([["Escalier",[262,322]],["Allée d'entrée : parvis de 3,27 m",[45,202]],["Allée principale",[-78,470]],["Porte d'entrée 1,58 m",[158,215]],["Hall : largeur 1,47 m",[198,105]],["Place PMR 5,25 x 3,30 m",[80,690]],["Portillon 1,00 m",[160,685]]].map(([n,p])=>({n,p:mm(p)}))).concat([{n:"Jardin privatif",s:objets.filter(o=>o.type=="jardin").reduce((t,o)=>t+Math.abs(area(o.base)),0)/1e6,p:mm([650,705])},{n:"Cours d'eau",p:mm([1045,600])}]);
 // points de départ de la visite à pied : position (point PDF) et cap en degrés (0 = haut du plan, 90 = droite)
-const visites=[["Entrée",[194,372],88],["Espace de vie",[470,350],195],["Cuisine",[535,250],245],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[556,425],162],["Jardin",[800,420],272],["Garage G7",[150,566],272]].map(([n,p,h])=>({n,p:mm(p),h}));
+const visites=[["Entrée",[194,372],88],["Espace de vie",[470,350],195],["Cuisine",[535,250],245],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[556,425],162],["Jardin",[800,420],272],["Garage G7",[150,566],272],["Allée d'entrée",[-62,202],90],["Hall d'immeuble",[196,140],14],["Place PMR",[35,688],90]].map(([n,p,h])=>({n,p:mm(p),h}));
 const gabarit=fs.readFileSync(path.join(OUT,"gabarit.html"),"utf8");
 const page=(fichiers,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>JSON.stringify({x:fichiers.map(f=>"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f)).toString("base64")),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)}))}));
 W("visionneuse.html",page(TK.map(k=>TEX[k].f.replace(".jpg","_web.jpg")),"Appartement T3-002",n=>n));
 // version à publier : textures en pleine définition, ni nom, ni adresse, ni référence de lot
 fs.mkdirSync(path.join(OUT,"github"),{recursive:true});
-W("github/index.html",page(TK.map(k=>TEX[k].f),"Visite 3D de l'appartement",n=>n.replace(" G7","")));}
+W("github/index.html",page(TK.map(k=>TEX[k].f),"Visite 3D de l'appartement",n=>n=="Garage G7"?"Garage":/^Garage G[56]/.test(n)?"Garage voisin":n));}
 
 // Contrôles
 {const l=objets.filter(o=>o.type=="lit").flatMap(o=>o.base),X=l.map(p=>p[0]),Y=l.map(p=>p[1]);console.log("Lit chambre 1 :",((Math.max(...X)-Math.min(...X))/1000).toFixed(2),"x",((Math.max(...Y)-Math.min(...Y))/1000).toFixed(2),"m")}

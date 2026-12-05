@@ -35,7 +35,7 @@ gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;un
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;uniform float a,tx;uniform sampler2D s;void main(){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*.98:col,a);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
 const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),aq=gl.getAttribLocation(pr,"q");
-const CX=16.1,CY=9.2;
+const CX=14.45,CY=7.75;
 
 // ---- géométrie ----
 function mesh(list){const v=[],e=[];for(const o of list)for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);q.forEach((p,s)=>v.push(...p,...n,...o.c,...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0])));
@@ -57,8 +57,8 @@ const AIDE={"3d":tactile?"1 doigt : tourner · 2 doigts : zoomer, déplacer":"Gl
  visite:tactile?"Manette : marcher · glisser : regarder":"ZQSD ou flèches : marcher · glisser : regarder"};
 function changeMode(m){mode=m;for(const[id,n]of[["b3","3d"],["bp","plan"],["bv","visite"]])$(id).className=n==m?"actif":"";
  $("aide").textContent=AIDE[m];$("joy").style.display=$("lieux").style.display=m=="visite"?"block":"none";$("lb").style.display=m=="visite"?"none":"";stopJoy();ask()}
-function v3(){const a=aspect();yaw=a<1?1.15:.6;pitch=.9;dist=Math.max(18,19/a)*1.45;T=a<1?[-1.5,-1,0]:[0,0,0];changeMode("3d")}
-function vp(){const a=aspect();yaw=a<1?-Math.PI/2:0;pitch=Math.PI/2;const w=a<1?19:34,h=a<1?34:19;dist=Math.max(h*1.2,w*1.08/a)*1.45;T=[0,0,0];changeMode("plan")}
+function v3(){const a=aspect();yaw=a<1?1.15:.6;pitch=.9;dist=Math.max(21,21/a)*1.45;T=a<1?[-1.5,-1,0]:[0,0,0];changeMode("3d")}
+function vp(){const a=aspect();yaw=a<1?-Math.PI/2:0;pitch=Math.PI/2;const w=a<1?23:37,h=a<1?37:23;dist=Math.max(h*1.2,w*1.08/a)*1.45;T=[0,0,0];changeMode("plan")}
 function aller(i){const w=D.w[i];pos=[w.p[0]/1000-CX,w.p[1]/1000-CY];cap=w.h*Math.PI/180;regard=-.18;$("aller").value=i;changeMode("visite")}
 function matrix(){const asp=aspect(),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];let vx,vy,vz,f,n,F;
  if(mode=="visite"){const sh=Math.sin(cap),ch=Math.cos(cap),st=Math.sin(regard),ct=Math.cos(regard),C=[pos[0],pos[1],1.6];

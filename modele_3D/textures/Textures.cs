@@ -43,6 +43,14 @@ public static class Textures
                 r.P[(y * r.W + x) * 3 + c] = (byte)((P[(2 * y * W + 2 * x) * 3 + c] + P[(2 * y * W + 2 * x + 1) * 3 + c] + P[((2 * y + 1) * W + 2 * x) * 3 + c] + P[((2 * y + 1) * W + 2 * x + 1) * 3 + c]) / 4);
             return r;
         }
+        // Quart de tour : pour une pose horizontale
+        public Img Pivoter()
+        {
+            var r = new Img(H, W);
+            for (int y = 0; y < r.H; y++) for (int x = 0; x < r.W; x++) for (int c = 0; c < 3; c++)
+                r.P[(y * r.W + x) * 3 + c] = P[((H - 1 - x) * W + y) * 3 + c];
+            return r;
+        }
         public void Enregistrer(string f, long qualite = 86L)
         {
             using (var b = new Bitmap(W, H, PixelFormat.Format24bppRgb))
@@ -302,7 +310,7 @@ public static class Textures
         tb.Enregistrer(sortie + "\\parquet_solorovere_loft_20x120.jpg");
         tb.Moitie().Enregistrer(sortie + "\\parquet_solorovere_loft_20x120_web.jpg", 66L);
 
-        // ---- Faïence murale de douche 60 x 120 Uniq Intensity Purest Black : 2 x 2 dalles = 1,20 x 2,40 m
+        // ---- Grès mural de douche 60 x 120 Uniq Intensity Purest Black, posé à l'horizontale : 2 x 2 dalles = 2,40 x 1,20 m
         var p61 = Img.Charger(bain + "\\IMG_1061.jpeg");
         var n61 = Redresser(p61, 1659, new double[] { 250,310, 1345,310, 1118,1840, 535,2035 }, 512, 1024);
         var mn = Moyenne(n61);
@@ -311,6 +319,7 @@ public static class Textures
         Poser(tn, n61, 0, 0, false, false, 0); Poser(tn, n61, 512, 0, true, true, 0);
         Poser(tn, n61, 0, 1024, true, false, 0); Poser(tn, n61, 512, 1024, false, true, 0);
         for (int i = 0; i < 2; i++) { Joint(tn, i * 512, 0, 3, 2048, 1.45); Joint(tn, 0, i * 1024, 1024, 3, 1.45); }
+        tn = tn.Pivoter();
         tn.Enregistrer(sortie + "\\uniq_purest_black_60x120.jpg");
         tn.Moitie().Moitie().Enregistrer(sortie + "\\uniq_purest_black_60x120_web.jpg", 72L);
 
