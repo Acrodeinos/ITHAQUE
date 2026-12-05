@@ -118,20 +118,8 @@ module.exports = function salon(ajoute, K, maille, mm) {
   table("piétement", barre(45, -450, 450), 0, 40, "pied métal");
   table("piétement", barre(135, 45, 450), 0, 40, "pied métal");
   table("piétement", barre(315, 45, 450), 0, 40, "pied métal");
-  // chaises : azimut depuis le centre de la table (0 = vers l'est), distance du dossier, orientation du dossier
-  [[-1, 850, -1], [-88, 880, -88], [177, 845, 177], [109, 1125, 125]].forEach(([az, d, dos], i) => {
-    const a = az * Math.PI / 180, b = dos * Math.PI / 180;
-    const back = [C[0] + d * Math.cos(a), C[1] + d * Math.sin(a)], S = [back[0] - 270 * Math.cos(b), back[1] - 270 * Math.sin(b)];
-    const pol = (r, ang) => A3(S[0] + r * Math.cos(ang), S[1] + r * Math.sin(ang));
-    const loc = (x, y) => A3(S[0] + x * Math.cos(b) - y * Math.sin(b), S[1] + x * Math.sin(b) + y * Math.cos(b));
-    let n = 0;
-    const chaise = (nom, poly, z0, z1, mat) => ajoute("CH" + (i + 1) + "_" + (++n), "Chaise " + (i + 1) + " - " + nom, "Mobilier", "chaise", poly, z0, z1, mat);
-    for (const x of [-190, 165]) for (const y of [-190, 165]) chaise("pied", [loc(x, y), loc(x + 25, y), loc(x + 25, y + 25), loc(x, y + 25)], 0, 420, "pied métal");
-    chaise("assise", [loc(-230, -170), loc(-170, -230), loc(150, -230), loc(230, -150), loc(230, 150), loc(150, 230), loc(-170, 230), loc(-230, 170)], 420, 485, "tissu chaise");
-    for (const e of [-0.85, 0.85]) chaise("montant", [pol(215, b + e - 0.05), pol(245, b + e - 0.05), pol(245, b + e + 0.05), pol(215, b + e + 0.05)], 485, 600, "pied métal");
-    const cintre = r => [...Array(17)].map((_, k) => pol(r, b - 1.05 + k * 2.1 / 16));      // dossier d'un seul tenant
-    chaise("dossier matelassé", [...cintre(200), ...cintre(272).reverse()], 600, 825, "tissu chaise");
-  });
+  // chaises (voir chaises.js) : azimut depuis le centre de la table (0 = vers l'est), distance du dossier, orientation du dossier
+  require("./chaises.js")(maille, mm, K, [[-1, 850, -1], [-88, 880, -88], [177, 845, 177], [109, 1125, 125]], { C, A3, RT });
 
   // ---- Télévision : écran plat de format LG OLED 65 pouces (environ 144,1 x 82,6 cm), au mur face au canapé ----
   const P0 = [352.3, 426.4], uw = [0.9507, 0.3103], nw = [0.3103, -0.9507];       // nu de la cloison côté séjour
