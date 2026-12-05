@@ -2,7 +2,7 @@
 // entrée tournée vers le cours d'eau. Dimensions supposées : 80 x 90 cm au sol, 85 cm au faîte.
 module.exports = function cabane(ajoute, maille, mm, K) {
   // repère local (mm) : a le long de la rive, b vers l'eau ; centre à environ 90 cm de la rive
-  const C = [875.5, 719], e = [0.525, -0.851], w = [0.851, 0.525];
+  const C = [884.5, 695], e = [0.352, -0.936], w = [0.936, 0.352];   // décalée vers le sud pour laisser passer la haie
   const pt = (a, b) => [C[0] + (e[0] * a + w[0] * b) / K, C[1] + (e[1] * a + w[1] * b) / K];
   let n = 0;
   const id = () => "CAB" + String(++n).padStart(2, "0"), N = "Cabane aux canards - ";
