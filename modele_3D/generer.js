@@ -228,6 +228,7 @@ require("./cabane.js")(ajoute,maille,mm,K);
 require("./haie.js")(maille,mm);
 require("./exterieur.js")(ajoute,R,K);
 require("./barbecue.js")(ajoute,maille,mm,K);
+require("./brisevue.js")(ajoute,maille,mm,K);
 require("./salon.js")(ajoute,K);
 require("./electricite.js")(ajoute,K);
 const BUREAU=require("./bureau.js")(ajoute,K);
