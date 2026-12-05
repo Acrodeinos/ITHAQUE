@@ -3233,6 +3233,16 @@
    "z": 0,
    "produit": "Novastone White (gris clair) au format 60x120, posé à l'horizontale"
   },
+  "haie feuillage": {
+   "f": "textures/haie.jpg",
+   "w": 1300,
+   "h": 1300,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
   "gazon": {
    "f": "textures/gazon.jpg",
    "w": 4000,
