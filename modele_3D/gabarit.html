@@ -51,13 +51,14 @@ function gonfle(b64){
  return new TextDecoder().decode(o.subarray(0,n));
 }
 const D=/*DATA*/null;
-const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antialias:true});
+const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antialias:true,stencil:true});
 if(!gl)$("aide").textContent="Ce navigateur ne permet pas l'affichage 3D (WebGL).";
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 col;varying vec2 uv;varying float lu;void main(){uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;lu=l;}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform sampler2D s;void main(){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);}"));
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 col;varying vec2 uv;varying float lu;varying vec3 w;void main(){w=p;uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;lu=l;}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform vec4 pc;uniform sampler2D s;varying vec3 w;void main(){if(dot(vec4(w,1.),pc)<0.)discard;gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
 const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),ute=gl.getUniformLocation(pr,"te"),uom=gl.getUniformLocation(pr,"om"),aq=gl.getAttribLocation(pr,"q");
+const upc=gl.getUniformLocation(pr,"pc");gl.uniform4f(upc,0,0,0,1);
 const CX=14.45,CY=7.75;
 
 // ---- reconstruction des volumes à partir de leur contour ----
@@ -103,7 +104,9 @@ function raccords(o,a,b){const mm=p=>[(p[0]+CX)*1000,(p[1]+CY)*1000,p[2]*1000],A
  for(let i=1;i<t.length;i++){const garde=t[i]-t[i-1]>.5&&!raccord((t[i]+t[i-1])/2);if(garde&&debut===null)debut=t[i-1];if(!garde&&t[i]-t[i-1]>.5&&debut!==null){R.push([debut,t[i-1]]);debut=null}}
  if(debut!==null)R.push([debut,L]);
  const pt=t=>[0,1,2].map(k=>a[k]+(b[k]-a[k])*t/L);return R.map(([x,y])=>[pt(x),pt(y)])}
-const solid=mesh(D.o.filter(o=>!o.v&&o.x===undefined)),glass=mesh(D.o.filter(o=>o.v));
+const solid=mesh(D.o.filter(o=>!o.v&&!o.mr&&o.x===undefined)),glass=mesh(D.o.filter(o=>o.v));
+// miroirs plans posés sur un mur, face tournée vers les x croissants : leur face avant reflète la scène
+const miroirs=D.o.filter(o=>o.mr).map(o=>{const x=Math.max(...o.t.filter((_,i)=>i%3==0)),t=[];for(let i=0;i<o.t.length;i+=9)if([0,3,6].every(j=>o.t[i+j]==x))t.push(...o.t.slice(i,i+9));return{x:x/1000-CX,face:mesh([{t,c:o.c}]),tout:mesh([o])}});
 // revêtements texturés : un maillage et une image par produit
 const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null,k:src.t||[.98,.98,.98],mur:src.mur?1:0},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=D.img[src.i];return g});
 // en visite, un terrain neutre sous le modèle évite qu'il flotte dans le ciel
@@ -132,12 +135,24 @@ function matrix(){const asp=aspect(),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];le
  else{const s=f/dist;px=vx.map(x=>x*s/asp);py=vy.map(x=>x*s);pz=vz.map((x,i)=>-(x+(i==3?dist:0))/200);pw=[0,0,0,1]}
  return[0,1,2,3].flatMap(i=>[px[i],py[i],pz[i],pw[i]])}
 function draw(){const r=Math.min(devicePixelRatio||1,2.5),W=Math.round(innerWidth*r),H=Math.round(innerHeight*r);if(c.width!=W||c.height!=H){c.width=W;c.height=H}
- gl.viewport(0,0,W,H);if(mode=="visite")gl.clearColor(.80,.87,.94,1);else gl.clearColor(.933,.941,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const m=matrix();gl.uniformMatrix4fv(um,false,new Float32Array(m));
+ gl.viewport(0,0,W,H);if(mode=="visite")gl.clearColor(.80,.87,.94,1);else gl.clearColor(.933,.941,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const m=matrix();gl.uniformMatrix4fv(um,false,new Float32Array(m));
  const go=([b,n],type)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);A.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,44,i*12)});gl.enableVertexAttribArray(aq);gl.vertexAttribPointer(aq,2,gl.FLOAT,false,44,36);if(n)gl.drawArrays(type,0,n)};
- gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite")go(terrain,gl.TRIANGLES);go(solid[0],gl.TRIANGLES);
+ const opaque=()=>{gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite")go(terrain,gl.TRIANGLES);go(solid[0],gl.TRIANGLES);
  for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(uom,g.mur);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);gl.uniform1f(ut,0)}
- gl.disable(gl.POLYGON_OFFSET_FILL);go(solid[1],gl.LINES);for(const g of sols)go(g.m[1],gl.LINES);
- gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(ua,.37);go(glass[0],gl.TRIANGLES);gl.depthMask(true);
+ gl.disable(gl.POLYGON_OFFSET_FILL);go(solid[1],gl.LINES);for(const g of sols)go(g.m[1],gl.LINES)},
+ vitres=()=>{gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(ua,.37);go(glass[0],gl.TRIANGLES);gl.depthMask(true)};
+ opaque();
+ for(const g of miroirs){const oeil=mode=="visite"?pos[0]:T[0]-Math.sin(yaw)*Math.cos(pitch)*dist;
+  if(mode=="plan"||oeil<=g.x){go(g.tout[0],gl.TRIANGLES);go(g.tout[1],gl.LINES);continue}
+  // 1. repérer au pochoir les points visibles de la glace
+  gl.enable(gl.STENCIL_TEST);gl.clear(gl.STENCIL_BUFFER_BIT);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);gl.colorMask(false,false,false,false);gl.depthMask(false);gl.depthFunc(gl.LEQUAL);go(g.face[0],gl.TRIANGLES);
+  // 2. y effacer la profondeur, puis y dessiner la scène symétrique (seul ce qui est devant le miroir se reflète)
+  gl.stencilFunc(gl.EQUAL,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);gl.colorMask(true,true,true,true);gl.depthMask(true);gl.depthFunc(gl.ALWAYS);gl.depthRange(1,1);go(g.face[0],gl.TRIANGLES);gl.depthRange(0,1);gl.depthFunc(gl.LESS);
+  const r=m.slice();for(let i=0;i<4;i++){r[i]=-m[i];r[12+i]=m[12+i]+2*g.x*m[i]}
+  gl.uniformMatrix4fv(um,false,new Float32Array(r));gl.uniform4f(upc,1,0,0,-g.x-.001);opaque();vitres();
+  // 3. rétablir la vue directe et la profondeur de la glace, avec un léger voile
+  gl.uniformMatrix4fv(um,false,new Float32Array(m));gl.uniform4f(upc,0,0,0,1);gl.depthFunc(gl.ALWAYS);gl.enable(gl.BLEND);gl.uniform1f(ua,.07);go(g.face[0],gl.TRIANGLES);gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);gl.uniform1f(ua,1);gl.disable(gl.STENCIL_TEST)}
+ vitres();
  for(const[d,p]of labels){const q=[0,1,2,3].map(i=>m[i]*p[0]+m[4+i]*p[1]+m[8+i]*p[2]+m[12+i]),x=(q[0]/q[3]+1)/2*innerWidth,y=(1-q[1]/q[3])/2*innerHeight;
   d.style.display=etiquettes&&mode!="visite"&&q[3]>0?"":"none";d.style.left=x+"px";d.style.top=y+"px"}
  let lieu="";if(mode=="visite"){const x=(pos[0]+CX)*1000,y=(pos[1]+CY)*1000,r=D.r.find(r=>r.c&&dans(r.c,x,y));lieu=r?r.n:""}$("ou").textContent=lieu}
