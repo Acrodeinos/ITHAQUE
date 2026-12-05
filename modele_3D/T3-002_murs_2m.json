@@ -3939,6 +3939,71 @@
    "y": 0,
    "z": 0
   },
+  "châtaignier": {
+   "f": "textures/chataignier.jpg",
+   "w": 320,
+   "h": 1200,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "châtaignier grisé": {
+   "f": "textures/chataignier.jpg",
+   "w": 290,
+   "h": 1000,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "teinte": [
+    0.86,
+    0.9,
+    0.94
+   ]
+  },
+  "châtaignier coupe": {
+   "f": "textures/chataignier.jpg",
+   "w": 180,
+   "h": 700,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "teinte": [
+    1.12,
+    1.1,
+    1.04
+   ]
+  },
+  "châtaignier de travers": {
+   "f": "textures/chataignier_travers.jpg",
+   "w": 1200,
+   "h": 320,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "teinte": [
+    0.94,
+    0.93,
+    0.92
+   ]
+  },
+  "châtaignier écorce": {
+   "f": "textures/chataignier_ecorce.jpg",
+   "w": 260,
+   "h": 520,
+   "mur": true,
+   "boite": true,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
   "hêtre massif": {
    "f": "textures/hetre.jpg",
    "w": 800,

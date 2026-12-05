@@ -5,7 +5,8 @@
 // La façade du barbecue est tournée vers la terrasse : tablette à droite et roues à gauche vues depuis la terrasse.
 module.exports = function barbecue(ajoute, maille, mm, K) {
   const e = [0.3096, -0.9509], w = [0.9509, 0.3096];             // a : parallèle à la façade (vers le sud) ; b : vers la rivière
-  const C = [788.67, 638.71];                                    // axe (points PDF)
+  // déplacé de 45 cm vers la gauche (nord), à la demande du propriétaire, pour ne plus être en face du portillon
+  const C = [788.67 - e[0] * 450 / K, 638.71 - e[1] * 450 / K];   // axe (points PDF)
   const pt = (a, b) => [C[0] + (e[0] * a + w[0] * b) / K, C[1] + (e[1] * a + w[1] * b) / K];
   const P = (a, b, z) => [...mm(pt(a, b)), z];
   let n = 0;

@@ -27,6 +27,8 @@ button.actif{background:#2563eb;border-color:#2563eb;color:#fff}
 <div id="joy" aria-label="Manette de déplacement"><div id="pouce"></div></div>
 <div id="barre" class="carte"><button id="b3">3D</button><button id="bp">Plan</button><button id="bv">Visite</button><button id="lb" class="actif">Pièces</button></div>
 <script>
+// ouvert directement depuis le dossier, github/index.html ne peut pas lire ses textures : on ouvre la visionneuse autonome
+if(location.protocol=="file:"&&location.pathname.endsWith("/github/index.html"))location.replace("../visionneuse.html");
 // décompression « deflate » (RFC 1951) des données de la page
 function gonfle(b64){
  const s=atob(b64);let p=0,tampon=0,nb=0,o=new Uint8Array(1<<20),n=0;
