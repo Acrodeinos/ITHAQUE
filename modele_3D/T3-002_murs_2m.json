@@ -2846,7 +2846,7 @@
    ],
    "surface_lue_m2": 31.12,
    "surface_modele_m2": 31.11,
-   "revetement": "terrasse"
+   "revetement": "carrelage Novastone gris clair"
   },
   {
    "id": "S7",
@@ -3131,11 +3131,43 @@
    "x": 8247.1,
    "z": 120,
    "produit": "60x120 Uniq Intensity Purest Black rectifié, code W06223"
+  },
+  "gazon": {
+   "f": "textures/gazon.jpg",
+   "w": 4000,
+   "h": 4000,
+   "o": [
+    5252,
+    13872.1
+   ]
+  },
+  "gazon talus": {
+   "f": "textures/gazon.jpg",
+   "w": 4000,
+   "h": 4000,
+   "o": [
+    9062,
+    9691.7
+   ],
+   "teinte": [
+    0.8,
+    0.82,
+    0.76
+   ]
+  },
+  "eau rivière": {
+   "f": "textures/eau.jpg",
+   "w": 4500,
+   "h": 4500,
+   "o": [
+    24407.8,
+    16835.4
+   ]
   }
  },
  "cours_eau": {
   "largeur": 3000,
-  "niveau_eau": -120,
+  "niveau_eau": -250,
   "contour": [
    [
     24484.5,

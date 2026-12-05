@@ -277,6 +277,76 @@ public static class Textures
         return t;
     }
 
+    // ---------------- Textures dessinées par calcul (sans photo) : gazon et eau, raccordables ----------------
+    static double Grille(int ix, int iy, int graine) { unchecked { int n = ix * 374761393 + iy * 668265263 + graine * 1442695041; n = (n ^ (n >> 13)) * 1274126177; n ^= n >> 16; return (n & 0xffff) / 65535.0; } }
+    // bruit lissé, périodique : "cellules" mailles sur toute la largeur de l'image
+    static double Bruit(double u, double v, int cellules, int graine)
+    {
+        double x = u * cellules, y = v * cellules; int ix = (int)Math.Floor(x), iy = (int)Math.Floor(y);
+        double fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        int a = ((ix % cellules) + cellules) % cellules, b = (a + 1) % cellules, c = ((iy % cellules) + cellules) % cellules, d = (c + 1) % cellules;
+        return (Grille(a, c, graine) * (1 - fx) + Grille(b, c, graine) * fx) * (1 - fy) + (Grille(a, d, graine) * (1 - fx) + Grille(b, d, graine) * fx) * fy;
+    }
+    static void Pixel(Img t, int x, int y, double r, double v, double b, double alpha)
+    {
+        x = ((x % t.W) + t.W) % t.W; y = ((y % t.H) + t.H) % t.H; int o = (y * t.W + x) * 3;
+        t.P[o] = Borne(t.P[o] * (1 - alpha) + b * alpha); t.P[o + 1] = Borne(t.P[o + 1] * (1 - alpha) + v * alpha); t.P[o + 2] = Borne(t.P[o + 2] * (1 - alpha) + r * alpha);
+    }
+    static Img Gazon(int N)
+    {
+        var t = new Img(N, N);
+        for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+        {
+            double u = (double)x / N, v = (double)y / N;
+            double touffe = 0.45 * Bruit(u, v, 5, 1) + 0.30 * Bruit(u, v, 17, 2) + 0.25 * Bruit(u, v, 71, 3), sec = Bruit(u, v, 7, 4);
+            double lum = 0.76 + 0.50 * touffe, jaune = Math.Max(0, sec - 0.55) * 1.3;
+            Pixel(t, x, y, (104 + 46 * jaune) * lum, (137 + 16 * jaune) * lum, (62 - 6 * jaune) * lum, 1);
+        }
+        var h = new Random(2612);
+        for (int n = 0; n < 30000; n++)
+        {
+            double x = h.NextDouble() * N, y = h.NextDouble() * N, a = h.NextDouble() * 6.2832, l = 4 + h.NextDouble() * 9, c = h.NextDouble();
+            double r = 62 + 105 * c, v = 98 + 105 * c, b = 38 + 58 * c;
+            if (h.Next(22) == 0) { r = 178; v = 170; b = 106; }
+            for (int k = 0; k < l; k++) { double f = k / l; Pixel(t, (int)(x + Math.Cos(a) * k), (int)(y + Math.Sin(a) * k), r + 22 * f, v + 22 * f, b + 10 * f, 0.72 * (1 - 0.5 * f)); }
+        }
+        return t;
+    }
+    static Img Eau(int N)
+    {
+        var h = new Random(907);
+        // vagues à nombres d'onde entiers (raccord parfait), crêtes à peu près perpendiculaires au courant
+        var kx = new int[16]; var ky = new int[16]; var ph = new double[16]; var am = new double[16];
+        for (int i = 0; i < 16; i++)
+        {
+            int m = 2 + i / 2;
+            kx[i] = (int)Math.Round(m * 0.45 + (h.NextDouble() - 0.5) * (2 + i * 0.5)); ky[i] = (int)Math.Round(m * 1.35 + (h.NextDouble() - 0.5) * (2 + i * 0.4));
+            ph[i] = h.NextDouble() * 6.2832; am[i] = 1.0 / Math.Pow(1.0 + Math.Sqrt(kx[i] * kx[i] + ky[i] * ky[i]), 0.95);
+        }
+        var z = new double[N * N];
+        for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+        {
+            double u = (double)x / N, v = (double)y / N, du = 0.050 * (Bruit(u, v, 6, 11) - 0.5), dv = 0.050 * (Bruit(u, v, 6, 12) - 0.5), s = 0;
+            for (int i = 0; i < 16; i++) s += am[i] * Math.Sin(6.283185 * (kx[i] * (u + du) + ky[i] * (v + dv)) + ph[i]);
+            z[y * N + x] = s + 0.16 * (Bruit(u, v, 43, 13) - 0.5);
+        }
+        var t = new Img(N, N);
+        for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+        {
+            double s = z[y * N + x], gx = z[y * N + (x + 3) % N] - s, gy = z[((y + 3) % N) * N + x] - s;
+            double n = Math.Max(0, Math.Min(1, 0.5 + s * 0.55)), reflet = Math.Pow(Math.Max(0, Math.Min(1, (-gx * 0.5 - gy) * 9.0)), 2.2), fond = Bruit((double)x / N, (double)y / N, 4, 14);
+            double r = 34 + 56 * n + 10 * fond, v = 82 + 70 * n + 8 * fond, b = 92 + 70 * n - 6 * fond;
+            Pixel(t, x, y, r + (214 - r) * reflet * 0.8, v + (236 - v) * reflet * 0.8, b + (240 - b) * reflet * 0.8, 1);
+        }
+        return t;
+    }
+    public static string Nature(string sortie)
+    {
+        var g = Gazon(1024); g.Enregistrer(sortie + "\\gazon.jpg", 80L); g.Moitie().Enregistrer(sortie + "\\gazon_web.jpg", 48L);
+        var e = Eau(1024); e.Enregistrer(sortie + "\\eau.jpg", 82L); e.Moitie().Enregistrer(sortie + "\\eau_web.jpg", 55L);
+        return "gazon " + Teinte(g) + " | eau " + Teinte(e);
+    }
+
     public static string Fabriquer(string projet, string sortie)
     {
         string carrelage = projet + "\\carrelage", bain = projet + "\\salle de bain";
@@ -323,6 +393,7 @@ public static class Textures
         tn.Enregistrer(sortie + "\\uniq_purest_black_60x120.jpg");
         tn.Moitie().Moitie().Enregistrer(sortie + "\\uniq_purest_black_60x120_web.jpg", 72L);
 
+        Nature(sortie);
         return "carrelage " + Teinte(tc) + " | parquet " + Teinte(tb) + " | lames par nuance " + bilan + " | noir " + Teinte(tn);
     }
 }
