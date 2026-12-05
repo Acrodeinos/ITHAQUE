@@ -37,4 +37,33 @@ module.exports = function haie(maille, mm) {
     }
     maille("J03P" + n, "Haie - jeunes pousses", "herbacée", pousses, mat);
   }
+
+  // ---- Haie de part et d'autre du portillon (place PMR / jardin) : même feuillage et même silhouette, 1,20 m ----
+  const X = [158.9, 180.5], HB = 1200;
+  for (const [id, y0, y1, nb, jeunes] of [["HA1", 706.8, 772.2, 5, 16], ["HA2", 658.1, 663, 1, 0]]) {
+    const R = [...Array(nb + 1)].map((_, i) => {
+      const y = y0 + (y1 - y0) * i / nb, creux = alea(-35, 25);
+      return S.map(([s, z], k) => {
+        const bord = k === 0 || k === M - 1, f = Math.min(1, Math.max(0, (s - 738.6) / 33));
+        const x = Math.min(X[1], Math.max(X[0], X[0] + (X[1] - X[0]) * f + (bord ? 0 : alea(-1.6, 1.6))));
+        const zz = bord ? 0 : Math.min(HB, z * HB / 2000 + alea(-45, 45) + (z > 1700 ? creux : 0));
+        return [...mm([x, i % nb ? y + alea(-2, 2) : y]), Math.round(zz)];
+      });
+    });
+    const t = [];
+    for (let i = 0; i < nb; i++) for (let k = 0; k < M; k++) { const j = (k + 1) % M; t.push([R[i][k], R[i + 1][j], R[i + 1][k]], [R[i][k], R[i][j], R[i + 1][j]]); }
+    for (const [i, sens] of [[0, -1], [nb, 1]]) {
+      const A = R[i], c = [0, 1, 2].map(d => A.reduce((s, p) => s + p[d], 0) / M);
+      for (let k = 0; k < M; k++) { const j = (k + 1) % M; t.push(sens > 0 ? [c, A[k], A[j]] : [c, A[j], A[k]]); }
+    }
+    maille(id, "Haie du portillon", "haie", t, "haie feuillage");
+    const pousses = [];
+    for (let i = 0; i < jeunes; i++) {
+      const p = R[Math.floor(alea(0, nb + 0.99))][3 + Math.floor(alea(0, 6))], r = alea(24, 38);
+      const q = [p[0] + alea(-70, 70), p[1] + alea(-70, 70), Math.min(HB + 80, p[2] + alea(50, 120))];
+      const b = [[p[0], p[1] - r, p[2] - 15], [p[0], p[1] + r, p[2] - 15], [p[0] + r, p[1], p[2] + r]];
+      pousses.push([b[0], b[2], b[1]], [b[0], b[1], q], [b[1], b[2], q], [b[2], b[0], q]);
+    }
+    if (jeunes) maille(id + "P", "Haie - jeunes pousses", "herbacée", pousses, "feuillage");
+  }
 };

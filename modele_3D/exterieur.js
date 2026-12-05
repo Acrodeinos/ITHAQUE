@@ -134,13 +134,13 @@ module.exports = function exterieur(ajoute, R, K) {
   clot("Portillon - traverse", "portillon", R(156.5, 666, 157.9, 703.8), 1130, 1185);
   for (let i = 0; i < 10; i++) { const y = 666.3 + i * 4.07; clot("Portillon - barreau", "portillon", R(156.8, y, 157.6, y + 0.8), 175, 1130); }
   clot("Portillon - poignée", "portillon", R(155.4, 698.5, 156.5, 702), 960, 1000);
-  pose("HA", "Haie", J, "haie", R(158.9, 706.8, 180.5, 772.2), 0, 1200, "haie");
-  pose("HA", "Haie", J, "haie", R(158.9, 658.1, 180.5, 663), 0, 1200, "haie");
+  // les deux tronçons de haie de part et d'autre du portillon sont dessinés par haie.js
   pose("PA", "Passage pavé du portillon", J, "marquage", R(158.9, 666, 180.5, 703.8), 0, 6, "pavés");
 
-  // ---- Canapé 2,00 x 0,92 m, chambre 2, adossé à la cloison de la salle d'eau (hauteurs supposées) ----
-  const M = "Mobilier", x0 = 196, x1 = x0 + 2000 / K, y0 = 537.6, y1 = y0 + 920 / K, bras = 180 / K, mi = (x0 + x1) / 2;
-  const sofa = (nom, a, b, c, d, z0, z1, mat) => pose("CAN", "Canapé - " + nom, M, "canapé", R(a, b, c, d), z0, z1, mat);
+  // ---- Canapé 2,00 x 0,92 m, chambre 2, adossé au mur ouest depuis l'angle de la salle d'eau (hauteurs supposées) ----
+  // x : le long de la longueur (du sud au nord) ; y : profondeur, du dossier (contre le mur) vers l'assise
+  const M = "Mobilier", x0 = 538, x1 = x0 + 2000 / K, y0 = 195.2 + 15 / K, y1 = y0 + 920 / K, bras = 180 / K, mi = (x0 + x1) / 2;
+  const sofa = (nom, a, b, c, d, z0, z1, mat) => pose("CAN", "Canapé - " + nom, M, "canapé", R(b, a, d, c), z0, z1, mat);
   for (const x of [x0 + 1, x1 - 3]) for (const y of [y0 + 1, y1 - 3]) sofa("pied", x, y, x + 2, y + 2, 0, 80, "bois");
   sofa("assise", x0, y0, x1, y1, 80, 300, "canapé");
   sofa("dossier", x0, y0, x1, y0 + 220 / K, 300, 850, "canapé");
