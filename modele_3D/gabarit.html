@@ -37,6 +37,17 @@ gl.linkProgram(pr);gl.useProgram(pr);
 const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),aq=gl.getAttribLocation(pr,"q");
 const CX=14.45,CY=7.75;
 
+// ---- reconstruction des volumes à partir de leur contour ----
+function decoupe(p){const idx=p.map((_,i)=>i),T=[],cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let garde=0;
+ while(idx.length>3&&garde++<1000){let fait=false;for(let i=0;i<idx.length;i++){const n=idx.length,a=idx[(i+n-1)%n],b=idx[i],c=idx[(i+1)%n],v=cr(p[a],p[b],p[c]);if(Math.abs(v)<1e-6){idx.splice(i,1);fait=true;break}if(v<0)continue;
+  if(idx.some(j=>j!=a&&j!=b&&j!=c&&cr(p[a],p[b],p[j])>=-1e-6&&cr(p[b],p[c],p[j])>=-1e-6&&cr(p[c],p[a],p[j])>=-1e-6))continue;T.push([a,b,c]);idx.splice(i,1);fait=true;break}if(!fait)break}
+ if(idx.length==3)T.push(idx.slice());return T}
+for(const o of D.o){const b=[];for(let i=0;i<o.p.length;i+=2)b.push([o.p[i],o.p[i+1]]);const t=decoupe(b),tri=[],z1=o.z[o.z.length-1],z0=o.z[0];
+ for(const[a,c,d]of t){tri.push([[...b[a],z1],[...b[c],z1],[...b[d],z1]]);if(o.z.length>1)tri.push([[...b[a],z0],[...b[d],z0],[...b[c],z0]])}
+ if(o.z.length>1)b.forEach((p,i)=>{const s=b[(i+1)%b.length];tri.push([[...p,z0],[...s,z0],[...s,z1]],[[...p,z0],[...s,z1],[...p,z1]])});
+ o.t=tri.flat(2).map(Math.round);o.c=D.m[o.c];if(o.b)o.b=o.p;
+ if(o.x!==undefined){const T=D.x[o.x];o.u=tri.flat().flatMap(p=>T.mur?[(p[0]-T.x)/T.w,-(p[2]-T.z)/T.h]:[(p[0]-T.o[0])/T.w,(p[1]-T.o[1])/T.h])}}
+
 // ---- géométrie ----
 function mesh(list){const v=[],e=[];for(const o of list)for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);q.forEach((p,s)=>v.push(...p,...n,...o.c,...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0])));
  for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))e.push(...a,0,0,1,.12,.12,.14,0,0,...b,0,0,1,.12,.12,.14,0,0)}}
@@ -46,7 +57,7 @@ function diag(o,a,b){if(!o.E){o.E=new Map();for(let i=0;i<o.t.length;i+=9){const
  const f=p=>[Math.round((p[0]+CX)*1000),Math.round((p[1]+CY)*1000),Math.round(p[2]*1000)].join();const L=o.E.get([f(a),f(b)].sort().join("|"));return L&&L.length==2&&L[0]==L[1]}
 const solid=mesh(D.o.filter(o=>!o.v&&o.x===undefined)),glass=mesh(D.o.filter(o=>o.v));
 // revêtements texturés : un maillage et une image par produit
-const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=src;return g});
+const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=src.s;return g});
 const labels=D.r.map(r=>{const d=document.createElement("div");d.className="l";d.innerHTML=r.n+(r.s?"<br>"+r.s.toFixed(2).replace(".",",")+" m²":"");document.body.appendChild(d);return[d,[r.p[0]/1000-CX,r.p[1]/1000-CY,.02]]});
 
 // ---- caméra ----

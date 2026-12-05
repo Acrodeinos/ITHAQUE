@@ -287,19 +287,26 @@ let js=Buffer.from(JSON.stringify(j));js=Buffer.concat([js,Buffer.alloc((4-js.le
 // Visionneuse HTML autonome (WebGL, sans bibliothèque) : ordinateur et iPhone
 {// obstacles de la visite à pied : tout volume à hauteur de corps, sauf portes et portes-fenêtres (l'allège V04 bloque)
 const bloque=o=>o.balise!="Cuisine réseaux"&&o.z1>300&&o.z0<1500&&!["porte de garage","porte","portillon","marquage","seuil","pièce"].includes(o.type)&&(o.type!="fenêtre"||o.id.startsWith("V04"));
-const obj=objets.map(o=>({c:MAT[o.mat],v:o.mat=="verre",t:o.tri.flat(2).map(Math.round),...(bloque(o)?{b:o.base.flat().map(Math.round)}:{}),...(TEX[o.mat]?{x:TK.indexOf(o.mat),u:o.tri.flat().flatMap(p=>uv(o,p).map(v=>+v.toFixed(3)))}:{})}));
+// données compactes : chaque volume est décrit par son contour et ses hauteurs, la page reconstruit les triangles
+const palette=Object.keys(MAT);
+const obj=objets.map(o=>({c:palette.indexOf(o.mat),...(o.mat=="verre"?{v:1}:{}),p:o.base.flat().map(v=>Math.round(v*10)/10),z:o.z0==o.z1?[o.z1]:[o.z0,o.z1],...(bloque(o)?{b:1}:{}),...(TEX[o.mat]?{x:TK.indexOf(o.mat)}:{})}));
 const etiquettes=rooms.map(r=>{const t=earcut(r.contour);let A=0,x=0,y=0;for(const tr of t){const p=tr.map(i=>r.contour[i]),a=Math.abs(area(p));A+=a;x+=a*(p[0][0]+p[1][0]+p[2][0])/3;y+=a*(p[0][1]+p[1][1]+p[2][1])/3}return{n:r.nom,s:r.surface_modele_m2,p:[x/A,y/A],c:r.contour}})
  .concat([["Escalier",[262,322]],["Allée d'entrée : parvis de 3,27 m",[45,202]],["Allée principale",[-78,470]],["Porte d'entrée 1,58 m",[158,215]],["Hall : largeur 1,47 m",[198,105]],["Place PMR 5,25 x 3,30 m",[80,690]],["Portillon 1,00 m",[160,685]]].map(([n,p])=>({n,p:mm(p)}))).concat([{n:"Jardin privatif",s:objets.filter(o=>o.type=="jardin").reduce((t,o)=>t+Math.abs(area(o.base)),0)/1e6,p:mm([650,705])},{n:"Cours d'eau",p:mm([1045,600])}]);
 // points de départ de la visite à pied : position (point PDF) et cap en degrés (0 = haut du plan, 90 = droite)
-const visites=[["Entrée",[194,372],88],["Espace de vie",[388,258],38],["Cuisine",[535,250],245],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[580,392],332],["Jardin",[800,420],272],["Garage G7",[150,566],272],["Coin télé",[428,352],338],["Salle à manger",[455,212],48],["Allée d'entrée",[-62,202],90],["Hall d'immeuble",[196,140],14],["Place PMR",[35,688],90]].map(([n,p,h])=>({n,p:mm(p),h}));
+const visites=[["Entrée",[194,372],88],["Espace de vie",[388,258],38],["Cuisine",[520,190],268],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[580,392],332],["Jardin",[800,420],272],["Garage G7",[150,566],272],["Coin télé",[428,352],338],["Salle à manger",[448,197],42],["Allée d'entrée",[-62,202],90],["Hall d'immeuble",[196,140],14],["Place PMR",[35,688],90]].map(([n,p,h])=>({n,p:mm(p),h}));
 const gabarit=fs.readFileSync(path.join(OUT,"gabarit.html"),"utf8");
-const page=(fichiers,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>JSON.stringify({x:fichiers.map(f=>"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f)).toString("base64")),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)}))}));
+const page=(fichiers,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>JSON.stringify({x:fichiers.map((f,i)=>{const t=TEX[TK[i]];return{s:"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f)).toString("base64"),w:t.w,h:t.h,...(t.mur?{mur:1,x:t.x,z:t.z}:{o:t.o})}}),m:palette.map(k=>MAT[k]),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)}))}));
 W("visionneuse.html",page(TK.map(k=>TEX[k].f.replace(".jpg","_web.jpg")),"Appartement T3-002",n=>n));
 // version à publier : textures en pleine définition, ni nom, ni adresse, ni référence de lot
 fs.mkdirSync(path.join(OUT,"github"),{recursive:true});
 W("github/index.html",page(TK.map(k=>TEX[k].f),"Visite 3D de l'appartement",n=>n=="Garage G7"?"Garage":/^Garage G[56]/.test(n)?"Garage voisin":n));}
 
 // Contrôles
+console.log("Triangles du modèle :",objets.reduce((t,o)=>t+o.tri.length,0));
+{const as=objets.filter(o=>/^AS\d/.test(o.id)),u=[-0.3099,0.9508],n=[0.9508,0.3099],F=mm([437.8+0.32587*(645.2-453.1),453.1]);
+ const proj=(l,v)=>l.flatMap(o=>o.base).map(p=>(p[0]-F[0])*v[0]+(p[1]-F[1])*v[1]),b=proj(as,n),a=proj(as,u);
+ const porte=mm([424.3+0.32587*(645.2-512)+12.2,515.98]),pa=(porte[0]-F[0])*u[0]+(porte[1]-F[1])*u[1];
+ console.log("Assises terrasse :",new Set(as.map(o=>o.id.split("_")[0])).size,"| dos des chaises à la façade",(Math.min(...b)/1000).toFixed(2),"m | à la rive côté jardin",((2200-Math.max(...b))/1000).toFixed(2),"m | fauteuil jusqu'à la porte-fenêtre chambre 1",((pa-Math.max(...a))/1000).toFixed(2),"m")}
 {const t=objets.find(o=>o.nom==="Table de jardin - plateau").base,u=[-0.3099,0.9508],n=[0.9508,0.3099],F=mm([437.8+0.32587*(645.2-453.1),453.1]);
  const a=t.map(p=>(p[0]-F[0])*u[0]+(p[1]-F[1])*u[1]),b=t.map(p=>(p[0]-F[0])*n[0]+(p[1]-F[1])*n[1]),porte=mm([424.3+0.32587*(645.2-512)+12.2,515.98]),pa=(porte[0]-F[0])*u[0]+(porte[1]-F[1])*u[1],largeur=((591.2-(437.8+0.32587*(645.2-442.3)))*0.9508*K);
  const m=v=>(v/1000).toFixed(2);

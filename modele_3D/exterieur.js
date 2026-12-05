@@ -156,5 +156,47 @@ module.exports = function exterieur(ajoute, R, K) {
     for (const a of [-915, 915]) for (const b of [-350, 350]) T("pied", rond(a, b, 33), 0, 700, "alu anthracite");
     T("bague porte-parasol", rond(0, 0, 45, 14), 760, 763, "inox");
     T("trou porte-parasol", rond(0, 0, 27, 14), 763, 764, "noir");
+
+    // ---- Assises Fatboy "Toní" (pages du dossier "terrasse"), anthracite comme la table ----
+    //   2 x Toní Armchair 59,5 x 54,5 x 80,5 cm aux deux petits côtés ; 6 x Toní Chair 51,5 x 54,5 x 80,5 cm sur les longs côtés
+    const COUL = "alu anthracite", D2 = 272;                      // demi-profondeur
+    let num = 0;
+    const assise = (modele, ca, cb, av, bras) => {                  // centre (a, b) et direction "avant" (vers la table)
+      const id = ++num, lat = [-av[1], av[0]];
+      let m = 0;
+      const p = (x, y) => q(ca + lat[0] * x + av[0] * y, cb + lat[1] * x + av[1] * y);
+      const piece = (nom, poly, z0, z1) => pose("AS" + id, modele + " " + id + " - " + nom, "Terrasse", "chaise", poly, z0, z1, COUL);
+      const tube = (x, y, ray, z0, z1, nom) => piece(nom, [...Array(8)].map((_, i) => p(x + ray * Math.cos(i * Math.PI / 4), y + ray * Math.sin(i * Math.PI / 4))), z0, z1);
+      const barre = (x0, y0, x1, y1, e, z0, z1, nom) => { const l = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / l * e / 2, ny = (x1 - x0) / l * e / 2; piece(nom, [p(x0 + nx, y0 + ny), p(x1 + nx, y1 + ny), p(x1 - nx, y1 - ny), p(x0 - nx, y0 - ny)], z0, z1); };
+      // assise ronde : jonc tubulaire et disque perforé
+      const CY = 20, an = (r, i) => p(r * Math.cos(i * Math.PI / 6), CY + r * Math.sin(i * Math.PI / 6));
+      for (let i = 0; i < 12; i++) piece("jonc d'assise", [an(196, i), an(224, i), an(224, i + 1), an(196, i + 1)], 432, 468);
+      piece("assise perforée", [...Array(12)].map((_, i) => an(196, i)), 446, 460);
+      for (const x of [-165, 165]) {
+        tube(x, 178, 19, 0, 432, "pied avant");
+        tube(x * 1.18, -232, 19, 0, 805, "pied arrière et montant");
+        barre(x * 0.93, -128, x * 1.18, -218, 26, 436, 462, "raccord");
+      }
+      // dossier cintré : traverses et panneau perforé entre les deux montants
+      const arc = [[-176, -232], [-90, -258], [0, -267], [90, -258], [176, -232]];
+      for (let i = 0; i < 4; i++) {
+        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 26, 776, 805, "traverse haute");
+        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 12, 628, 776, "dossier perforé");
+        barre(arc[i][0], arc[i][1], arc[i + 1][0], arc[i + 1][1], 26, 605, 628, "traverse basse");
+      }
+      if (bras) for (const c of [-1, 1]) {
+        barre(c * 215, -232, c * 278, -165, 34, 642, 672, "accoudoir");
+        barre(c * 278, -165, c * 278, 135, 34, 642, 672, "accoudoir");
+      }
+    };
+    // longs côtés : trois chaises, avant glissé de 25 cm sous le plateau
+    // La chaise du milieu côté façade (intérieur) est présentée reculée de 20 cm et pivotée de 18°
+    const RECUL = 200, PIVOT = 18 * Math.PI / 180;
+    for (const side of [-1, 1]) for (const a of [-620, 0, 620]) {
+      const tiree = side < 0 && a === 0, b = side * (l - 250 + D2 + (tiree ? RECUL : 0));
+      assise("Chaise", a, b, tiree ? [Math.sin(PIVOT), Math.cos(PIVOT)] : [0, -side], false);
+    }
+    // petits côtés : un fauteuil à accoudoirs, avant glissé de 20 cm sous le plateau
+    for (const side of [-1, 1]) assise("Fauteuil", side * (L - 200 + D2), 0, [-side, 0], true);
   }
 };
