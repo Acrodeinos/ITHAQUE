@@ -66,7 +66,7 @@ module.exports = function exterieur(ajoute, R, K) {
   mur("Gaine technique", R(301.5, 137.8, 333, 172.6), "cloison");
 
   // ---- Cage d'escalier : 18 hauteurs de 17,3 cm (plan), volée droite, quart tournants, volée de retour ----
-  mur("Cage d'escalier - mur ouest", R(226.1, 239.1, 238.3, 302.6), "séparatif");
+  pose("EN", "Cage d'escalier - mur ouest", IMM, "mur", R(226.1, 239.1, 238.3, 302.6), 0, 3000, "séparatif");   // 3 m comme M10 à M12
   mur("Local ménage", R(283.9, 239.1, 297.7, 242.9), "cloison");
   mur("Local ménage", R(331.7, 239.1, 333, 242.9), "cloison");
   porteFermee("Porte local ménage", R(297.7, 240.3, 331.7, 241.5));

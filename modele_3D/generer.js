@@ -1,6 +1,7 @@
 // Génère le modèle 3D du T3-002 (plan A3, 1/75, indice E). Usage : node generer.js
 const fs=require("fs"),path=require("path");const OUT=__dirname;
 const H=2000, DALLE=200, ALLEGE=1000;
+const H_CAGE=3000, MURS_CAGE=["M10","M11","M12"];   // cage d'escalier : montée à 3 m pour la détacher de l'appartement
 const K=25.4/72*75;                 // mm réels par point PDF à l'échelle 1/75
 const OX=-42.5, OY=133.7;           // coin inférieur gauche de l'emprise (pt PDF)
 const mm=([x,y])=>[+((x-OX)*K).toFixed(1),+((y-OY)*K).toFixed(1)];
@@ -104,8 +105,8 @@ function prisme(poly,z0,z1){const b=ccw(poly),n=b.length,t=earcut(b),tri=[];
  for(const[a,c,d]of t){tri.push([[...b[a],z1],[...b[c],z1],[...b[d],z1]]);tri.push([[...b[a],z0],[...b[d],z0],[...b[c],z0]])}
  for(let i=0;i<n;i++){const p=b[i],q=b[(i+1)%n];tri.push([[...p,z0],[...q,z0],[...q,z1]]);tri.push([[...p,z0],[...q,z1],[...p,z1]])}return tri}
 const objets=[];
-const mur=murs.map(([id,type,p])=>({id,type,contour:ccw(p.map(mm))}));
-for(const m of mur)objets.push({id:m.id,balise:/^T/.test(m.id)?"Terrasse":/^GA/.test(m.id)?"Garage":"Murs",type:m.type,base:m.contour,z0:0,z1:H,mat:/^(T|GA)/.test(m.id)?"séparatif":m.type=="gaine placo"?"cloison":m.type});
+const mur=murs.map(([id,type,p])=>({id,type,contour:ccw(p.map(mm)),hauteur:MURS_CAGE.includes(id)?H_CAGE:H}));
+for(const m of mur)objets.push({id:m.id,balise:/^T/.test(m.id)?"Terrasse":/^GA/.test(m.id)?"Garage":"Murs",type:m.type,base:m.contour,z0:0,z1:m.hauteur,mat:/^(T|GA)/.test(m.id)?"séparatif":m.type=="gaine placo"?"cloison":m.type});
 for(const v of vitrages)objets.push({id:v.id,nom:v.nom,balise:"Ouvertures",type:"fenêtre",base:ccw(v.poly.map(mm)),z0:v.z0,z1:v.z1,mat:v.mat});
 objets.push({id:"DALLE",balise:"Dalles",type:"dalle",base:ccw(emprise.map(mm)),z0:-DALLE,z1:0,mat:"dalle"});
 objets.push({id:"DALLE_T",balise:"Terrasse",type:"dalle",base:ccw(pieces.find(p=>p[0]=="S6")[3].map(mm)),z0:-DALLE,z1:0,mat:"dalle"});
