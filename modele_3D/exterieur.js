@@ -20,15 +20,29 @@ module.exports = function exterieur(ajoute, R, K) {
   sol("Parvis nord", EXT, R(-42.5, 210.7, 155.9, 230), "chaussée");
   sol("Dalle abri vélos", EXT, R(-42.5, 230, 155.9, 302.6), "dalle");
 
-  // Façade du bâtiment voisin qui borde le parvis au sud (portes de service)
   const IMM = "Entrée immeuble";
   const mur = (nom, poly, mat = "façade", balise = IMM) => pose("EN", nom, balise, "mur", poly, 0, 2000, mat);
   const porteFermee = (nom, poly, mat = "porte immeuble", balise = IMM) => pose("PF", nom, balise, "porte fermée", poly, 0, 2000, mat);
-  mur("Façade sud du parvis", R(-42.5, 172.6, -36.9, 179.2));
-  mur("Façade sud du parvis", R(11.7, 172.6, 105.7, 179.2));
-  mur("Façade sud du parvis", R(150.4, 172.6, 155.9, 179.2));
-  porteFermee("Porte de service", R(-36.9, 176, 11.7, 177.4));
-  porteFermee("Porte de service", R(105.7, 176, 150.4, 177.4));
+
+  // ---- Chaufferie et station de lavage, à droite de l'accès principal (plan de masse, coordonnées du plan) ----
+  // Intérieurs : station de lavage 2,10 x 3,64 m (7,64 m2), chaufferie 2,90 x 3,64 m (10,55 m2).
+  // Le mur est de la chaufferie est le mur ouest du hall. Équipements non détaillés au plan : seul le siphon est figuré.
+  const LOC = "Locaux communs";
+  const masse = (x0, y0, x1, y1) => R(MX(x0), MY(y0), MX(x1), MY(y1));
+  sol("Dalle chaufferie et station de lavage", LOC, masse(776.4, 555.8, 1082.4, 795.9), "dalle");
+  for (const [x0, x1] of [[776.4, 796.2], [875.5, 1008.8], [1064.5, 1082.4]]) mur("Mur sur le parvis", masse(x0, 784.5, x1, 795.9), "façade", LOC);
+  mur("Mur ouest de la station de lavage", masse(776.4, 578.1, 787.5, 784.5), "façade", LOC);
+  mur("Refend station de lavage / chaufferie", masse(906.5, 578.1, 918, 784.5), "séparatif", LOC);
+  mur("Mur sud chaufferie et station de lavage", masse(776.4, 566.6, 1082.4, 578.1), "séparatif", LOC);
+  mur("Doublage sud de la chaufferie", masse(918, 555.8, 1082.4, 566.6), "cloison", LOC);
+  mur("Station de lavage - coffre", masse(893.8, 759, 896.4, 784.5), "cloison", LOC);
+  mur("Station de lavage - coffre", masse(896.4, 759, 906.5, 761.6), "cloison", LOC);
+  // portes représentées ouvertes vers l'intérieur, comme au plan (hauteur arrêtée à 2 m)
+  const vantail = (nom, poly) => pose("PL", nom, LOC, "porte", poly, 0, 2000, "porte immeuble");
+  vantail("Porte station de lavage - grand vantail", masse(796.2, 736.5, 798.8, 784.5));
+  vantail("Porte station de lavage - petit vantail", masse(872.9, 766.8, 875.5, 784.5));
+  vantail("Porte chaufferie", masse(1061.9, 731.5, 1064.5, 784.5));
+  pose("SI", "Station de lavage - siphon de sol", LOC, "siphon", [...Array(16)].map((_, i) => [MX(847 + 6.2 * Math.cos(i * Math.PI / 8)), MY(681.5 + 6.2 * Math.sin(i * Math.PI / 8))]), 0, 8, "inox");
 
   // ---- Hall d'immeuble ----
   sol("Dalle hall et escalier", IMM, [[155.9, 22], [301.5, 22], [301.5, 137.8], [333, 137.8], [333, 337], [238.3, 337], [238.3, 302.6], [155.9, 302.6]], "dalle");

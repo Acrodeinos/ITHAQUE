@@ -3140,6 +3140,56 @@
    "surface_lue_m2": 10.08,
    "surface_modele_m2": 10.08,
    "revetement": "sol abri vélos"
+  },
+  {
+   "id": "S12",
+   "nom": "Station de lavage",
+   "contour": [
+    [
+     48.5,
+     -2637.9
+    ],
+    [
+     2147.5,
+     -2637.9
+    ],
+    [
+     2147.5,
+     1002.8
+    ],
+    [
+     48.5,
+     1002.8
+    ]
+   ],
+   "surface_lue_m2": 7.64,
+   "surface_modele_m2": 7.64,
+   "revetement": "sol hall"
+  },
+  {
+   "id": "S13",
+   "nom": "Chaufferie",
+   "contour": [
+    [
+     2350.4,
+     -2637.9
+    ],
+    [
+     5246.7,
+     -2637.9
+    ],
+    [
+     5246.7,
+     1002.8
+    ],
+    [
+     2350.4,
+     1002.8
+    ]
+   ],
+   "surface_lue_m2": 10.55,
+   "surface_modele_m2": 10.54,
+   "revetement": "sol hall"
   }
  ],
  "revetements": {
@@ -3169,8 +3219,19 @@
    "h": 1200,
    "mur": true,
    "x": 8247.1,
-   "z": 120,
+   "y": 10485.4,
+   "z": 0,
    "produit": "60x120 Uniq Intensity Purest Black rectifié, code W06223"
+  },
+  "carrelage mural Novastone gris clair": {
+   "f": "textures/novastone_gris_clair_60x120.jpg",
+   "w": 2400,
+   "h": 1200,
+   "mur": true,
+   "x": 8237.1,
+   "y": 10475.4,
+   "z": 0,
+   "produit": "Novastone White (gris clair) au format 60x120, posé à l'horizontale"
   },
   "gazon": {
    "f": "textures/gazon.jpg",

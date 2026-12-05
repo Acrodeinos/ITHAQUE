@@ -372,6 +372,26 @@ public static class Textures
         tc.Enregistrer(sortie + "\\novastone_gris_clair_60x60.jpg");
         tc.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x60_web.jpg", 52L);
 
+        // ---- Même grès Novastone White au format 60 x 120 posé à l'horizontale (murs de la salle d'eau) : 2 x 2 dalles = 2,40 x 1,20 m
+        // chaque grande dalle fond deux relevés de 60 x 60 sur 25 cm, pour garder l'échelle du grain sans raccord visible
+        var tm = new Img(2048, 1024);
+        int[][] paires = { new[] { 0, 1 }, new[] { 2, 3 }, new[] { 1, 2 }, new[] { 3, 0 } };
+        for (int n = 0; n < 4; n++)
+        {
+            var g1 = d[paires[n][0]]; var g2 = d[paires[n][1]];
+            for (int y = 0; y < 512; y++) for (int x = 0; x < 1024; x++)
+            {
+                double a = Math.Max(0, Math.Min(1, (x - 405) / 214.0)); a = a * a * (3 - 2 * a);
+                int x1 = x < 512 ? x : 1023 - x, x2 = x >= 512 ? x - 512 : 511 - x;
+                int yy = n >= 2 ? 511 - y : y;
+                int X = (n % 2) * 1024 + x, Y = (n / 2) * 512 + y;
+                for (int c = 0; c < 3; c++) tm.P[(Y * 2048 + X) * 3 + c] = Borne(g1.P[(yy * 512 + x1) * 3 + c] * (1 - a) + g2.P[(yy * 512 + x2) * 3 + c] * a);
+            }
+        }
+        for (int i = 0; i < 2; i++) { Joint(tm, i * 1024, 0, 3, 1024, 0.80); Joint(tm, 0, i * 512, 2048, 3, 0.80); }
+        tm.Enregistrer(sortie + "\\novastone_gris_clair_60x120.jpg");
+        tm.Moitie().Enregistrer(sortie + "\\novastone_gris_clair_60x120_web.jpg", 55L);
+
         // ---- Grès imitation parquet 20 x 120 : 48 lames différentes sur 3,20 x 3,60 m, sens vertical
         var p60 = Img.Charger(carrelage + "\\IMG_1060.jpeg");
         var src = Redresser(p60, 2212, new double[] { 201,751, 1860,772, 1848,1034, 213,1025 }, LL, LW);

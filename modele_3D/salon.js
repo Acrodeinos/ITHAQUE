@@ -35,6 +35,34 @@ module.exports = function salon(ajoute, K) {
     }
   }
 
+  // ---- Table basse Cuir Center "Barcelona", en position fermée (fiche du dossier "sallon") ----
+  //   L 95 x H 42 x P 60 cm (163 cm plateaux déployés). Plateau supérieur céramique coloris "Acier" (3 mm sur verre 6 mm),
+  //   plateau inférieur en verre trempé 10 mm, bras acier laqué noir évidés, base en tôle d'acier noire.
+  //   Les cotes du piétement et du plateau inférieur ne figurent pas sur la fiche : proportions relevées sur les photos.
+  //   Placée parallèle au canapé 2,5 places et centrée sur lui, avec un passage d'environ 70 cm devant chacun des deux canapés.
+  {
+    const sa = CANAPES[0], A = 0, B = 530 + 700 + 300;
+    const q = (a, b) => [sa.c[0] + (sa.u[0] * (A + a) + sa.f[0] * (B + b)) / K, sa.c[1] + (sa.u[1] * (A + a) + sa.f[1] * (B + b)) / K];
+    let n = 0;
+    const bloc = (nom, a0, a1, b0, b1, z0, z1, mat) =>
+      ajoute("TB" + ++n, "Table basse Barcelona - " + nom, "Mobilier", "table basse", [q(a0, b0), q(a1, b0), q(a1, b1), q(a0, b1)], z0, z1, mat);
+    for (const a of [-300, 220]) bloc("patin", a, a + 80, -190, 190, 0, 25, "pied métal");
+    bloc("base", -330, 330, -210, 210, 25, 75, "pied métal");
+    // bras évidés : deux lames inclinées parallèles de chaque côté, évasées vers le haut (approchées par paliers)
+    const PAS = 13, z0 = 75, z1 = 396;
+    for (const s of [-1, 1])
+      for (let i = 0; i < PAS; i++) {
+        const x = 255 + 90 * (i + 0.5) / PAS;                        // axe du bras, du bas (255) vers le haut (345)
+        for (const d of [-32, 14]) {
+          const a = s * x + d;
+          bloc("bras", a, a + 18, -35, 35, z0 + (z1 - z0) * i / PAS, z0 + (z1 - z0) * (i + 1) / PAS, "pied métal");
+        }
+      }
+    for (const s of [-1, 1]) bloc("platine de bras", s * 345 - 50, s * 345 + 50, -60, 60, 396, 408, "pied métal");
+    bloc("plateau inférieur en verre", -400, 215, -260, 260, 295, 305, "verre table");
+    bloc("plateau supérieur céramique", -475, 475, -300, 300, 408, 420, "céramique acier");
+  }
+
   // ---- Table à manger ronde et 4 chaises ----
   // Position relevée sur la vue de dessus du cuisiniste (cuisine/IMG_5042.jpeg, 21/05/2026), redressée
   // d'après les murs ; style d'après sa visualisation 3D. Repère cuisiniste (mm) : u le long du Mur 2, v le long du Mur 3.

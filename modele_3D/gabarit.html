@@ -31,10 +31,10 @@ const D=/*DATA*/null;
 const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antialias:true});
 if(!gl)$("aide").textContent="Ce navigateur ne permet pas l'affichage 3D (WebGL).";
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
-gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 col;varying vec2 uv;void main(){uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;uniform float a,tx;uniform vec3 te;uniform sampler2D s;void main(){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te:col,a);}"));
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 col;varying vec2 uv;varying float lu;void main(){uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;lu=l;}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform sampler2D s;void main(){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
-const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),ute=gl.getUniformLocation(pr,"te"),aq=gl.getAttribLocation(pr,"q");
+const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),ute=gl.getUniformLocation(pr,"te"),uom=gl.getUniformLocation(pr,"om"),aq=gl.getAttribLocation(pr,"q");
 const CX=14.45,CY=7.75;
 
 // ---- reconstruction des volumes à partir de leur contour ----
@@ -46,18 +46,18 @@ for(const o of D.o){const b=[];for(let i=0;i<o.p.length;i+=2)b.push([o.p[i],o.p[
  for(const[a,c,d]of t){tri.push([[...b[a],z1],[...b[c],z1],[...b[d],z1]]);if(o.z.length>1)tri.push([[...b[a],z0],[...b[d],z0],[...b[c],z0]])}
  if(o.z.length>1)b.forEach((p,i)=>{const s=b[(i+1)%b.length];tri.push([[...p,z0],[...s,z0],[...s,z1]],[[...p,z0],[...s,z1],[...p,z1]])});
  o.t=tri.flat(2).map(Math.round);o.c=D.m[o.c];if(o.b)o.b=o.p;
- if(o.x!==undefined){const T=D.x[o.x];o.u=tri.flat().flatMap(p=>T.mur?[(p[0]-T.x)/T.w,-(p[2]-T.z)/T.h]:[(p[0]-T.o[0])/T.w,(p[1]-T.o[1])/T.h])}}
+ if(o.x!==undefined){const T=D.x[o.x];o.u=tri.flatMap(f=>{const e=k=>Math.max(f[0][k],f[1][k],f[2][k])-Math.min(f[0][k],f[1][k],f[2][k]),en_y=T.mur&&e(1)>e(0);return f.flatMap(p=>T.mur?[(en_y?p[1]-(o.d??T.y):p[0]-(o.d??T.x))/T.w,-(p[2]-T.z)/T.h]:[(p[0]-T.o[0])/T.w,(p[1]-T.o[1])/T.h])})}}
 
 // ---- géométrie ----
-function mesh(list){const v=[],e=[];for(const o of list)for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);q.forEach((p,s)=>v.push(...p,...n,...o.c,...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0])));
- for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))e.push(...a,0,0,1,.12,.12,.14,0,0,...b,0,0,1,.12,.12,.14,0,0)}}
+function mesh(list){const v=[],e=[];for(const o of list)for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);const d=Math.abs(n[0]*.352-n[1]*.553+n[2]*.755),k=o.pt?o.c.map(x=>x*(.88+.12*d)/(.66+.34*d)):o.c;q.forEach((p,s)=>v.push(...p,...n,...k,...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0])));
+ for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(!(o.x!==undefined&&D.x[o.x].mur)&&d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))e.push(...a,0,0,1,.12,.12,.14,0,0,...b,0,0,1,.12,.12,.14,0,0)}}
  return[v,e].map(d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return[b,d.length/11]})}
 // une arête n'est dessinée que si ses deux faces voisines ne sont pas coplanaires
 function diag(o,a,b){if(!o.E){o.E=new Map();for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>o.t.slice(i+j,i+j+3));const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;for(let s=0;s<3;s++){const k=[q[s].join(),q[(s+1)%3].join()].sort().join("|");(o.E.get(k)||o.E.set(k,[]).get(k)).push(n.map(x=>(x/l).toFixed(3)).join())}}}
  const f=p=>[Math.round((p[0]+CX)*1000),Math.round((p[1]+CY)*1000),Math.round(p[2]*1000)].join();const L=o.E.get([f(a),f(b)].sort().join("|"));return L&&L.length==2&&L[0]==L[1]}
 const solid=mesh(D.o.filter(o=>!o.v&&o.x===undefined)),glass=mesh(D.o.filter(o=>o.v));
 // revêtements texturés : un maillage et une image par produit
-const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null,k:src.t||[.98,.98,.98]},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=D.img[src.i];return g});
+const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null,k:src.t||[.98,.98,.98],mur:src.mur?1:0},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=D.img[src.i];return g});
 const labels=D.r.map(r=>{const d=document.createElement("div");d.className="l";d.innerHTML=r.n+(r.s?"<br>"+r.s.toFixed(2).replace(".",",")+" m²":"");document.body.appendChild(d);return[d,[r.p[0]/1000-CX,r.p[1]/1000-CY,.02]]});
 
 // ---- caméra ----
@@ -85,7 +85,7 @@ function draw(){const r=Math.min(devicePixelRatio||1,2.5),W=Math.round(innerWidt
  gl.viewport(0,0,W,H);if(mode=="visite")gl.clearColor(.80,.87,.94,1);else gl.clearColor(.933,.941,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const m=matrix();gl.uniformMatrix4fv(um,false,new Float32Array(m));
  const go=([b,n],type)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);A.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,44,i*12)});gl.enableVertexAttribArray(aq);gl.vertexAttribPointer(aq,2,gl.FLOAT,false,44,36);if(n)gl.drawArrays(type,0,n)};
  gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);go(solid[0],gl.TRIANGLES);
- for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);gl.uniform1f(ut,0)}
+ for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(uom,g.mur);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);gl.uniform1f(ut,0)}
  gl.disable(gl.POLYGON_OFFSET_FILL);go(solid[1],gl.LINES);for(const g of sols)go(g.m[1],gl.LINES);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(ua,.45);go(glass[0],gl.TRIANGLES);gl.depthMask(true);
  for(const[d,p]of labels){const q=[0,1,2,3].map(i=>m[i]*p[0]+m[4+i]*p[1]+m[8+i]*p[2]+m[12+i]),x=(q[0]/q[3]+1)/2*innerWidth,y=(1-q[1]/q[3])/2*innerHeight;

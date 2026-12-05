@@ -66,6 +66,7 @@ const fenetres=[
  ["V05","Espace de vie, baie 243/240",est(249.6,336.9),2],
  ["V06","Espace de vie, baie 103/240",est(163.4,200.4),1],
 ];
+// teinte des menuiseries et des portes de garage : anthracite (descriptif technique ; portes de garage en RAL 7016)
 const PROFIL=60/K;
 const vitrages=[];
 for(const[id,nom,f,vantaux,allege]of fenetres){let k=0;
@@ -89,6 +90,8 @@ const pieces=[
  ["S9","Garage G5",13.51,[[-35.1,310.2],[158.8,310.2],[158.8,409.9],[90.47,409.9],[90.47,407.5],[79.13,407.5],[79.13,409.9],[-27.47,409.9],[-27.47,407.5],[-35.1,407.5]]],
  ["S10","Hall d'immeuble",15.80,[[170.6,29.8],[226.1,29.8],[226.1,172.6],[333,172.6],[333,239.1],[226.1,239.1],[226.1,302.6],[170.6,302.6]]],
  ["S11","Abri vélos",10.08,[[-42.5,230],[155.9,230],[155.9,302.6],[-42.5,302.6]]],
+ // locaux communs, coordonnées du plan de masse : xA3 = 212,4 + (x - 1167,1) x 2/3 ; yA3 = 449,4 + (y - 1201,2) x 2/3
+ ...[["S12","Station de lavage",7.64,787.5,906.5],["S13","Chaufferie",10.55,918,1082.2]].map(([id,nom,s,x0,x1])=>[id,nom,s,[[x0,578.1],[x1,578.1],[x1,784.5],[x0,784.5]].map(([x,y])=>[212.4+(x-1167.1)*2/3,449.4+(y-1201.2)*2/3])]),
 ];
 const emprise=[[155.9,658.1],[155.9,607.1],[183.5,607.1],[183.5,405],[158.9,405],[158.9,302.6],[238.3,302.6],[238.3,337],[333,337],[333,133.7],[xo(133.7),133.7],[433.6,658.1]];
 
@@ -132,9 +135,10 @@ ajoute("WC2","WC cuvette","Sanitaires","wc",[[246.8,423],[260.4,423],[260.4,434.
  let y=449.4;for(const[a,b]of bacs){v("Plan vasque",bx0,y,bx1,a,720,860,"sanitaire");v("Vasque - fond",bx0,a,bx1,b,720,740,"receveur");y=b;
   const c=(a+b)/2;v("Mitigeur - colonne",195.8,c-0.7,197.2,c+0.7,860,1010,"inox");v("Mitigeur - bec",197.2,c-0.5,201.5,c+0.5,985,1010,"inox")}
  v("Plan vasque",bx0,y,bx1,495.2,720,860,"sanitaire");}
-// Paroi vitrée de la douche : trait dessiné sur le plan A3, du mur ouest sur 73 cm ; hauteur 2 m supposée
-ajoute("VD1","Vitre de douche","Sanitaires","vitre",R(195.3,495.3,222.7,495.75),0,2000,"verre");
-ajoute("VD2","Vitre de douche - profil","Sanitaires","vitre",R(222.7,495.2,223.4,495.85),0,2000,"inox");
+// Paroi vitrée fixe de la douche : 100 cm de large depuis le carrelage du mur ouest, profil compris (le plan A3 en dessine
+// 73 ; largeur retenue par le propriétaire d'après la cote "100 cm" du carnet de suivi) ; hauteur 2 m supposée
+ajoute("VD1","Vitre de douche","Sanitaires","vitre",R(195.2+10/K,495.3,195.2+1010/K-0.7,495.75),0,2000,"verre");
+ajoute("VD2","Vitre de douche - profil","Sanitaires","vitre",R(195.2+1010/K-0.7,495.2,195.2+1010/K,495.85),0,2000,"inox");
 // Seuil de la porte de la salle d'eau, dans le même revêtement que les deux pièces qu'il relie
 objets.push({id:"SE1",nom:"Seuil salle d'eau",balise:"Pièces",type:"seuil",base:ccw(R(269.2,452.2,273,489.9).map(mm)),z0:4,z1:4,mat:"carrelage Novastone gris clair"});
 // Seuils des chambres : jonction carrelage / parquet au milieu de la cloison
@@ -145,6 +149,44 @@ for(const[id,nom,r,mat]of[["SE2","Seuil chambre 2",R(278.6,533.8,308.7,535.7),"c
 // du dessus du bac (12 cm) jusqu'au haut du mur ; petit retour au sol à droite du bac
 ajoute("FM1","Carrelage mural douche","Sanitaires","carrelage mural",R(195.2,530-10/K,269.2,530),120,H,"grès mural Uniq Purest Black");
 ajoute("FM2","Carrelage mural douche - retour","Sanitaires","carrelage mural",R(268.1,530-10/K,269.2,530),0,120,"grès mural Uniq Purest Black");
+// Autres murs de la salle d'eau : même grès Novastone gris clair qu'au sol, au format des dalles de la douche
+// (60 x 120 posé à l'horizontale), 1 cm d'épaisseur. Calepinage de carreleur : rangs depuis le sol (joints à 60, 120 et
+// 180 cm, comme sur le mur de douche) et chaque pan de mur reparti d'un angle avec une dalle entière :
+//   - mur nord (WC), 124 cm : un seul joint, au milieu, pour éviter une languette de 4 cm ;
+//   - mur ouest, 212 cm : dalle entière depuis la gaine, joint au droit de la paroi de douche ;
+//   - tous les autres pans font moins de 120 cm : aucun joint vertical.
+// Les volumes sont découpés derrière le meuble vasque (35 à 86 cm) et le réservoir des WC, au-dessus du bac côté douche.
+{const t=10/K;let n=0;
+ // pan : "x" ou "y" = axe le long du mur ; depart : abscisse (pt PDF) du bord de la première dalle entière
+ const pan=(axe,depart)=>(x0,y0,x1,y1,z0=0,z1=H)=>{ajoute("FN"+String(++n).padStart(2,"0"),"Carrelage mural salle d'eau","Sanitaires","carrelage mural",R(x0,y0,x1,y1),z0,z1,"carrelage mural Novastone gris clair");
+  objets[objets.length-1].cal=axe=="x"?mm([depart,0])[0]:mm([0,depart])[1]};
+ const est1=pan("y",418.1+t),est2=pan("y",489.9);
+ est1(269.2-t,418.1,269.2,452.2);est2(269.2-t,489.9,269.2,530-t);                       // mur est, de part et d'autre de la porte
+ const nord_=pan("x",(222+269.2-t)/2-1200/K);
+ nord_(222,418.1,246.8,418.1+t);nord_(246.8,418.1,260.4,418.1+t,800,H);nord_(260.4,418.1,269.2-t,418.1+t);   // mur nord (WC)
+ pan("y",416.2)(222-t,416.2,222,418.1+t);pan("x",212.4+t)(212.4+t,416.2,222-t,416.2+t);pan("y",416.2)(212.4,416.2,212.4+t,449.4+t);   // gaine technique
+ const gaine=pan("x",195.2);gaine(195.2,449.4,212.4,449.4+t,0,350);gaine(195.2,449.4,212.4,449.4+t,860,H);
+ const ouest=pan("y",449.4+t);
+ ouest(195.2,449.4+t,195.2+t,495.2,0,350);ouest(195.2,449.4+t,195.2+t,495.2,860,H);   // mur ouest derrière le meuble vasque
+ ouest(195.2,495.2,195.2+t,496);ouest(195.2,496,195.2+t,530-t,120,H);}                 // mur ouest dans la douche
+// Peinture des murs intérieurs : coloris "Porcelaine" (fichier "nuancier blanc"), valeur relevée 236, 241, 237.
+// Chaque face de mur ou de gaine donnant sur une pièce (hors salle d'eau, carrelée), un passage de porte ou une
+// embrasure de fenêtre reçoit un film de 1 mm sur toute la hauteur du mur (3 m pour ceux de la cage d'escalier) ;
+// les faces extérieures, dont celles côté cage d'escalier, gardent leur matière.
+{const zones=[...pieces.filter(p=>["S1","S2","S3","S5"].includes(p[0])).map(p=>p[3]),
+  R(269.2,452.2,273,489.9),R(278.6,533.8,308.7,537.6),R(314.5,491,321.3,530.1),R(175.4,306.4,212.4,310.2),
+  ...fenetres.map(([,,f])=>[[0,0],[f.w,0],[f.w,4.4],[0,4.4]].map(([a,d])=>[f.p[0]+f.u[0]*a+f.n[0]*d,f.p[1]+f.u[1]*a+f.n[1]*d]))].map(z=>z.map(mm));
+ const dedans=(p,x,y)=>p.reduce((c,a,i)=>{const b=p[(i+1)%p.length];return((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])?!c:c},false);
+ let n=0;for(const o of objets.filter(o=>o.balise=="Murs"))o.base.forEach((a,i)=>{const b=o.base[(i+1)%o.base.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<2)return;
+  const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],v=[u[1],-u[0]];                          // v : normale sortante
+  const pt=(s,d)=>[a[0]+u[0]*s+v[0]*d,a[1]+u[1]*s+v[1]*d],vu=s=>zones.some(z=>dedans(z,...pt(s,15)));
+  const limite=(s0,s1)=>{const e=vu(s0);for(let k=0;k<20;k++){const m=(s0+s1)/2;if(vu(m)==e)s0=m;else s1=m}return(s0+s1)/2};
+  const N=Math.ceil(l/5),S=[...Array(N+1)].map((_,k)=>Math.min(l-.5,Math.max(.5,l*k/N)));let debut=vu(S[0])?0:null;
+  for(let k=1;k<=N;k++){const e=vu(S[k]);if(e&&debut===null)debut=limite(S[k-1],S[k]);else if(!e&&debut!==null){pose(debut,limite(S[k-1],S[k]));debut=null}}
+  if(debut!==null)pose(debut,l);
+  // coloris "Brouillard" (fichier "nuancier gris bleu", 205, 223, 237) : dans la chambre 1, mur au pied du lit (façade
+  // côté terrasse) ; dans la chambre 2, mur qui la sépare de la chambre 1 (M26, face ouest)
+  function pose(s0,s1){if(s1-s0<5)return;const dans=z=>dedans(z,...pt((s0+s1)/2,15)),pied=v[0]*-0.9508+v[1]*-0.3099>.999&&dans(zones[1])||o.id=="M26"&&v[0]<-.999&&dans(zones[0]);objets.push({id:"PE"+String(++n).padStart(3,"0"),nom:"Peinture "+(pied?"Brouillard":"Porcelaine")+" - "+o.id,balise:"Peinture",type:"peinture",base:ccw([pt(s0,0),pt(s1,0),pt(s1,1),pt(s0,1)]),z0:0,z1:o.z1,mat:pied?"peinture brouillard":"peinture porcelaine",mur:o.id,longueur:s1-s0})}});}
 // Lit 140 x 190 de la chambre 1, emprise relevée sur le plan A3, tête contre la cloison côté circulation
 // (hauteurs et finitions supposées)
 {let n=0;const lit=(nom,x0,y0,x1,y1,z0,z1,mat)=>ajoute("LIT"+(++n),nom,"Mobilier","lit",R(x0,y0,x1,y1),z0,z1,mat);
@@ -179,24 +221,27 @@ const LARGEUR_EAU=3000;                              // mm ; à changer ici (200
  ajoute("EAU1","Cours d'eau","Cours d'eau","cours d'eau",[...rive,...[...autre].reverse()],NIVEAU_EAU,NIVEAU_EAU,"eau rivière");}
 require("./exterieur.js")(ajoute,R,K);
 require("./salon.js")(ajoute,K);
+require("./electricite.js")(ajoute,K);
 // Cuisine Schmidt (cuisine.js) : angle de référence A = angle sud-ouest du séjour (pt PDF 346 ; 145,3)
 for(const k of require("./cuisine.js")()){const x=u=>346+u/K,y=v=>145.3+v/K;
  ajoute(k.id,k.nom,k.balise,"cuisine",R(x(k.u0),y(k.v0),x(k.u1),y(k.v1)),k.z0,k.z1,k.mat)}
 const rooms=pieces.map(([id,nom,lue,p])=>{const c=ccw(p.map(mm));return{id,nom,contour:c,surface_lue_m2:lue,surface_modele_m2:+(area(c)/1e6).toFixed(2)}});
-for(const r of rooms)objets.push({id:r.id,nom:r.nom,balise:{S6:"Terrasse",S7:"Garage",S8:"Garage",S9:"Garage",S10:"Entrée immeuble",S11:"Extérieur"}[r.id]||"Pièces",type:"pièce",base:r.contour,z0:4,z1:4,mat:{S8:"solgarage",S9:"solgarage",S10:"sol hall",S11:"sol abri vélos"}[r.id]||(r.id=="S6"?"carrelage Novastone gris clair":r.id=="S7"?"solgarage":["S3","S4","S5"].includes(r.id)?"carrelage Novastone gris clair":"parquet Solorovere Loft")});
+for(const r of rooms)objets.push({id:r.id,nom:r.nom,balise:{S6:"Terrasse",S7:"Garage",S8:"Garage",S9:"Garage",S10:"Entrée immeuble",S11:"Extérieur",S12:"Locaux communs",S13:"Locaux communs"}[r.id]||"Pièces",type:"pièce",base:r.contour,z0:4,z1:4,mat:{S8:"solgarage",S9:"solgarage",S10:"sol hall",S11:"sol abri vélos",S12:"sol hall",S13:"sol hall"}[r.id]||(r.id=="S6"?"carrelage Novastone gris clair":r.id=="S7"?"solgarage":["S3","S4","S5"].includes(r.id)?"carrelage Novastone gris clair":"parquet Solorovere Loft")});
 for(const o of objets)o.tri=o.z0==o.z1?earcut(o.base).map(t=>t.map(i=>[...o.base[i],o.z1])):prisme(o.base,o.z0,o.z1);
-const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.97,0.97,0.96],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"gazon":[0.44,0.57,0.25],"gazon talus":[0.35,0.47,0.20],"eau rivière":[0.31,0.51,0.52],"terre":[0.42,0.31,0.21],"chaussée":[0.67,0.55,0.43],"pavés":[0.74,0.73,0.70],"sol hall":[0.68,0.68,0.66],"sol abri vélos":[0.77,0.76,0.73],"escalier":[0.76,0.74,0.70],"place pmr":[0.65,0.75,0.52],"marquage":[0.97,0.97,0.97],"clôture":[0.27,0.29,0.32],"canapé":[0.46,0.52,0.56],"coussin":[0.62,0.68,0.71],"cuir taupe":[0.47,0.455,0.435],"cuir taupe clair":[0.505,0.49,0.47],"pied métal":[0.12,0.11,0.11],"bois table":[0.68,0.52,0.36],"tissu chaise":[0.48,0.46,0.44],"tv cadre":[0.06,0.06,0.07],"tv écran":[0.11,0.13,0.18],"alu anthracite":[0.19,0.20,0.21],"porte immeuble":[0.26,0.28,0.31],"lit tissu":[0.56,0.53,0.49],"matelas":[0.95,0.94,0.91],"oreiller":[0.99,0.98,0.96],"couette":[0.82,0.78,0.72],"plaid":[0.38,0.38,0.40],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"solgarage":[0.70,0.68,0.65],"portegarage":[0.30,0.22,0.20],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
+const MAT={"façade":[0.80,0.74,0.64],"séparatif":[0.62,0.62,0.65],"cloison":[0.93,0.92,0.86],"verre":[0.45,0.75,0.92],"menuiserie":[0.22,0.245,0.26],"dalle":[0.55,0.52,0.48],"carrelage Novastone gris clair":[0.79,0.79,0.78],"parquet Solorovere Loft":[0.88,0.79,0.66],"gazon":[0.44,0.57,0.25],"gazon talus":[0.35,0.47,0.20],"eau rivière":[0.31,0.51,0.52],"terre":[0.42,0.31,0.21],"chaussée":[0.67,0.55,0.43],"pavés":[0.74,0.73,0.70],"sol hall":[0.68,0.68,0.66],"sol abri vélos":[0.77,0.76,0.73],"escalier":[0.76,0.74,0.70],"place pmr":[0.65,0.75,0.52],"marquage":[0.97,0.97,0.97],"clôture":[0.27,0.29,0.32],"canapé":[0.46,0.52,0.56],"coussin":[0.62,0.68,0.71],"cuir taupe":[0.47,0.455,0.435],"cuir taupe clair":[0.505,0.49,0.47],"pied métal":[0.12,0.11,0.11],"céramique acier":[0.37,0.34,0.31],"peinture porcelaine":[0.925,0.945,0.929],"peinture brouillard":[0.804,0.875,0.929],"carrelage mural Novastone gris clair":[0.79,0.79,0.78],"verre table":[0.72,0.82,0.81],"appareillage":[0.80,0.82,0.84],"appareillage blanc":[0.97,0.975,0.97],"miroir":[0.76,0.86,0.91],"led":[1,0.95,0.80],"radiateur":[0.96,0.97,0.98],"boîtier extérieur":[0.52,0.55,0.58],"bois table":[0.68,0.52,0.36],"tissu chaise":[0.48,0.46,0.44],"tv cadre":[0.06,0.06,0.07],"tv écran":[0.11,0.13,0.18],"alu anthracite":[0.19,0.20,0.21],"porte immeuble":[0.26,0.28,0.31],"lit tissu":[0.56,0.53,0.49],"matelas":[0.95,0.94,0.91],"oreiller":[0.99,0.98,0.96],"couette":[0.82,0.78,0.72],"plaid":[0.38,0.38,0.40],"grès mural Uniq Purest Black":[0.35,0.38,0.39],"solgarage":[0.70,0.68,0.65],"portegarage":[0.22,0.245,0.26],"sanitaire":[0.98,0.98,0.99],"receveur":[0.80,0.87,0.92],"pelouse":[0.60,0.76,0.42],"berge":[0.45,0.60,0.33],"haie":[0.22,0.42,0.20],"meuble":[0.93,0.93,0.91],"plan":[0.36,0.27,0.20],"inox":[0.66,0.69,0.72],"electro":[0.09,0.09,0.10],"taupe":[0.68,0.65,0.60],"taupe clair":[0.80,0.78,0.75],"ardoise":[0.23,0.24,0.26],"noir":[0.12,0.12,0.13],"bois":[0.66,0.48,0.30],"prise":[0.86,0.15,0.12],"eau":[0.10,0.35,0.85],"chaud":[0.95,0.45,0.10]};
 // Textures fabriquées d'après les photos du dossier carrelage (taille réelle du motif en mm, origine du calepinage)
 const TEX={"carrelage Novastone gris clair":{f:"textures/novastone_gris_clair_60x60.jpg",w:2400,h:2400,o:mm([346,145.3]),produit:"60x60 Novastone White (gris clair), code W03915"},
  "parquet Solorovere Loft":{f:"textures/parquet_solorovere_loft_20x120.jpg",w:3200,h:3600,o:mm([170.6,645.2]),produit:"20x120 Solorovere Loft rectifié « Compiègne »"},
- "grès mural Uniq Purest Black":{f:"textures/uniq_purest_black_60x120.jpg",w:2400,h:1200,mur:true,x:mm([269.2,0])[0],z:120,produit:"60x120 Uniq Intensity Purest Black rectifié, code W06223"},
+ "grès mural Uniq Purest Black":{f:"textures/uniq_purest_black_60x120.jpg",w:2400,h:1200,mur:true,x:mm([269.2,0])[0],y:mm([0,530])[1],z:0,produit:"60x120 Uniq Intensity Purest Black rectifié, code W06223"},
+ "carrelage mural Novastone gris clair":{f:"textures/novastone_gris_clair_60x120.jpg",w:2400,h:1200,mur:true,x:mm([269.2,0])[0]-10,y:mm([0,530])[1]-10,z:0,produit:"Novastone White (gris clair) au format 60x120, posé à l'horizontale"},
  // textures dessinées par Textures.cs (gazon et eau), sans référence produit
  "gazon":{f:"textures/gazon.jpg",w:4000,h:4000,o:mm([156,658])},
  "gazon talus":{f:"textures/gazon.jpg",w:4000,h:4000,o:mm([300,500]),teinte:[0.80,0.82,0.76]},
  "eau rivière":{f:"textures/eau.jpg",w:4500,h:4500,o:mm([880,770])}};
 const FICH=[...new Set(Object.values(TEX).map(t=>t.f))];
 const TK=Object.keys(TEX);
-const uv=(o,p)=>{const t=TEX[o.mat];if(t.mur)return[+((p[0]-t.x)/t.w).toFixed(5),+(-(p[2]-t.z)/t.h).toFixed(5)];return[+((p[0]-t.o[0])/t.w).toFixed(5),+((p[1]-t.o[1])/t.h).toFixed(5)]};
+const etendue=(f,k)=>Math.max(...f.map(p=>p[k]))-Math.min(...f.map(p=>p[k]));
+const uv=(o,p,f)=>{const t=TEX[o.mat];if(t.mur)return[+((etendue(f,1)>etendue(f,0)?p[1]-(o.cal??t.y):p[0]-(o.cal??t.x))/t.w).toFixed(5),+(-(p[2]-t.z)/t.h).toFixed(5)];return[+((p[0]-t.o[0])/t.w).toFixed(5),+((p[1]-t.o[1])/t.h).toFixed(5)]};
 const key=s=>s.normalize("NFD").replace(/[^A-Za-z0-9]/g,"");
 const W=(f,d)=>fs.writeFileSync(path.join(OUT,f),d);
 const NOM="T3-002_murs_2m";
@@ -207,7 +252,7 @@ W(NOM+".json",JSON.stringify({source:{fichier:"2026-07-02 - PLAN A3.pdf",echelle
 // COLLADA (mètres, Z en haut)
 {const mats=Object.keys(MAT);let g="",n="";
 for(const o of objets){const v=o.tri.flat().map(p=>p.map(c=>(c/1000).toFixed(5)).join(" ")).join(" ");const nv=o.tri.length*3,id=key(o.id),m=key(o.mat);
-const t=TEX[o.mat],U=t?o.tri.flat().map(p=>uv(o,p).join(" ")).join(" "):"";
+const t=TEX[o.mat],U=t?o.tri.flatMap(f=>f.map(p=>uv(o,p,f).join(" "))).join(" "):"";
 const src=t?`<source id="t_${id}"><float_array id="u_${id}" count="${nv*2}">${U}</float_array><technique_common><accessor source="#u_${id}" count="${nv}" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>`:"";
 g+=`<geometry id="g_${id}" name="${o.id}"><mesh><source id="p_${id}"><float_array id="a_${id}" count="${nv*3}">${v}</float_array><technique_common><accessor source="#a_${id}" count="${nv}" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>${src}<vertices id="v_${id}"><input semantic="POSITION" source="#p_${id}"/></vertices><triangles material="${m}" count="${o.tri.length}"><input semantic="VERTEX" source="#v_${id}" offset="0"/>${t?`<input semantic="TEXCOORD" source="#t_${id}" offset="0" set="0"/>`:""}<p>${[...Array(nv).keys()].join(" ")}</p></triangles></mesh></geometry>\n`;
 n+=`<node id="n_${id}" name="${o.id}${o.nom?" "+o.nom:""}"><instance_geometry url="#g_${id}"><bind_material><technique_common><instance_material symbol="${m}" target="#mat_${m}">${t?'<bind_vertex_input semantic="UV0" input_semantic="TEXCOORD" input_set="0"/>':""}</instance_material></technique_common></bind_material></instance_geometry></node>\n`}
@@ -215,7 +260,7 @@ W(NOM+".dae",`<?xml version="1.0" encoding="utf-8"?>
 <COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
 <asset><created>2026-12-05T00:00:00Z</created><modified>2026-12-05T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
 <library_images>${TK.map(k=>`<image id="img_${key(k)}"><init_from>${TEX[k].f}</init_from></image>`).join("")}</library_images>
-<library_effects>${mats.map(k=>TEX[k]?`<effect id="fx_${key(k)}"><profile_COMMON><newparam sid="sf_${key(k)}"><surface type="2D"><init_from>img_${key(k)}</init_from></surface></newparam><newparam sid="sp_${key(k)}"><sampler2D><source>sf_${key(k)}</source></sampler2D></newparam><technique sid="c"><lambert><diffuse><texture texture="sp_${key(k)}" texcoord="UV0"/></diffuse></lambert></technique></profile_COMMON></effect>`:`<effect id="fx_${key(k)}"><profile_COMMON><technique sid="c"><lambert><diffuse><color>${MAT[k].join(" ")} 1</color></diffuse>${k=="verre"?'<transparent opaque="A_ONE"><color>1 1 1 1</color></transparent><transparency><float>0.5</float></transparency>':""}</lambert></technique></profile_COMMON></effect>`).join("")}</library_effects>
+<library_effects>${mats.map(k=>TEX[k]?`<effect id="fx_${key(k)}"><profile_COMMON><newparam sid="sf_${key(k)}"><surface type="2D"><init_from>img_${key(k)}</init_from></surface></newparam><newparam sid="sp_${key(k)}"><sampler2D><source>sf_${key(k)}</source></sampler2D></newparam><technique sid="c"><lambert><diffuse><texture texture="sp_${key(k)}" texcoord="UV0"/></diffuse></lambert></technique></profile_COMMON></effect>`:`<effect id="fx_${key(k)}"><profile_COMMON><technique sid="c"><lambert><diffuse><color>${MAT[k].join(" ")} 1</color></diffuse>${k.startsWith("verre")?'<transparent opaque="A_ONE"><color>1 1 1 1</color></transparent><transparency><float>0.5</float></transparency>':""}</lambert></technique></profile_COMMON></effect>`).join("")}</library_effects>
 <library_materials>${mats.map(k=>`<material id="mat_${key(k)}" name="${k}"><instance_effect url="#fx_${key(k)}"/></material>`).join("")}</library_materials>
 <library_geometries>\n${g}</library_geometries>
 <library_visual_scenes><visual_scene id="s">\n${n}</visual_scene></library_visual_scenes>
@@ -238,7 +283,7 @@ colors = JSON.parse('${JSON.stringify(Object.fromEntries(Object.entries(MAT).map
 textures = JSON.parse('${JSON.stringify(TEX).replace(/'/g,"")}')
 model = Sketchup.active_model
 model.start_operation('Plan vers 3D - T3-002', true)
-mats = colors.map { |n, c| m = model.materials.add('p2s ' + n); m.color = Sketchup::Color.new(*c); m.alpha = 0.5 if n == 'verre'; [n, m] }.to_h
+mats = colors.map { |n, c| m = model.materials.add('p2s ' + n); m.color = Sketchup::Color.new(*c); m.alpha = 0.5 if n.start_with?('verre'); [n, m] }.to_h
 textures.each do |n, t|
   chemin = File.join(__dir__, t['f'])
   next unless File.exist?(chemin)
@@ -265,13 +310,17 @@ data.each do |o|
   elsif t && t['mur'] && mats[o['mat']].texture
     g.entities.grep(Sketchup::Face).each do |f|
       f.material = mats[o['mat']]
-      next unless f.normal.y < -0.9
-      y = f.vertices.first.position.y
-      pts = [Geom::Point3d.new(t['x'].mm, y, t['z'].mm), Geom::Point3d.new(0, 0, 0),
-             Geom::Point3d.new((t['x'] + t['w']).mm, y, t['z'].mm), Geom::Point3d.new(1, 0, 0),
-             Geom::Point3d.new(t['x'].mm, y, (t['z'] + t['h']).mm), Geom::Point3d.new(0, 1, 0)]
+      next unless f.normal.z.abs < 0.1
+      p = f.vertices.first.position
+      axe_x = f.normal.y.abs > f.normal.x.abs
+      depart = (o['cal'] || (axe_x ? t['x'] : t['y'])).mm
+      q = ->(s, z) { axe_x ? Geom::Point3d.new(s, p.y, z) : Geom::Point3d.new(p.x, s, z) }
+      pts = [q.(depart, t['z'].mm), Geom::Point3d.new(0, 0, 0),
+             q.(depart + t['w'].mm, t['z'].mm), Geom::Point3d.new(1, 0, 0),
+             q.(depart, (t['z'] + t['h']).mm), Geom::Point3d.new(0, 1, 0)]
       f.position_material(mats[o['mat']], pts, true)
     end
+  end
   g.set_attribute('plan2skp', 'id', o['id'])
   g.set_attribute('plan2skp', 'source', '2026-07-02 - PLAN A3.pdf, 1/75')
 end
@@ -292,30 +341,32 @@ objets.forEach((o,i)=>{const pos=[],nor=[];for(const t of o.tri){const v=t.map((
 for(const arr of[pos,nor]){const b=Buffer.from(new Float32Array(arr).buffer);views.push({buffer:0,byteOffset:offset,byteLength:b.length,target:34962});const a={bufferView:views.length-1,componentType:5126,count:arr.length/3,type:"VEC3"};
 const f=[...new Float32Array(arr)];a.min=[0,1,2].map(k=>Math.min(...f.filter((_,j)=>j%3==k)));a.max=[0,1,2].map(k=>Math.max(...f.filter((_,j)=>j%3==k)));acc.push(a);bufs.push(b);offset+=b.length}
 const at={POSITION:acc.length-2,NORMAL:acc.length-1};
-if(TEX[o.mat]){const f=new Float32Array(o.tri.flat().flatMap(p=>uv(o,p))),b=Buffer.from(f.buffer);views.push({buffer:0,byteOffset:offset,byteLength:b.length,target:34962});acc.push({bufferView:views.length-1,componentType:5126,count:f.length/2,type:"VEC2"});bufs.push(b);offset+=b.length;at.TEXCOORD_0=acc.length-1}
+if(TEX[o.mat]){const f=new Float32Array(o.tri.flatMap(f=>f.flatMap(p=>uv(o,p,f)))),b=Buffer.from(f.buffer);views.push({buffer:0,byteOffset:offset,byteLength:b.length,target:34962});acc.push({bufferView:views.length-1,componentType:5126,count:f.length/2,type:"VEC2"});bufs.push(b);offset+=b.length;at.TEXCOORD_0=acc.length-1}
 meshes.push({primitives:[{attributes:at,material:mk.indexOf(o.mat)}]});nodes.push({name:o.id+(o.nom?" "+o.nom:""),mesh:i,extras:{balise:o.balise}})});
 const images=FICH.map(f=>{let b=fs.readFileSync(path.join(OUT,f));const n=b.length;b=Buffer.concat([b,Buffer.alloc((4-n%4)%4)]);views.push({buffer:0,byteOffset:offset,byteLength:n});bufs.push(b);offset+=b.length;return{bufferView:views.length-1,mimeType:"image/jpeg"}});
-const j={asset:{version:"2.0"},images,samplers:[{wrapS:10497,wrapT:10497,magFilter:9729,minFilter:9987}],textures:FICH.map((_,i)=>({sampler:0,source:i})),scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],nodes,meshes,materials:mk.map(k=>({name:k,pbrMetallicRoughness:{...(TEX[k]?{baseColorTexture:{index:FICH.indexOf(TEX[k].f)}}:{}),baseColorFactor:TEX[k]?[...(TEX[k].teinte||[1,1,1]).map(c=>+Math.pow(c,2.2).toFixed(4)),1]:[...MAT[k].map(c=>+Math.pow(c,2.2).toFixed(4)),k=="verre"?0.5:1],metallicFactor:0,roughnessFactor:0.9},...(k=="verre"?{alphaMode:"BLEND"}:{})})),accessors:acc,bufferViews:views,buffers:[{byteLength:offset}]};
+const j={asset:{version:"2.0"},images,samplers:[{wrapS:10497,wrapT:10497,magFilter:9729,minFilter:9987}],textures:FICH.map((_,i)=>({sampler:0,source:i})),scene:0,scenes:[{nodes:nodes.map((_,i)=>i)}],nodes,meshes,materials:mk.map(k=>({name:k,pbrMetallicRoughness:{...(TEX[k]?{baseColorTexture:{index:FICH.indexOf(TEX[k].f)}}:{}),baseColorFactor:TEX[k]?[...(TEX[k].teinte||[1,1,1]).map(c=>+Math.pow(c,2.2).toFixed(4)),1]:[...MAT[k].map(c=>+Math.pow(c,2.2).toFixed(4)),k.startsWith("verre")?0.5:1],metallicFactor:0,roughnessFactor:0.9},...(k.startsWith("verre")?{alphaMode:"BLEND"}:{})})),accessors:acc,bufferViews:views,buffers:[{byteLength:offset}]};
 let js=Buffer.from(JSON.stringify(j));js=Buffer.concat([js,Buffer.alloc((4-js.length%4)%4,32)]);const bin=Buffer.concat(bufs);const h=Buffer.alloc(20);h.writeUInt32LE(0x46546C67,0);h.writeUInt32LE(2,4);h.writeUInt32LE(28+js.length+bin.length,8);h.writeUInt32LE(js.length,12);h.writeUInt32LE(0x4E4F534A,16);const h2=Buffer.alloc(8);h2.writeUInt32LE(bin.length,0);h2.writeUInt32LE(0x004E4942,4);W(NOM+".glb",Buffer.concat([h,js,h2,bin]))}
 
 // Visionneuse HTML autonome (WebGL, sans bibliothèque) : ordinateur et iPhone
 {// obstacles de la visite à pied : tout volume à hauteur de corps, sauf portes et portes-fenêtres (l'allège V04 bloque)
-const bloque=o=>o.type=="cours d'eau"||o.balise!="Cuisine réseaux"&&o.z1>300&&o.z0<1500&&!["porte de garage","porte","portillon","marquage","seuil","pièce"].includes(o.type)&&(o.type!="fenêtre"||o.id.startsWith("V04"));
+const bloque=o=>o.type=="cours d'eau"||o.balise!="Cuisine réseaux"&&o.z1>300&&o.z0<1500&&!["porte de garage","porte","portillon","marquage","seuil","pièce","peinture","appareillage"].includes(o.type)&&(o.type!="fenêtre"||o.id.startsWith("V04"));
 // données compactes : chaque volume est décrit par son contour et ses hauteurs, la page reconstruit les triangles
 const palette=Object.keys(MAT);
-const obj=objets.map(o=>({c:palette.indexOf(o.mat),...(o.mat=="verre"?{v:1}:{}),p:o.base.flat().map(v=>Math.round(v*10)/10),z:o.z0==o.z1?[o.z1]:[o.z0,o.z1],...(bloque(o)?{b:1}:{}),...(TEX[o.mat]?{x:TK.indexOf(o.mat)}:{})}));
+const obj=objets.map(o=>({c:palette.indexOf(o.mat),...(o.mat.startsWith("verre")?{v:1}:{}),p:o.base.flat().map(v=>Math.round(v*10)/10),z:o.z0==o.z1?[o.z1]:[o.z0,o.z1],...(bloque(o)?{b:1}:{}),...(TEX[o.mat]?{x:TK.indexOf(o.mat)}:{}),...(o.cal!==undefined?{d:o.cal}:{}),...(o.type=="peinture"||["appareillage blanc","led","radiateur"].includes(o.mat)?{pt:1}:{})}));
 const etiquettes=rooms.map(r=>{const t=earcut(r.contour);let A=0,x=0,y=0;for(const tr of t){const p=tr.map(i=>r.contour[i]),a=Math.abs(area(p));A+=a;x+=a*(p[0][0]+p[1][0]+p[2][0])/3;y+=a*(p[0][1]+p[1][1]+p[2][1])/3}return{n:r.nom,s:r.surface_modele_m2,p:[x/A,y/A],c:r.contour}})
  .concat([["Escalier",[262,322]],["Allée d'entrée : parvis de 3,27 m",[45,202]],["Allée principale",[-78,470]],["Porte d'entrée 1,58 m",[158,215]],["Hall : largeur 1,47 m",[198,105]],["Place PMR 5,25 x 3,30 m",[80,690]],["Portillon 1,00 m",[160,685]]].map(([n,p])=>({n,p:mm(p)}))).concat([{n:"Jardin privatif",s:objets.filter(o=>o.type=="jardin").reduce((t,o)=>t+Math.abs(area(o.base)),0)/1e6,p:mm([650,705])},{n:"Cours d'eau",p:mm([1045,600])}]);
 // points de départ de la visite à pied : position (point PDF) et cap en degrés (0 = haut du plan, 90 = droite)
-const visites=[["Entrée",[194,372],88],["Espace de vie",[388,258],38],["Cuisine",[520,190],268],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[580,392],332],["Jardin",[800,420],272],["Garage G7",[150,566],272],["Coin télé",[428,352],338],["Salle à manger",[448,197],42],["Allée d'entrée",[-62,202],90],["Hall d'immeuble",[196,140],14],["Place PMR",[35,688],90]].map(([n,p,h])=>({n,p:mm(p),h}));
+const visites=[["Entrée",[194,372],88],["Espace de vie",[388,258],38],["Cuisine",[520,190],268],["Chambre 1",[345,452],22],["Chambre 2",[292,552],315],["Salle d'eau",[258,448],322],["Terrasse",[580,392],332],["Jardin",[800,420],272],["Garage G7",[150,566],272],["Coin télé",[428,352],338],["Salle à manger",[448,197],42],["Allée d'entrée",[-62,202],90],["Hall d'immeuble",[196,140],14],["Place PMR",[35,688],90],["Station de lavage",[-8,158],163],["Chaufferie",[124,156],197]].map(([n,p,h])=>({n,p:mm(p),h}));
 const gabarit=fs.readFileSync(path.join(OUT,"gabarit.html"),"utf8");
-const page=(fichiers,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>JSON.stringify({img:fichiers.map(f=>"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f)).toString("base64")),x:TK.map(k=>{const t=TEX[k];return{i:FICH.indexOf(t.f),w:t.w,h:t.h,...(t.mur?{mur:1,x:t.x,z:t.z}:{o:t.o}),...(t.teinte?{t:t.teinte}:{})}}),m:palette.map(k=>MAT[k]),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)}))}));
+const page=(fichiers,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>JSON.stringify({img:fichiers.map(f=>"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f)).toString("base64")),x:TK.map(k=>{const t=TEX[k];return{i:FICH.indexOf(t.f),w:t.w,h:t.h,...(t.mur?{mur:1,x:t.x,y:t.y,z:t.z}:{o:t.o}),...(t.teinte?{t:t.teinte}:{})}}),m:palette.map(k=>MAT[k]),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)}))}));
 W("visionneuse.html",page(FICH.map(f=>f.replace(".jpg","_web.jpg")),"Appartement T3-002",n=>n));
 // version à publier : textures en pleine définition, ni nom, ni adresse, ni référence de lot
 fs.mkdirSync(path.join(OUT,"github"),{recursive:true});
 W("github/index.html",page(FICH,"Visite 3D de l'appartement",n=>n=="Garage G7"?"Garage":/^Garage G[56]/.test(n)?"Garage voisin":n));}
 
 // Contrôles
+{const p=objets.filter(o=>o.type=="peinture");console.log("Peinture : ",p.length,"faces |",(p.reduce((t,o)=>t+o.longueur,0)/1000).toFixed(1),"m de mur | Brouillard :",p.filter(o=>/Brouillard/.test(o.nom)).map(o=>o.mur+" "+(o.longueur/1000).toFixed(2)+" m").join(", "));
+ console.log("Peinture sur 3 m :",[...new Set(p.filter(o=>o.z1>H).map(o=>o.mur))].join(" "));console.log("Murs peints :",[...new Set(p.map(o=>o.mur))].join(" "));console.log("Carrelage salle d'eau :",objets.filter(o=>o.mat=="carrelage mural Novastone gris clair").reduce((t,o)=>{const X=o.base.map(q=>q[0]),Y=o.base.map(q=>q[1]);return t+Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y))*(o.z1-o.z0)},0)/1e6,"m2")}
 console.log("Triangles du modèle :",objets.reduce((t,o)=>t+o.tri.length,0));
 {const as=objets.filter(o=>/^AS\d/.test(o.id)),u=[-0.3099,0.9508],n=[0.9508,0.3099],F=mm([437.8+0.32587*(645.2-453.1),453.1]);
  const proj=(l,v)=>l.flatMap(o=>o.base).map(p=>(p[0]-F[0])*v[0]+(p[1]-F[1])*v[1]),b=proj(as,n),a=proj(as,u);
@@ -340,7 +391,10 @@ console.log("Triangles du modèle :",objets.reduce((t,o)=>t+o.tri.length,0));
  console.log("Entre les deux canapés",mini("SA",emprise("SB")).toFixed(2),"m");
  const inP=(p,[x,y])=>p.reduce((c,a,i)=>{const b=p[(i+1)%p.length];return((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])?!c:c},false);
  let chocs=0;for(const o of [...emprise("SA"),...emprise("SB")]){const X=o.base.map(p=>p[0]),Y=o.base.map(p=>p[1]);for(let x=Math.min(...X)+5;x<Math.max(...X);x+=25)for(let y=Math.min(...Y)+5;y<Math.max(...Y);y+=25)if(inP(o.base,[x,y])&&murs_.some(m=>inP(m.base,[x,y])))chocs++}
- console.log("Points de canapé à l'intérieur d'un mur ou d'une fenêtre :",chocs)}
+ console.log("Points de canapé à l'intérieur d'un mur ou d'une fenêtre :",chocs)
+ const tb=objets.filter(o=>/^TB/.test(o.id)),haut=tb.filter(o=>/plateau supérieur/.test(o.nom));
+ const d2=cibles=>Math.min(...haut.flatMap(o=>cibles.map(c=>dist(o.base,c.base)))).toFixed(0)/1000;
+ console.log("Table basse : canapé 2,5 pl.",d2(emprise("SA")).toFixed(2),"m | canapé 2 pl.",d2(emprise("SB")).toFixed(2),"m | mur télé",d2(cloison).toFixed(2),"m")}
 {const l=objets.filter(o=>o.type=="lit").flatMap(o=>o.base),X=l.map(p=>p[0]),Y=l.map(p=>p[1]);console.log("Lit chambre 1 :",((Math.max(...X)-Math.min(...X))/1000).toFixed(2),"x",((Math.max(...Y)-Math.min(...Y))/1000).toFixed(2),"m")}
 console.log("Cours d'eau : largeur",LARGEUR_EAU,"mm, surface",(Math.abs(area(objets.find(o=>o.id=="EAU1").base))/1e6).toFixed(1),"m2");
 console.log("Mur de douche : largeur",((269.2-195.2)*K/1000).toFixed(3),"m, surface",(((269.2-195.2)*K*(H-120)+1.1*K*120)/1e6).toFixed(2),"m2");
