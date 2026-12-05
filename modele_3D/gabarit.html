@@ -119,12 +119,17 @@ const terrain=(()=>{const z=D.o.reduce((m,o)=>{for(let i=2;i<o.t.length;i+=3)m=M
 const labels=D.r.map(r=>{const d=document.createElement("div");d.className="l";d.innerHTML=r.n+(r.s?"<br>"+r.s.toFixed(2).replace(".",",")+" m²":"");document.body.appendChild(d);return[d,[r.p[0]/1000-CX,r.p[1]/1000-CY,.02]]});
 
 // ---- caméra ----
-let mode="3d",yaw=0,pitch=1,dist=40,T=[0,0,0],pos=[0,0],cap=0,regard=0,etiquettes=true;
+let mode="3d",yaw=0,pitch=1,dist=40,T=[0,0,0],pos=[0,0],cap=0,regard=0,zoom=1,etiquettes=true;
 const tactile=matchMedia("(pointer: coarse)").matches,aspect=()=>innerWidth/innerHeight,borne=(v,a,b)=>Math.min(b,Math.max(a,v));
 const AIDE={"3d":tactile?"1 doigt : tourner · 2 doigts : zoomer, déplacer":"Glisser : tourner · Maj ou clic droit : déplacer · molette : zoom",
  plan:tactile?"1 doigt : déplacer · 2 doigts : zoomer, pivoter":"Glisser : déplacer · molette : zoom",
- visite:tactile?"Manette : marcher · glisser : regarder":"ZQSD ou flèches : marcher · glisser : regarder"};
-function changeMode(m){mode=m;for(const[id,n]of[["b3","3d"],["bp","plan"],["bv","visite"]])$(id).className=n==m?"actif":"";
+ visite:tactile?"Manette : marcher · glisser : regarder · 2 doigts : zoomer":"ZQSD ou flèches : marcher · glisser : regarder · Ctrl + molette : zoom"};
+// visite : demi-ouverture verticale (tangente) selon la forme de l'écran ; le zoom la resserre
+const champ=()=>borne(.75/aspect(),.66,1.3);
+// zoomer en gardant sous les doigts (ou la souris) le même point de la scène
+function zoomer(k,x,y){const z=borne(zoom*k,1,4),t=champ(),nx=(2*x/innerWidth-1)*t*aspect(),ny=(1-2*y/innerHeight)*t;
+ cap+=Math.atan(nx/zoom)-Math.atan(nx/z);regard=borne(regard+Math.atan(ny/zoom)-Math.atan(ny/z),-1.35,1.2);zoom=z}
+function changeMode(m){mode=m;zoom=1;for(const[id,n]of[["b3","3d"],["bp","plan"],["bv","visite"]])$(id).className=n==m?"actif":"";
  $("aide").textContent=AIDE[m];$("joy").style.display=$("lieux").style.display=m=="visite"?"block":"none";$("lb").style.display=m=="visite"?"none":"";stopJoy();ask()}
 function v3(){const a=aspect();yaw=a<1?1.15:.6;pitch=.9;dist=Math.max(21,21/a)*1.45;T=a<1?[-1.5,-1,0]:[0,0,0];changeMode("3d")}
 function vp(){const a=aspect();yaw=a<1?-Math.PI/2:0;pitch=Math.PI/2;const w=a<1?23:37,h=a<1?37:23;dist=Math.max(h*1.2,w*1.08/a)*1.45;T=[0,0,0];changeMode("plan")}
@@ -132,7 +137,7 @@ function aller(i){const w=D.w[i];pos=[w.p[0]/1000-CX,w.p[1]/1000-CY];cap=w.h*Mat
 function matrix(){const asp=aspect(),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];let vx,vy,vz,f,n,F;
  if(mode=="visite"){const sh=Math.sin(cap),ch=Math.cos(cap),st=Math.sin(regard),ct=Math.cos(regard),C=[pos[0],pos[1],1.6];
   const R=[ch,-sh,0],U=[-sh*st,-ch*st,ct],B=[-sh*ct,-ch*ct,-st];[vx,vy,vz]=[R,U,B].map(a=>[...a,-dot(a,C)]);
-  f=1/borne(.66/asp,.577,1.19);n=.06;F=150}
+  f=zoom/champ();n=.06;F=150}
  else{const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const R=[cy,-sy,0],U=[sy*sp,cy*sp,cp],B=[-sy*cp,-cy*cp,sp];[vx,vy,vz]=[R,U,B].map(a=>[...a,-dot(a,T)]);vz[3]-=dist;f=2.9;n=Math.max(.1,dist*.02);F=400}
  let px,py,pz,pw;
@@ -194,14 +199,16 @@ function glisser(dx,dy){const k=2*dist/(2.9*innerHeight),cy=Math.cos(yaw),sy=Mat
 c.onpointerdown=e=>{doigts.set(e.pointerId,{x:e.clientX,y:e.clientY,droit:e.button==2});c.setPointerCapture(e.pointerId)};
 c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>doigts.delete(e.pointerId);
 c.onpointermove=e=>{const p=doigts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
- if(doigts.size>=2&&mode!="visite"){const q=[...doigts].find(([i])=>i!=e.pointerId)[1],av=[p.x-q.x,p.y-q.y],ap=[e.clientX-q.x,e.clientY-q.y],l0=Math.hypot(...av),l1=Math.hypot(...ap);
+ if(doigts.size>=2&&mode=="visite"){const q=[...doigts].find(([i])=>i!=e.pointerId)[1],l0=Math.hypot(p.x-q.x,p.y-q.y),l1=Math.hypot(e.clientX-q.x,e.clientY-q.y);
+  if(l0>10&&l1>10)zoomer(l1/l0,(e.clientX+q.x)/2,(e.clientY+q.y)/2);cap-=dx*.0024/zoom;regard=borne(regard+dy*.00225/zoom,-1.35,1.2)}
+ else if(doigts.size>=2){const q=[...doigts].find(([i])=>i!=e.pointerId)[1],av=[p.x-q.x,p.y-q.y],ap=[e.clientX-q.x,e.clientY-q.y],l0=Math.hypot(...av),l1=Math.hypot(...ap);
   if(l0>10&&l1>10){dist=borne(dist*l0/l1,2,200);if(mode=="plan"){let a=Math.atan2(ap[1],ap[0])-Math.atan2(av[1],av[0]);a=Math.atan2(Math.sin(a),Math.cos(a));yaw-=a}}glisser(dx/2,dy/2)}
- else if(mode=="visite"){cap-=dx*.0048;regard=borne(regard+dy*.0045,-1.35,1.2)}
+ else if(mode=="visite"){cap-=dx*.0048/zoom;regard=borne(regard+dy*.0045/zoom,-1.35,1.2)}
  else if(mode=="plan"||p.droit||e.shiftKey)glisser(dx,dy);
  else{yaw+=dx*.008;pitch=borne(pitch+dy*.008,.12,Math.PI/2)}
  p.x=e.clientX;p.y=e.clientY;ask()};
 c.oncontextmenu=e=>e.preventDefault();
-c.onwheel=e=>{e.preventDefault();if(mode=="visite")marcher(-e.deltaY*.003,0);else dist=borne(dist*Math.exp(e.deltaY*.001),2,200);ask()};
+c.onwheel=e=>{e.preventDefault();if(mode=="visite"){if(e.ctrlKey)zoomer(Math.exp(-e.deltaY*.01),e.clientX,e.clientY);else marcher(-e.deltaY*.003,0)}else dist=borne(dist*Math.exp(e.deltaY*.001),2,200);ask()};
 for(const g of["gesturestart","gesturechange"])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
 c.addEventListener("webglcontextlost",e=>e.preventDefault());c.addEventListener("webglcontextrestored",()=>location.reload());
 D.w.forEach((w,i)=>$("aller").add(new Option("Aller à : "+w.n,i)));

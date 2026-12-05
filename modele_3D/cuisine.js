@@ -59,13 +59,15 @@ module.exports = function cuisine() {
   // ---- Mur 3 : colonnes (façades tournées vers l'est) ----
   const colonne = (nom, v0, v1, facades) => {
     box(nom + " - caisson", "taupe", 20, 600, v0, v1, 100, 2180);
-    for (const [z0, z1, mat] of facades) {
+    // "bord" : grande porte à poignée verticale, placée le long du bord sud ("s") ou nord ("n") ; sinon horizontale en haut
+    for (const [z0, z1, mat, bord] of facades) {
       box(nom + " - façade", mat, 600, 620, v0 + 2, v1 - 2, z0, z1);
-      box(nom + " - poignée", "inox", 620, 635, v0 + 150, v1 - 150, z1 - 50, z1 - 35);
+      if (bord) { const v = bord === "s" ? v0 + 45 : v1 - 60; box(nom + " - poignée", "inox", 620, 635, v, v + 15, 1180, 1580); }
+      else box(nom + " - poignée", "inox", 620, 635, v0 + 150, v1 - 150, z1 - 50, z1 - 35);
     }
   };
-  colonne("Colonne rangement et cave à vin", 720, 1317, [[100, 820, "electro"], [824, 1110, "taupe"], [1114, 2180, "taupe"]]);
-  colonne("Colonne réfrigérateur-congélateur", 1317, 1915, [[100, 820, "taupe"], [824, 2180, "taupe"]]);
+  colonne("Colonne rangement et cave à vin", 720, 1317, [[100, 820, "electro"], [824, 1110, "taupe"], [1114, 2180, "taupe", "n"]]);
+  colonne("Colonne réfrigérateur-congélateur", 1317, 1915, [[100, 820, "taupe"], [824, 2180, "taupe", "s"]]);
   colonne("Colonne four et micro-ondes", 1915, 2512, [[100, 370, "taupe"], [374, 555, "taupe"], [559, 755, "taupe"], [763, 1359, "electro"], [1365, 1744, "electro"], [1750, 2180, "taupe"]]);
 
   // ---- Îlot (façades tournées vers le Mur 2). Hauteur supposée égale au plan de travail ----
