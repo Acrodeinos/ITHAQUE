@@ -135,4 +135,26 @@ module.exports = function exterieur(ajoute, R, K) {
     sofa("coussin d'assise", a, y0 + 340 / K, b, y1 - 0.4, 300, 450, "coussin");
     sofa("coussin de dossier", a, y0 + 220 / K, b, y0 + 340 / K, 300, 780, "coussin");
   }
+
+  // ---- Table de jardin Fatboy "Toní Tablo" anthracite : 220 x 99 x 76 cm (page du dossier "terrasse") ----
+  // Parallèle à la façade, centrée dans la largeur de la terrasse, à cheval entre le séjour et la chambre 1,
+  // décalée vers le séjour pour garder 65 cm jusqu'à la porte-fenêtre de la chambre 1.
+  {
+    const xo = y => 437.8 + 0.32587 * (645.2 - y);                         // nu extérieur de la façade est
+    const u = [-0.3099, 0.9508], n = [0.9508, 0.3099];                     // le long de la façade, vers le jardin
+    const F = [xo(453.1), 453.1], c = [F[0] + n[0] * 1100 / K, F[1] + n[1] * 1100 / K];
+    const q = (a, b) => [c[0] + (u[0] * a + n[0] * b) / K, c[1] + (u[1] * a + n[1] * b) / K];
+    const T = (nom, poly, z0, z1, mat) => pose("TT", "Table de jardin - " + nom, "Terrasse", "table", poly, z0, z1, mat);
+    const rect = (a0, a1, b0, b1) => [q(a0, b0), q(a1, b0), q(a1, b1), q(a0, b1)];
+    const rond = (ca, cb, r, k = 10) => [...Array(k)].map((_, i) => q(ca + r * Math.cos(2 * Math.PI * i / k), cb + r * Math.sin(2 * Math.PI * i / k)));
+    const L = 1100, l = 495, r = 170;
+    const plateau = [[L - r, l - r, 0], [-L + r, l - r, 90], [-L + r, -l + r, 180], [L - r, -l + r, 270]]
+      .flatMap(([ca, cb, d]) => [0, 22.5, 45, 67.5, 90].map(e => q(ca + r * Math.cos((d + e) * Math.PI / 180), cb + r * Math.sin((d + e) * Math.PI / 180))));
+    T("plateau", plateau, 730, 760, "alu anthracite");
+    for (const b of [-385, 345]) T("traverse longue", rect(-950, 950, b, b + 40), 700, 730, "alu anthracite");
+    for (const a of [-950, 910]) T("traverse d'extrémité", rect(a, a + 40, -345, 345), 700, 730, "alu anthracite");
+    for (const a of [-915, 915]) for (const b of [-350, 350]) T("pied", rond(a, b, 33), 0, 700, "alu anthracite");
+    T("bague porte-parasol", rond(0, 0, 45, 14), 760, 763, "inox");
+    T("trou porte-parasol", rond(0, 0, 27, 14), 763, 764, "noir");
+  }
 };
