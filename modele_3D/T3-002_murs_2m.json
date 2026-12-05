@@ -529,30 +529,6 @@
     },
     {
      "id": "K044",
-     "nom": "Hotte inclinée",
-     "mat": "electro",
-     "balise": "Cuisine",
-     "u0": 2982,
-     "u1": 3880,
-     "v0": 0,
-     "v1": 380,
-     "z0": 1570,
-     "z1": 1930
-    },
-    {
-     "id": "K045",
-     "nom": "Hotte - cheminée",
-     "mat": "electro",
-     "balise": "Cuisine",
-     "u0": 3322,
-     "u1": 3533,
-     "v0": 0,
-     "v1": 260,
-     "z0": 1930,
-     "z1": 2205
-    },
-    {
-     "id": "K046",
      "nom": "Meuble d'angle",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -564,7 +540,7 @@
      "z1": 880
     },
     {
-     "id": "K047",
+     "id": "K045",
      "nom": "Plan de travail d'angle",
      "mat": "ardoise",
      "balise": "Cuisine",
@@ -576,7 +552,7 @@
      "z1": 920
     },
     {
-     "id": "K048",
+     "id": "K046",
      "nom": "Étagère d'angle - dos",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -588,7 +564,7 @@
      "z1": 2180
     },
     {
-     "id": "K049",
+     "id": "K047",
      "nom": "Étagère d'angle - joue",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -600,7 +576,7 @@
      "z1": 2180
     },
     {
-     "id": "K050",
+     "id": "K048",
      "nom": "Étagère d'angle - joue",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -612,7 +588,7 @@
      "z1": 2180
     },
     {
-     "id": "K051",
+     "id": "K049",
      "nom": "Meuble d'angle haut - fileur",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -624,7 +600,7 @@
      "z1": 2180
     },
     {
-     "id": "K052",
+     "id": "K050",
      "nom": "Meuble d'angle haut - porte",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -636,7 +612,7 @@
      "z1": 2180
     },
     {
-     "id": "K053",
+     "id": "K051",
      "nom": "Meuble d'angle haut - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -648,7 +624,7 @@
      "z1": 1350
     },
     {
-     "id": "K054",
+     "id": "K052",
      "nom": "Meuble d'angle haut - porte",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -660,7 +636,7 @@
      "z1": 2180
     },
     {
-     "id": "K055",
+     "id": "K053",
      "nom": "Meuble d'angle haut - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -672,7 +648,7 @@
      "z1": 1350
     },
     {
-     "id": "K056",
+     "id": "K054",
      "nom": "Étagère d'angle - tablette",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -684,7 +660,7 @@
      "z1": 1128
     },
     {
-     "id": "K057",
+     "id": "K055",
      "nom": "Étagère d'angle - tablette",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -696,7 +672,7 @@
      "z1": 1538
     },
     {
-     "id": "K058",
+     "id": "K056",
      "nom": "Étagère d'angle - tablette",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -708,7 +684,7 @@
      "z1": 1818
     },
     {
-     "id": "K059",
+     "id": "K057",
      "nom": "Étagère d'angle - tablette",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -720,7 +696,7 @@
      "z1": 2018
     },
     {
-     "id": "K060",
+     "id": "K058",
      "nom": "Étagère d'angle - tablette",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -732,7 +708,7 @@
      "z1": 2180
     },
     {
-     "id": "K061",
+     "id": "K059",
      "nom": "Colonne rangement et cave à vin - caisson",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -744,7 +720,7 @@
      "z1": 2180
     },
     {
-     "id": "K062",
+     "id": "K060",
      "nom": "Colonne rangement et cave à vin - façade",
      "mat": "electro",
      "balise": "Cuisine",
@@ -756,7 +732,7 @@
      "z1": 820
     },
     {
-     "id": "K063",
+     "id": "K061",
      "nom": "Colonne rangement et cave à vin - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -768,7 +744,7 @@
      "z1": 785
     },
     {
-     "id": "K064",
+     "id": "K062",
      "nom": "Colonne rangement et cave à vin - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -780,7 +756,7 @@
      "z1": 1110
     },
     {
-     "id": "K065",
+     "id": "K063",
      "nom": "Colonne rangement et cave à vin - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -792,7 +768,7 @@
      "z1": 1075
     },
     {
-     "id": "K066",
+     "id": "K064",
      "nom": "Colonne rangement et cave à vin - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -804,7 +780,7 @@
      "z1": 2180
     },
     {
-     "id": "K067",
+     "id": "K065",
      "nom": "Colonne rangement et cave à vin - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -816,7 +792,7 @@
      "z1": 2145
     },
     {
-     "id": "K068",
+     "id": "K066",
      "nom": "Colonne réfrigérateur-congélateur - caisson",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -828,7 +804,7 @@
      "z1": 2180
     },
     {
-     "id": "K069",
+     "id": "K067",
      "nom": "Colonne réfrigérateur-congélateur - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -840,7 +816,7 @@
      "z1": 820
     },
     {
-     "id": "K070",
+     "id": "K068",
      "nom": "Colonne réfrigérateur-congélateur - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -852,7 +828,7 @@
      "z1": 785
     },
     {
-     "id": "K071",
+     "id": "K069",
      "nom": "Colonne réfrigérateur-congélateur - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -864,7 +840,7 @@
      "z1": 2180
     },
     {
-     "id": "K072",
+     "id": "K070",
      "nom": "Colonne réfrigérateur-congélateur - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -876,7 +852,7 @@
      "z1": 2145
     },
     {
-     "id": "K073",
+     "id": "K071",
      "nom": "Colonne four et micro-ondes - caisson",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -888,7 +864,7 @@
      "z1": 2180
     },
     {
-     "id": "K074",
+     "id": "K072",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -900,7 +876,7 @@
      "z1": 370
     },
     {
-     "id": "K075",
+     "id": "K073",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -912,7 +888,7 @@
      "z1": 335
     },
     {
-     "id": "K076",
+     "id": "K074",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -924,7 +900,7 @@
      "z1": 555
     },
     {
-     "id": "K077",
+     "id": "K075",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -936,7 +912,7 @@
      "z1": 520
     },
     {
-     "id": "K078",
+     "id": "K076",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -948,7 +924,7 @@
      "z1": 755
     },
     {
-     "id": "K079",
+     "id": "K077",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -960,7 +936,7 @@
      "z1": 720
     },
     {
-     "id": "K080",
+     "id": "K078",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "electro",
      "balise": "Cuisine",
@@ -972,7 +948,7 @@
      "z1": 1359
     },
     {
-     "id": "K081",
+     "id": "K079",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -984,7 +960,7 @@
      "z1": 1324
     },
     {
-     "id": "K082",
+     "id": "K080",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "electro",
      "balise": "Cuisine",
@@ -996,7 +972,7 @@
      "z1": 1744
     },
     {
-     "id": "K083",
+     "id": "K081",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -1008,7 +984,7 @@
      "z1": 1709
     },
     {
-     "id": "K084",
+     "id": "K082",
      "nom": "Colonne four et micro-ondes - façade",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -1020,7 +996,7 @@
      "z1": 2180
     },
     {
-     "id": "K085",
+     "id": "K083",
      "nom": "Colonne four et micro-ondes - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -1032,7 +1008,7 @@
      "z1": 2145
     },
     {
-     "id": "K086",
+     "id": "K084",
      "nom": "Îlot - joue",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1044,7 +1020,7 @@
      "z1": 880
     },
     {
-     "id": "K087",
+     "id": "K085",
      "nom": "Îlot - joue",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1056,7 +1032,7 @@
      "z1": 880
     },
     {
-     "id": "K088",
+     "id": "K086",
      "nom": "Îlot - caisson",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1068,7 +1044,7 @@
      "z1": 880
     },
     {
-     "id": "K089",
+     "id": "K087",
      "nom": "Îlot - dos",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1080,7 +1056,7 @@
      "z1": 880
     },
     {
-     "id": "K090",
+     "id": "K088",
      "nom": "Îlot - façade",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1092,7 +1068,7 @@
      "z1": 480
     },
     {
-     "id": "K091",
+     "id": "K089",
      "nom": "Îlot - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -1104,7 +1080,7 @@
      "z1": 445
     },
     {
-     "id": "K092",
+     "id": "K090",
      "nom": "Îlot - façade",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1116,7 +1092,7 @@
      "z1": 876
     },
     {
-     "id": "K093",
+     "id": "K091",
      "nom": "Îlot - poignée",
      "mat": "inox",
      "balise": "Cuisine",
@@ -1128,7 +1104,7 @@
      "z1": 841
     },
     {
-     "id": "K094",
+     "id": "K092",
      "nom": "Îlot - plan de travail",
      "mat": "ardoise",
      "balise": "Cuisine",
@@ -1140,7 +1116,7 @@
      "z1": 920
     },
     {
-     "id": "K095",
+     "id": "K093",
      "nom": "Plinthe Mur 2",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -1152,7 +1128,7 @@
      "z1": 100
     },
     {
-     "id": "K096",
+     "id": "K094",
      "nom": "Plinthe angle",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -1164,7 +1140,7 @@
      "z1": 100
     },
     {
-     "id": "K097",
+     "id": "K095",
      "nom": "Plinthe colonnes",
      "mat": "taupe",
      "balise": "Cuisine",
@@ -1176,7 +1152,7 @@
      "z1": 100
     },
     {
-     "id": "K098",
+     "id": "K096",
      "nom": "Plinthe îlot",
      "mat": "taupe clair",
      "balise": "Cuisine",
@@ -1188,19 +1164,7 @@
      "z1": 100
     },
     {
-     "id": "K099",
-     "nom": "Hotte - bandeau",
-     "mat": "inox",
-     "balise": "Cuisine",
-     "u0": 3160,
-     "u1": 3700,
-     "v0": 380,
-     "v1": 392,
-     "z0": 1690,
-     "z1": 1730
-    },
-    {
-     "id": "K100",
+     "id": "K097",
      "nom": "Cave à vin - clayette bois",
      "mat": "bois",
      "balise": "Cuisine",
@@ -1212,7 +1176,7 @@
      "z1": 245
     },
     {
-     "id": "K101",
+     "id": "K098",
      "nom": "Cave à vin - clayette bois",
      "mat": "bois",
      "balise": "Cuisine",
@@ -1224,7 +1188,7 @@
      "z1": 355
     },
     {
-     "id": "K102",
+     "id": "K099",
      "nom": "Cave à vin - clayette bois",
      "mat": "bois",
      "balise": "Cuisine",
@@ -1236,7 +1200,7 @@
      "z1": 465
     },
     {
-     "id": "K103",
+     "id": "K100",
      "nom": "Cave à vin - clayette bois",
      "mat": "bois",
      "balise": "Cuisine",
@@ -1248,7 +1212,7 @@
      "z1": 575
     },
     {
-     "id": "K104",
+     "id": "K101",
      "nom": "Cave à vin - clayette bois",
      "mat": "bois",
      "balise": "Cuisine",
@@ -1260,7 +1224,7 @@
      "z1": 685
     },
     {
-     "id": "K105",
+     "id": "K102",
      "nom": "Micro-ondes - écran",
      "mat": "inox",
      "balise": "Cuisine",
@@ -1272,7 +1236,7 @@
      "z1": 1620
     },
     {
-     "id": "K106",
+     "id": "K103",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1284,7 +1248,7 @@
      "z1": 1141
     },
     {
-     "id": "K107",
+     "id": "K104",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1296,7 +1260,7 @@
      "z1": 1129
     },
     {
-     "id": "K108",
+     "id": "K105",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1308,7 +1272,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K109",
+     "id": "K106",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1320,7 +1284,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K110",
+     "id": "K107",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1332,7 +1296,7 @@
      "z1": 1141
     },
     {
-     "id": "K111",
+     "id": "K108",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1344,7 +1308,7 @@
      "z1": 1129
     },
     {
-     "id": "K112",
+     "id": "K109",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1356,7 +1320,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K113",
+     "id": "K110",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1368,7 +1332,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K114",
+     "id": "K111",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1380,7 +1344,7 @@
      "z1": 1141
     },
     {
-     "id": "K115",
+     "id": "K112",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1392,7 +1356,7 @@
      "z1": 1129
     },
     {
-     "id": "K116",
+     "id": "K113",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1404,7 +1368,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K117",
+     "id": "K114",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1416,7 +1380,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K118",
+     "id": "K115",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1428,7 +1392,7 @@
      "z1": 1141
     },
     {
-     "id": "K119",
+     "id": "K116",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1440,7 +1404,7 @@
      "z1": 1129
     },
     {
-     "id": "K120",
+     "id": "K117",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1452,7 +1416,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K121",
+     "id": "K118",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1464,7 +1428,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K122",
+     "id": "K119",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1476,7 +1440,7 @@
      "z1": 1141
     },
     {
-     "id": "K123",
+     "id": "K120",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1488,7 +1452,7 @@
      "z1": 1129
     },
     {
-     "id": "K124",
+     "id": "K121",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1500,7 +1464,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K125",
+     "id": "K122",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1512,7 +1476,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K126",
+     "id": "K123",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1524,7 +1488,7 @@
      "z1": 1141
     },
     {
-     "id": "K127",
+     "id": "K124",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1536,7 +1500,7 @@
      "z1": 1129
     },
     {
-     "id": "K128",
+     "id": "K125",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1548,7 +1512,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K129",
+     "id": "K126",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1560,7 +1524,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K130",
+     "id": "K127",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1572,7 +1536,7 @@
      "z1": 1141
     },
     {
-     "id": "K131",
+     "id": "K128",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1584,7 +1548,7 @@
      "z1": 1129
     },
     {
-     "id": "K132",
+     "id": "K129",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1596,7 +1560,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K133",
+     "id": "K130",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1608,7 +1572,7 @@
      "z1": 1103.5
     },
     {
-     "id": "K134",
+     "id": "K131",
      "nom": "Point 5 plaque 32A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1620,7 +1584,7 @@
      "z1": 821
     },
     {
-     "id": "K135",
+     "id": "K132",
      "nom": "Point 5 plaque 32A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1632,7 +1596,7 @@
      "z1": 809
     },
     {
-     "id": "K136",
+     "id": "K133",
      "nom": "Point 5 plaque 32A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1644,7 +1608,7 @@
      "z1": 783.5
     },
     {
-     "id": "K137",
+     "id": "K134",
      "nom": "Point 5 plaque 32A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1656,7 +1620,7 @@
      "z1": 783.5
     },
     {
-     "id": "K138",
+     "id": "K135",
      "nom": "Point 9 hotte 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1668,7 +1632,7 @@
      "z1": 1891
     },
     {
-     "id": "K139",
+     "id": "K136",
      "nom": "Point 9 hotte 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1680,7 +1644,7 @@
      "z1": 1879
     },
     {
-     "id": "K140",
+     "id": "K137",
      "nom": "Point 9 hotte 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1692,7 +1656,7 @@
      "z1": 1853.5
     },
     {
-     "id": "K141",
+     "id": "K138",
      "nom": "Point 9 hotte 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1704,7 +1668,7 @@
      "z1": 1853.5
     },
     {
-     "id": "K142",
+     "id": "K139",
      "nom": "Point 4 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1716,7 +1680,7 @@
      "z1": 491
     },
     {
-     "id": "K143",
+     "id": "K140",
      "nom": "Point 4 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1728,7 +1692,7 @@
      "z1": 479
     },
     {
-     "id": "K144",
+     "id": "K141",
      "nom": "Point 4 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1740,7 +1704,7 @@
      "z1": 453.5
     },
     {
-     "id": "K145",
+     "id": "K142",
      "nom": "Point 4 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1752,7 +1716,7 @@
      "z1": 453.5
     },
     {
-     "id": "K146",
+     "id": "K143",
      "nom": "Point 4a prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1764,7 +1728,7 @@
      "z1": 491
     },
     {
-     "id": "K147",
+     "id": "K144",
      "nom": "Point 4a prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1776,7 +1740,7 @@
      "z1": 479
     },
     {
-     "id": "K148",
+     "id": "K145",
      "nom": "Point 4a prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1788,7 +1752,7 @@
      "z1": 453.5
     },
     {
-     "id": "K149",
+     "id": "K146",
      "nom": "Point 4a prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1800,7 +1764,7 @@
      "z1": 453.5
     },
     {
-     "id": "K150",
+     "id": "K147",
      "nom": "Point 3 eau chaude",
      "mat": "chaud",
      "balise": "Cuisine réseaux",
@@ -1812,7 +1776,7 @@
      "z1": 685
     },
     {
-     "id": "K151",
+     "id": "K148",
      "nom": "Point 2 eau froide",
      "mat": "eau",
      "balise": "Cuisine réseaux",
@@ -1824,7 +1788,7 @@
      "z1": 685
     },
     {
-     "id": "K152",
+     "id": "K149",
      "nom": "Point 2a eau froide",
      "mat": "eau",
      "balise": "Cuisine réseaux",
@@ -1836,7 +1800,7 @@
      "z1": 685
     },
     {
-     "id": "K153",
+     "id": "K150",
      "nom": "Point 1b évacuation",
      "mat": "inox",
      "balise": "Cuisine réseaux",
@@ -1848,7 +1812,7 @@
      "z1": 485
     },
     {
-     "id": "K154",
+     "id": "K151",
      "nom": "Point 1b évacuation",
      "mat": "inox",
      "balise": "Cuisine réseaux",
@@ -1860,7 +1824,7 @@
      "z1": 485
     },
     {
-     "id": "K155",
+     "id": "K152",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1872,7 +1836,7 @@
      "z1": 1191
     },
     {
-     "id": "K156",
+     "id": "K153",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1884,7 +1848,7 @@
      "z1": 1179
     },
     {
-     "id": "K157",
+     "id": "K154",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1896,7 +1860,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K158",
+     "id": "K155",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1908,7 +1872,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K159",
+     "id": "K156",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1920,7 +1884,7 @@
      "z1": 1191
     },
     {
-     "id": "K160",
+     "id": "K157",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1932,7 +1896,7 @@
      "z1": 1179
     },
     {
-     "id": "K161",
+     "id": "K158",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1944,7 +1908,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K162",
+     "id": "K159",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1956,7 +1920,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K163",
+     "id": "K160",
      "nom": "Point 11 prise 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -1968,7 +1932,7 @@
      "z1": 1191
     },
     {
-     "id": "K164",
+     "id": "K161",
      "nom": "Point 11 prise 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -1980,7 +1944,7 @@
      "z1": 1179
     },
     {
-     "id": "K165",
+     "id": "K162",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -1992,7 +1956,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K166",
+     "id": "K163",
      "nom": "Point 11 prise 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2004,7 +1968,7 @@
      "z1": 1153.5
     },
     {
-     "id": "K167",
+     "id": "K164",
      "nom": "Point 15 cave à vin 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2016,7 +1980,7 @@
      "z1": 491
     },
     {
-     "id": "K168",
+     "id": "K165",
      "nom": "Point 15 cave à vin 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2028,7 +1992,7 @@
      "z1": 479
     },
     {
-     "id": "K169",
+     "id": "K166",
      "nom": "Point 15 cave à vin 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2040,7 +2004,7 @@
      "z1": 453.5
     },
     {
-     "id": "K170",
+     "id": "K167",
      "nom": "Point 15 cave à vin 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2052,7 +2016,7 @@
      "z1": 453.5
     },
     {
-     "id": "K171",
+     "id": "K168",
      "nom": "Point 2b eau froide",
      "mat": "eau",
      "balise": "Cuisine réseaux",
@@ -2064,7 +2028,7 @@
      "z1": 485
     },
     {
-     "id": "K172",
+     "id": "K169",
      "nom": "Point 8 prise",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2076,7 +2040,7 @@
      "z1": 491
     },
     {
-     "id": "K173",
+     "id": "K170",
      "nom": "Point 8 prise - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2088,7 +2052,7 @@
      "z1": 479
     },
     {
-     "id": "K174",
+     "id": "K171",
      "nom": "Point 8 prise - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2100,7 +2064,7 @@
      "z1": 453.5
     },
     {
-     "id": "K175",
+     "id": "K172",
      "nom": "Point 8 prise - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2112,7 +2076,7 @@
      "z1": 453.5
     },
     {
-     "id": "K176",
+     "id": "K173",
      "nom": "Point 6 four 20A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2124,7 +2088,7 @@
      "z1": 491
     },
     {
-     "id": "K177",
+     "id": "K174",
      "nom": "Point 6 four 20A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2136,7 +2100,7 @@
      "z1": 479
     },
     {
-     "id": "K178",
+     "id": "K175",
      "nom": "Point 6 four 20A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2148,7 +2112,7 @@
      "z1": 453.5
     },
     {
-     "id": "K179",
+     "id": "K176",
      "nom": "Point 6 four 20A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2160,7 +2124,7 @@
      "z1": 453.5
     },
     {
-     "id": "K180",
+     "id": "K177",
      "nom": "Point 7 micro-ondes 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2172,7 +2136,7 @@
      "z1": 1641
     },
     {
-     "id": "K181",
+     "id": "K178",
      "nom": "Point 7 micro-ondes 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2184,7 +2148,7 @@
      "z1": 1629
     },
     {
-     "id": "K182",
+     "id": "K179",
      "nom": "Point 7 micro-ondes 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2196,7 +2160,7 @@
      "z1": 1603.5
     },
     {
-     "id": "K183",
+     "id": "K180",
      "nom": "Point 7 micro-ondes 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2208,7 +2172,7 @@
      "z1": 1603.5
     },
     {
-     "id": "K184",
+     "id": "K181",
      "nom": "Point 10a interrupteur",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2220,7 +2184,7 @@
      "z1": 1441
     },
     {
-     "id": "K185",
+     "id": "K182",
      "nom": "Point 10a interrupteur - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2232,7 +2196,7 @@
      "z1": 1429
     },
     {
-     "id": "K186",
+     "id": "K183",
      "nom": "Point 10a interrupteur - bascule",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2244,7 +2208,7 @@
      "z1": 1424
     },
     {
-     "id": "K187",
+     "id": "K184",
      "nom": "Point 10a interrupteur",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2256,7 +2220,7 @@
      "z1": 1441
     },
     {
-     "id": "K188",
+     "id": "K185",
      "nom": "Point 10a interrupteur - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2268,7 +2232,7 @@
      "z1": 1429
     },
     {
-     "id": "K189",
+     "id": "K186",
      "nom": "Point 10a interrupteur - bascule",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2280,7 +2244,7 @@
      "z1": 1424
     },
     {
-     "id": "K190",
+     "id": "K187",
      "nom": "Point sol îlot 16A",
      "mat": "appareillage",
      "balise": "Cuisine réseaux",
@@ -2292,7 +2256,7 @@
      "z1": 13
     },
     {
-     "id": "K191",
+     "id": "K188",
      "nom": "Point sol îlot 16A - enjoliveur",
      "mat": "appareillage blanc",
      "balise": "Cuisine réseaux",
@@ -2304,7 +2268,7 @@
      "z1": 15
     },
     {
-     "id": "K192",
+     "id": "K189",
      "nom": "Point sol îlot 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2316,7 +2280,7 @@
      "z1": 16
     },
     {
-     "id": "K193",
+     "id": "K190",
      "nom": "Point sol îlot 16A - alvéole",
      "mat": "noir",
      "balise": "Cuisine réseaux",
@@ -2545,7 +2509,7 @@
      306.9
     ]
    ],
-   "hauteur": 2000
+   "hauteur": 3000
   },
   {
    "id": "M10",

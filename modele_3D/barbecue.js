@@ -1,12 +1,11 @@
 // Barbecue à charbon Weber Performer Ø 57 cm, noir (lien du dossier "terrasse", réf. 1501630).
 // Cotes de la fiche, couvercle fermé : 102 cm de large x 71 cm de profondeur x 114 cm de haut ; cuve Ø 57 cm.
 // Le détail des formes (chariot, tablette, roues) est interprété d'après la photo de la fiche.
-// Posé dans le jardin, face au côté jardin de l'écran de la terrasse (T01) : axe du barbecue à 3,00 m de cette face.
+// Posé dans le jardin, à 2 m de la cabane aux canards et à 2 m de la haie gauche (distances libres entre volumes).
 // La façade du barbecue est tournée vers la terrasse : tablette à droite et roues à gauche vues depuis la terrasse.
 module.exports = function barbecue(ajoute, maille, mm, K) {
-  const FACE = [607.45, 416.8];                                  // milieu de la face jardin de T01 (points PDF)
-  const e = [0.3096, -0.9509], w = [0.9509, 0.3096];             // a : le long de l'écran (vers le sud) ; b : vers le jardin
-  const C = [FACE[0] + w[0] * 3000 / K, FACE[1] + w[1] * 3000 / K];
+  const e = [0.3096, -0.9509], w = [0.9509, 0.3096];             // a : parallèle à la façade (vers le sud) ; b : vers la rivière
+  const C = [788.67, 638.71];                                    // axe (points PDF)
   const pt = (a, b) => [C[0] + (e[0] * a + w[0] * b) / K, C[1] + (e[1] * a + w[1] * b) / K];
   const P = (a, b, z) => [...mm(pt(a, b)), z];
   let n = 0;

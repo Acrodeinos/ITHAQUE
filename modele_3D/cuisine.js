@@ -41,8 +41,7 @@ module.exports = function cuisine() {
   box("Mitigeur - colonne", "inox", 1745, 1785, 70, 110, 920, 1285);
   box("Mitigeur - bec", "inox", 1750, 1780, 110, 330, 1250, 1285);
   box("Plaque de cuisson", "electro", 3030, 3830, 90, 590, 920, 926);
-  box("Hotte inclinée", "electro", 2982, 3880, 0, 380, 1570, 1930);
-  box("Hotte - cheminée", "electro", 3322, 3533, 0, 260, 1930, 2205);
+  // la hotte (Elica Wise 90) est modélisée dans hotte.js
 
   // ---- Angle : meuble bas et meuble haut fermé posé sur le plan ----
   box("Meuble d'angle", "taupe", 20, 620, 20, 720, 100, 880);
@@ -85,7 +84,6 @@ module.exports = function cuisine() {
   box("Plinthe angle", "taupe", 540, 560, 600, 720, 0, 100);
   box("Plinthe colonnes", "taupe", 540, 560, 720, 2512, 0, 100);
   box("Plinthe îlot", "taupe clair", 1679, 2911, 1800, 1820, 0, 100);
-  box("Hotte - bandeau", "inox", 3160, 3700, 380, 392, 1690, 1730);
   for (const z of [220, 330, 440, 550, 660]) box("Cave à vin - clayette bois", "bois", 620, 624, 800, 1240, z, z + 25);
   box("Micro-ondes - écran", "inox", 620, 624, 2060, 2290, 1500, 1620);
 
