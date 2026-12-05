@@ -1,0 +1,8 @@
+# Documents personnels : ne jamais publier
+*.pdf
+*.jpeg
+IMG_*
+carrelage/
+salle de bain/
+# Copie de travail de index.html, produite par generer.js
+modele_3D/github/

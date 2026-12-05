@@ -1,0 +1,2994 @@
+{
+ "source": {
+  "fichier": "2026-07-02 - PLAN A3.pdf",
+  "echelle": "1:75",
+  "complement": {
+   "fichier": "2026-05-29 - PLAN DE MASSE.pdf",
+   "echelle": "1:50",
+   "objets": "Garage G7"
+  },
+  "cuisine": {
+   "fichier": "2026-05-22 - PLAN TECHNIQUE CUISINE.pdf",
+   "reference": "26HV26125",
+   "elements": [
+    {
+     "id": "K001",
+     "nom": "Fileur",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 725,
+     "v0": 20,
+     "v1": 660,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K002",
+     "nom": "Meuble bas lave-vaisselle - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 725,
+     "u1": 1317,
+     "v0": 20,
+     "v1": 640,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K003",
+     "nom": "Meuble bas lave-vaisselle - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 727,
+     "u1": 1315,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 760
+    },
+    {
+     "id": "K004",
+     "nom": "Meuble bas lave-vaisselle - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 902.6,
+     "u1": 1139.4,
+     "v0": 660,
+     "v1": 675,
+     "z0": 710,
+     "z1": 725
+    },
+    {
+     "id": "K005",
+     "nom": "Meuble bas lave-vaisselle - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 727,
+     "u1": 1315,
+     "v0": 640,
+     "v1": 660,
+     "z0": 764,
+     "z1": 876
+    },
+    {
+     "id": "K006",
+     "nom": "Meuble bas lave-vaisselle - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 902.6,
+     "u1": 1139.4,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K007",
+     "nom": "Meuble sous évier - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 1317,
+     "u1": 2213,
+     "v0": 20,
+     "v1": 640,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K008",
+     "nom": "Meuble sous évier - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 1319,
+     "u1": 1763,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 876
+    },
+    {
+     "id": "K009",
+     "nom": "Meuble sous évier - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 1451.4,
+     "u1": 1630.6,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K010",
+     "nom": "Meuble sous évier - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 1767,
+     "u1": 2211,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 876
+    },
+    {
+     "id": "K011",
+     "nom": "Meuble sous évier - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 1899.4,
+     "u1": 2078.6,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K012",
+     "nom": "Meuble bas électroménager - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2213,
+     "u1": 2811,
+     "v0": 20,
+     "v1": 640,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K013",
+     "nom": "Meuble bas électroménager - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2215,
+     "u1": 2809,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 760
+    },
+    {
+     "id": "K014",
+     "nom": "Meuble bas électroménager - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 2392.4,
+     "u1": 2631.6,
+     "v0": 660,
+     "v1": 675,
+     "z0": 710,
+     "z1": 725
+    },
+    {
+     "id": "K015",
+     "nom": "Meuble bas électroménager - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2215,
+     "u1": 2809,
+     "v0": 640,
+     "v1": 660,
+     "z0": 764,
+     "z1": 876
+    },
+    {
+     "id": "K016",
+     "nom": "Meuble bas électroménager - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 2392.4,
+     "u1": 2631.6,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K017",
+     "nom": "Meuble bas sous plaque - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2811,
+     "u1": 4002,
+     "v0": 20,
+     "v1": 640,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K018",
+     "nom": "Meuble bas sous plaque - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2813,
+     "u1": 4000,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 480
+    },
+    {
+     "id": "K019",
+     "nom": "Meuble bas sous plaque - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 3168.3,
+     "u1": 3644.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 430,
+     "z1": 445
+    },
+    {
+     "id": "K020",
+     "nom": "Meuble bas sous plaque - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 2813,
+     "u1": 4000,
+     "v0": 640,
+     "v1": 660,
+     "z0": 484,
+     "z1": 876
+    },
+    {
+     "id": "K021",
+     "nom": "Meuble bas sous plaque - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 3168.3,
+     "u1": 3644.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K022",
+     "nom": "Meuble bas tiroirs - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4002,
+     "u1": 4603,
+     "v0": 20,
+     "v1": 640,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K023",
+     "nom": "Meuble bas tiroirs - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4004,
+     "u1": 4601,
+     "v0": 640,
+     "v1": 660,
+     "z0": 100,
+     "z1": 440
+    },
+    {
+     "id": "K024",
+     "nom": "Meuble bas tiroirs - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 4182.3,
+     "u1": 4422.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 390,
+     "z1": 405
+    },
+    {
+     "id": "K025",
+     "nom": "Meuble bas tiroirs - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4004,
+     "u1": 4601,
+     "v0": 640,
+     "v1": 660,
+     "z0": 444,
+     "z1": 590
+    },
+    {
+     "id": "K026",
+     "nom": "Meuble bas tiroirs - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 4182.3,
+     "u1": 4422.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 540,
+     "z1": 555
+    },
+    {
+     "id": "K027",
+     "nom": "Meuble bas tiroirs - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4004,
+     "u1": 4601,
+     "v0": 640,
+     "v1": 660,
+     "z0": 594,
+     "z1": 740
+    },
+    {
+     "id": "K028",
+     "nom": "Meuble bas tiroirs - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 4182.3,
+     "u1": 4422.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 690,
+     "z1": 705
+    },
+    {
+     "id": "K029",
+     "nom": "Meuble bas tiroirs - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4004,
+     "u1": 4601,
+     "v0": 640,
+     "v1": 660,
+     "z0": 744,
+     "z1": 876
+    },
+    {
+     "id": "K030",
+     "nom": "Meuble bas tiroirs - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 4182.3,
+     "u1": 4422.7,
+     "v0": 660,
+     "v1": 675,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K031",
+     "nom": "Joue de finition",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 4603,
+     "u1": 4630,
+     "v0": 0,
+     "v1": 660,
+     "z0": 0,
+     "z1": 880
+    },
+    {
+     "id": "K032",
+     "nom": "Plan de travail",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 640,
+     "u1": 1489,
+     "v0": 0,
+     "v1": 665,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K033",
+     "nom": "Plan de travail",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 2041,
+     "u1": 4630,
+     "v0": 0,
+     "v1": 665,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K034",
+     "nom": "Plan de travail",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 1489,
+     "u1": 2041,
+     "v0": 0,
+     "v1": 140,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K035",
+     "nom": "Plan de travail",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 1489,
+     "u1": 2041,
+     "v0": 575,
+     "v1": 665,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K036",
+     "nom": "Évier - fond",
+     "mat": "noir",
+     "balise": "Cuisine",
+     "u0": 1489,
+     "u1": 2041,
+     "v0": 140,
+     "v1": 575,
+     "z0": 880,
+     "z1": 885
+    },
+    {
+     "id": "K037",
+     "nom": "Évier - bord",
+     "mat": "noir",
+     "balise": "Cuisine",
+     "u0": 1489,
+     "u1": 1509,
+     "v0": 140,
+     "v1": 575,
+     "z0": 885,
+     "z1": 925
+    },
+    {
+     "id": "K038",
+     "nom": "Évier - bord",
+     "mat": "noir",
+     "balise": "Cuisine",
+     "u0": 2021,
+     "u1": 2041,
+     "v0": 140,
+     "v1": 575,
+     "z0": 885,
+     "z1": 925
+    },
+    {
+     "id": "K039",
+     "nom": "Évier - bord",
+     "mat": "noir",
+     "balise": "Cuisine",
+     "u0": 1509,
+     "u1": 2021,
+     "v0": 140,
+     "v1": 160,
+     "z0": 885,
+     "z1": 925
+    },
+    {
+     "id": "K040",
+     "nom": "Évier - bord",
+     "mat": "noir",
+     "balise": "Cuisine",
+     "u0": 1509,
+     "u1": 2021,
+     "v0": 555,
+     "v1": 575,
+     "z0": 885,
+     "z1": 925
+    },
+    {
+     "id": "K041",
+     "nom": "Mitigeur - colonne",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 1745,
+     "u1": 1785,
+     "v0": 70,
+     "v1": 110,
+     "z0": 920,
+     "z1": 1285
+    },
+    {
+     "id": "K042",
+     "nom": "Mitigeur - bec",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 1750,
+     "u1": 1780,
+     "v0": 110,
+     "v1": 330,
+     "z0": 1250,
+     "z1": 1285
+    },
+    {
+     "id": "K043",
+     "nom": "Plaque de cuisson",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 3030,
+     "u1": 3830,
+     "v0": 90,
+     "v1": 590,
+     "z0": 920,
+     "z1": 926
+    },
+    {
+     "id": "K044",
+     "nom": "Hotte inclinée",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 2982,
+     "u1": 3880,
+     "v0": 0,
+     "v1": 380,
+     "z0": 1570,
+     "z1": 1930
+    },
+    {
+     "id": "K045",
+     "nom": "Hotte - cheminée",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 3322,
+     "u1": 3533,
+     "v0": 0,
+     "v1": 260,
+     "z0": 1930,
+     "z1": 2205
+    },
+    {
+     "id": "K046",
+     "nom": "Meuble d'angle",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 20,
+     "u1": 620,
+     "v0": 20,
+     "v1": 720,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K047",
+     "nom": "Plan de travail d'angle",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 0,
+     "u1": 640,
+     "v0": 0,
+     "v1": 720,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K048",
+     "nom": "Étagère d'angle - dos",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 0,
+     "u1": 18,
+     "v0": 50,
+     "v1": 720,
+     "z0": 920,
+     "z1": 2180
+    },
+    {
+     "id": "K049",
+     "nom": "Étagère d'angle - joue",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 50,
+     "v1": 68,
+     "z0": 920,
+     "z1": 2180
+    },
+    {
+     "id": "K050",
+     "nom": "Étagère d'angle - joue",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 702,
+     "v1": 720,
+     "z0": 920,
+     "z1": 2180
+    },
+    {
+     "id": "K051",
+     "nom": "Meuble d'angle haut - fileur",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 0,
+     "u1": 620,
+     "v0": 0,
+     "v1": 50,
+     "z0": 920,
+     "z1": 2180
+    },
+    {
+     "id": "K052",
+     "nom": "Meuble d'angle haut - porte",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 52,
+     "v1": 383,
+     "z0": 922,
+     "z1": 2180
+    },
+    {
+     "id": "K053",
+     "nom": "Meuble d'angle haut - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 340,
+     "v1": 355,
+     "z0": 1050,
+     "z1": 1350
+    },
+    {
+     "id": "K054",
+     "nom": "Meuble d'angle haut - porte",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 387,
+     "v1": 718,
+     "z0": 922,
+     "z1": 2180
+    },
+    {
+     "id": "K055",
+     "nom": "Meuble d'angle haut - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 415,
+     "v1": 430,
+     "z0": 1050,
+     "z1": 1350
+    },
+    {
+     "id": "K056",
+     "nom": "Étagère d'angle - tablette",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 68,
+     "v1": 702,
+     "z0": 1110,
+     "z1": 1128
+    },
+    {
+     "id": "K057",
+     "nom": "Étagère d'angle - tablette",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 68,
+     "v1": 702,
+     "z0": 1520,
+     "z1": 1538
+    },
+    {
+     "id": "K058",
+     "nom": "Étagère d'angle - tablette",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 68,
+     "v1": 702,
+     "z0": 1800,
+     "z1": 1818
+    },
+    {
+     "id": "K059",
+     "nom": "Étagère d'angle - tablette",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 68,
+     "v1": 702,
+     "z0": 2000,
+     "z1": 2018
+    },
+    {
+     "id": "K060",
+     "nom": "Étagère d'angle - tablette",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 18,
+     "u1": 600,
+     "v0": 68,
+     "v1": 702,
+     "z0": 2162,
+     "z1": 2180
+    },
+    {
+     "id": "K061",
+     "nom": "Colonne rangement et cave à vin - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 20,
+     "u1": 600,
+     "v0": 720,
+     "v1": 1317,
+     "z0": 100,
+     "z1": 2180
+    },
+    {
+     "id": "K062",
+     "nom": "Colonne rangement et cave à vin - façade",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 722,
+     "v1": 1315,
+     "z0": 100,
+     "z1": 820
+    },
+    {
+     "id": "K063",
+     "nom": "Colonne rangement et cave à vin - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 870,
+     "v1": 1167,
+     "z0": 770,
+     "z1": 785
+    },
+    {
+     "id": "K064",
+     "nom": "Colonne rangement et cave à vin - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 722,
+     "v1": 1315,
+     "z0": 824,
+     "z1": 1110
+    },
+    {
+     "id": "K065",
+     "nom": "Colonne rangement et cave à vin - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 870,
+     "v1": 1167,
+     "z0": 1060,
+     "z1": 1075
+    },
+    {
+     "id": "K066",
+     "nom": "Colonne rangement et cave à vin - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 722,
+     "v1": 1315,
+     "z0": 1114,
+     "z1": 2180
+    },
+    {
+     "id": "K067",
+     "nom": "Colonne rangement et cave à vin - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 870,
+     "v1": 1167,
+     "z0": 2130,
+     "z1": 2145
+    },
+    {
+     "id": "K068",
+     "nom": "Colonne réfrigérateur-congélateur - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 20,
+     "u1": 600,
+     "v0": 1317,
+     "v1": 1915,
+     "z0": 100,
+     "z1": 2180
+    },
+    {
+     "id": "K069",
+     "nom": "Colonne réfrigérateur-congélateur - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1319,
+     "v1": 1913,
+     "z0": 100,
+     "z1": 820
+    },
+    {
+     "id": "K070",
+     "nom": "Colonne réfrigérateur-congélateur - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 1467,
+     "v1": 1765,
+     "z0": 770,
+     "z1": 785
+    },
+    {
+     "id": "K071",
+     "nom": "Colonne réfrigérateur-congélateur - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1319,
+     "v1": 1913,
+     "z0": 824,
+     "z1": 2180
+    },
+    {
+     "id": "K072",
+     "nom": "Colonne réfrigérateur-congélateur - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 1467,
+     "v1": 1765,
+     "z0": 2130,
+     "z1": 2145
+    },
+    {
+     "id": "K073",
+     "nom": "Colonne four et micro-ondes - caisson",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 20,
+     "u1": 600,
+     "v0": 1915,
+     "v1": 2512,
+     "z0": 100,
+     "z1": 2180
+    },
+    {
+     "id": "K074",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 100,
+     "z1": 370
+    },
+    {
+     "id": "K075",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 320,
+     "z1": 335
+    },
+    {
+     "id": "K076",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 374,
+     "z1": 555
+    },
+    {
+     "id": "K077",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 505,
+     "z1": 520
+    },
+    {
+     "id": "K078",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 559,
+     "z1": 755
+    },
+    {
+     "id": "K079",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 705,
+     "z1": 720
+    },
+    {
+     "id": "K080",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 763,
+     "z1": 1359
+    },
+    {
+     "id": "K081",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 1309,
+     "z1": 1324
+    },
+    {
+     "id": "K082",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "electro",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 1365,
+     "z1": 1744
+    },
+    {
+     "id": "K083",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 1694,
+     "z1": 1709
+    },
+    {
+     "id": "K084",
+     "nom": "Colonne four et micro-ondes - façade",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 600,
+     "u1": 620,
+     "v0": 1917,
+     "v1": 2510,
+     "z0": 1750,
+     "z1": 2180
+    },
+    {
+     "id": "K085",
+     "nom": "Colonne four et micro-ondes - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 635,
+     "v0": 2065,
+     "v1": 2362,
+     "z0": 2130,
+     "z1": 2145
+    },
+    {
+     "id": "K086",
+     "nom": "Îlot - joue",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1629,
+     "u1": 1679,
+     "v0": 1729,
+     "v1": 2485,
+     "z0": 0,
+     "z1": 880
+    },
+    {
+     "id": "K087",
+     "nom": "Îlot - joue",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 2911,
+     "u1": 2960,
+     "v0": 1729,
+     "v1": 2485,
+     "z0": 0,
+     "z1": 880
+    },
+    {
+     "id": "K088",
+     "nom": "Îlot - caisson",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1679,
+     "u1": 2911,
+     "v0": 1776,
+     "v1": 2465,
+     "z0": 100,
+     "z1": 880
+    },
+    {
+     "id": "K089",
+     "nom": "Îlot - dos",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1679,
+     "u1": 2911,
+     "v0": 2465,
+     "v1": 2485,
+     "z0": 0,
+     "z1": 880
+    },
+    {
+     "id": "K090",
+     "nom": "Îlot - façade",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1700,
+     "u1": 2890,
+     "v0": 1756,
+     "v1": 1776,
+     "z0": 100,
+     "z1": 480
+    },
+    {
+     "id": "K091",
+     "nom": "Îlot - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 2060,
+     "u1": 2530,
+     "v0": 1741,
+     "v1": 1756,
+     "z0": 430,
+     "z1": 445
+    },
+    {
+     "id": "K092",
+     "nom": "Îlot - façade",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1700,
+     "u1": 2890,
+     "v0": 1756,
+     "v1": 1776,
+     "z0": 484,
+     "z1": 876
+    },
+    {
+     "id": "K093",
+     "nom": "Îlot - poignée",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 2060,
+     "u1": 2530,
+     "v0": 1741,
+     "v1": 1756,
+     "z0": 826,
+     "z1": 841
+    },
+    {
+     "id": "K094",
+     "nom": "Îlot - plan de travail",
+     "mat": "ardoise",
+     "balise": "Cuisine",
+     "u0": 1629,
+     "u1": 2960,
+     "v0": 1729,
+     "v1": 2485,
+     "z0": 880,
+     "z1": 920
+    },
+    {
+     "id": "K095",
+     "nom": "Plinthe Mur 2",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 4603,
+     "v0": 580,
+     "v1": 600,
+     "z0": 0,
+     "z1": 100
+    },
+    {
+     "id": "K096",
+     "nom": "Plinthe angle",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 540,
+     "u1": 560,
+     "v0": 600,
+     "v1": 720,
+     "z0": 0,
+     "z1": 100
+    },
+    {
+     "id": "K097",
+     "nom": "Plinthe colonnes",
+     "mat": "taupe",
+     "balise": "Cuisine",
+     "u0": 540,
+     "u1": 560,
+     "v0": 720,
+     "v1": 2512,
+     "z0": 0,
+     "z1": 100
+    },
+    {
+     "id": "K098",
+     "nom": "Plinthe îlot",
+     "mat": "taupe clair",
+     "balise": "Cuisine",
+     "u0": 1679,
+     "u1": 2911,
+     "v0": 1800,
+     "v1": 1820,
+     "z0": 0,
+     "z1": 100
+    },
+    {
+     "id": "K099",
+     "nom": "Hotte - bandeau",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 3160,
+     "u1": 3700,
+     "v0": 380,
+     "v1": 392,
+     "z0": 1690,
+     "z1": 1730
+    },
+    {
+     "id": "K100",
+     "nom": "Cave à vin - clayette bois",
+     "mat": "bois",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 800,
+     "v1": 1240,
+     "z0": 220,
+     "z1": 245
+    },
+    {
+     "id": "K101",
+     "nom": "Cave à vin - clayette bois",
+     "mat": "bois",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 800,
+     "v1": 1240,
+     "z0": 330,
+     "z1": 355
+    },
+    {
+     "id": "K102",
+     "nom": "Cave à vin - clayette bois",
+     "mat": "bois",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 800,
+     "v1": 1240,
+     "z0": 440,
+     "z1": 465
+    },
+    {
+     "id": "K103",
+     "nom": "Cave à vin - clayette bois",
+     "mat": "bois",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 800,
+     "v1": 1240,
+     "z0": 550,
+     "z1": 575
+    },
+    {
+     "id": "K104",
+     "nom": "Cave à vin - clayette bois",
+     "mat": "bois",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 800,
+     "v1": 1240,
+     "z0": 660,
+     "z1": 685
+    },
+    {
+     "id": "K105",
+     "nom": "Micro-ondes - écran",
+     "mat": "inox",
+     "balise": "Cuisine",
+     "u0": 620,
+     "u1": 624,
+     "v0": 2060,
+     "v1": 2290,
+     "z0": 1500,
+     "z1": 1620
+    },
+    {
+     "id": "K106",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 4315,
+     "u1": 4385,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K107",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 4215,
+     "u1": 4285,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K108",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 4115,
+     "u1": 4185,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K109",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 2529,
+     "u1": 2599,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K110",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 2429,
+     "u1": 2499,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K111",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 1015,
+     "u1": 1085,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K112",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 915,
+     "u1": 985,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1065,
+     "z1": 1135
+    },
+    {
+     "id": "K113",
+     "nom": "Point 5 plaque 32A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 3365,
+     "u1": 3435,
+     "v0": 0,
+     "v1": 12,
+     "z0": 745,
+     "z1": 815
+    },
+    {
+     "id": "K114",
+     "nom": "Point 9 hotte 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 3115,
+     "u1": 3185,
+     "v0": 0,
+     "v1": 12,
+     "z0": 1815,
+     "z1": 1885
+    },
+    {
+     "id": "K115",
+     "nom": "Point 4 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 2015,
+     "u1": 2085,
+     "v0": 0,
+     "v1": 12,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K116",
+     "nom": "Point 4a prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 1415,
+     "u1": 1485,
+     "v0": 0,
+     "v1": 12,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K117",
+     "nom": "Point 3 eau chaude",
+     "mat": "chaud",
+     "balise": "Cuisine réseaux",
+     "u0": 1715,
+     "u1": 1785,
+     "v0": 0,
+     "v1": 12,
+     "z0": 615,
+     "z1": 685
+    },
+    {
+     "id": "K118",
+     "nom": "Point 2 eau froide",
+     "mat": "eau",
+     "balise": "Cuisine réseaux",
+     "u0": 1615,
+     "u1": 1685,
+     "v0": 0,
+     "v1": 12,
+     "z0": 615,
+     "z1": 685
+    },
+    {
+     "id": "K119",
+     "nom": "Point 2a eau froide",
+     "mat": "eau",
+     "balise": "Cuisine réseaux",
+     "u0": 1515,
+     "u1": 1585,
+     "v0": 0,
+     "v1": 12,
+     "z0": 615,
+     "z1": 685
+    },
+    {
+     "id": "K120",
+     "nom": "Point 1b évacuation",
+     "mat": "inox",
+     "balise": "Cuisine réseaux",
+     "u0": 1915,
+     "u1": 1985,
+     "v0": 0,
+     "v1": 12,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K121",
+     "nom": "Point 1b évacuation",
+     "mat": "inox",
+     "balise": "Cuisine réseaux",
+     "u0": 1815,
+     "u1": 1885,
+     "v0": 0,
+     "v1": 12,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K122",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 18,
+     "u1": 30,
+     "v0": 265,
+     "v1": 335,
+     "z0": 1115,
+     "z1": 1185
+    },
+    {
+     "id": "K123",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 18,
+     "u1": 30,
+     "v0": 365,
+     "v1": 435,
+     "z0": 1115,
+     "z1": 1185
+    },
+    {
+     "id": "K124",
+     "nom": "Point 11 prise 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 18,
+     "u1": 30,
+     "v0": 465,
+     "v1": 535,
+     "z0": 1115,
+     "z1": 1185
+    },
+    {
+     "id": "K125",
+     "nom": "Point 15 cave à vin 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 965,
+     "v1": 1035,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K126",
+     "nom": "Point 2b eau froide",
+     "mat": "eau",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 2015,
+     "v1": 2085,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K127",
+     "nom": "Point 8 prise",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 2115,
+     "v1": 2185,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K128",
+     "nom": "Point 6 four 20A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 2215,
+     "v1": 2285,
+     "z0": 415,
+     "z1": 485
+    },
+    {
+     "id": "K129",
+     "nom": "Point 7 micro-ondes 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 2215,
+     "v1": 2285,
+     "z0": 1565,
+     "z1": 1635
+    },
+    {
+     "id": "K130",
+     "nom": "Point 10a interrupteur",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 3265,
+     "v1": 3335,
+     "z0": 1365,
+     "z1": 1435
+    },
+    {
+     "id": "K131",
+     "nom": "Point 10a interrupteur",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 0,
+     "u1": 12,
+     "v0": 3365,
+     "v1": 3435,
+     "z0": 1365,
+     "z1": 1435
+    },
+    {
+     "id": "K132",
+     "nom": "Point sol îlot 16A",
+     "mat": "prise",
+     "balise": "Cuisine réseaux",
+     "u0": 2715,
+     "u1": 2785,
+     "v0": 2265,
+     "v1": 2335,
+     "z0": 4,
+     "z1": 16
+    }
+   ]
+  },
+  "mm_par_point_pdf": 26.4583
+ },
+ "niveaux": [
+  {
+   "id": "RDC",
+   "altitude": 0,
+   "hauteur": 2000,
+   "dalle": 200
+  }
+ ],
+ "murs": [
+  {
+   "id": "M01",
+   "type": "façade",
+   "contour": [
+    [
+     5249.3,
+     13533.4
+    ],
+    [
+     6487.6,
+     13533.4
+    ],
+    [
+     6487.6,
+     13874.8
+    ],
+    [
+     5249.3,
+     13874.8
+    ]
+   ]
+  },
+  {
+   "id": "M02",
+   "type": "façade",
+   "contour": [
+    [
+     7487.7,
+     13533.4
+    ],
+    [
+     9675.8,
+     13533.4
+    ],
+    [
+     9675.8,
+     13874.8
+    ],
+    [
+     7487.7,
+     13874.8
+    ]
+   ]
+  },
+  {
+   "id": "M03",
+   "type": "façade",
+   "contour": [
+    [
+     11676.1,
+     13533.4
+    ],
+    [
+     12350.8,
+     13533.4
+    ],
+    [
+     12596.8,
+     13874.8
+    ],
+    [
+     11676.1,
+     13874.8
+    ]
+   ]
+  },
+  {
+   "id": "M04",
+   "type": "façade",
+   "contour": [
+    [
+     13180.2,
+     10988.1
+    ],
+    [
+     13503,
+     11093.5
+    ],
+    [
+     12596.8,
+     13874.8
+    ],
+    [
+     12350.8,
+     13533.4
+    ]
+   ]
+  },
+  {
+   "id": "M05",
+   "type": "façade",
+   "contour": [
+    [
+     14050.1,
+     8318.5
+    ],
+    [
+     14372.9,
+     8423.8
+    ],
+    [
+     13822,
+     10114.5
+    ],
+    [
+     13499.2,
+     10009.2
+    ]
+   ]
+  },
+  {
+   "id": "M06",
+   "type": "façade",
+   "contour": [
+    [
+     15008.9,
+     5376.3
+    ],
+    [
+     15331.7,
+     5481.6
+    ],
+    [
+     14693.7,
+     7439.6
+    ],
+    [
+     14370.9,
+     7334.2
+    ]
+   ]
+  },
+  {
+   "id": "M07",
+   "type": "façade",
+   "contour": [
+    [
+     16185.8,
+     1764.8
+    ],
+    [
+     16508.6,
+     1870.1
+    ],
+    [
+     16084.4,
+     3171.8
+    ],
+    [
+     15761.6,
+     3066.5
+    ]
+   ]
+  },
+  {
+   "id": "M08",
+   "type": "façade",
+   "contour": [
+    [
+     16760.9,
+     0
+    ],
+    [
+     17118.1,
+     0
+    ],
+    [
+     16827.6,
+     891.1
+    ],
+    [
+     16504.8,
+     785.8
+    ]
+   ]
+  },
+  {
+   "id": "M09",
+   "type": "séparatif",
+   "contour": [
+    [
+     9935.1,
+     0
+    ],
+    [
+     16760.9,
+     0
+    ],
+    [
+     16660.9,
+     306.9
+    ],
+    [
+     9935.1,
+     306.9
+    ]
+   ]
+  },
+  {
+   "id": "M10",
+   "type": "séparatif",
+   "contour": [
+    [
+     9935.1,
+     306.9
+    ],
+    [
+     10279.1,
+     306.9
+    ],
+    [
+     10279.1,
+     5379
+    ],
+    [
+     9935.1,
+     5379
+    ]
+   ]
+  },
+  {
+   "id": "M11",
+   "type": "séparatif",
+   "contour": [
+    [
+     7022,
+     5379
+    ],
+    [
+     10279.1,
+     5379
+    ],
+    [
+     10279.1,
+     5685.9
+    ],
+    [
+     7022,
+     5685.9
+    ]
+   ]
+  },
+  {
+   "id": "M12",
+   "type": "séparatif",
+   "contour": [
+    [
+     7022,
+     4468.8
+    ],
+    [
+     7429.5,
+     4468.8
+    ],
+    [
+     7429.5,
+     5379
+    ],
+    [
+     7022,
+     5379
+    ]
+   ]
+  },
+  {
+   "id": "M13",
+   "type": "séparatif",
+   "contour": [
+    [
+     5328.7,
+     4468.8
+    ],
+    [
+     5765.3,
+     4468.8
+    ],
+    [
+     5765.3,
+     4669.9
+    ],
+    [
+     5328.7,
+     4669.9
+    ]
+   ]
+  },
+  {
+   "id": "M14",
+   "type": "séparatif",
+   "contour": [
+    [
+     6744.2,
+     4468.8
+    ],
+    [
+     7022,
+     4468.8
+    ],
+    [
+     7022,
+     4669.9
+    ],
+    [
+     6744.2,
+     4669.9
+    ]
+   ]
+  },
+  {
+   "id": "M15",
+   "type": "séparatif",
+   "contour": [
+    [
+     5328.7,
+     4669.9
+    ],
+    [
+     5638.3,
+     4669.9
+    ],
+    [
+     5638.3,
+     6868.6
+    ],
+    [
+     5328.7,
+     6868.6
+    ]
+   ]
+  },
+  {
+   "id": "M16",
+   "type": "séparatif",
+   "contour": [
+    [
+     5328.7,
+     6868.6
+    ],
+    [
+     6289.1,
+     6868.6
+    ],
+    [
+     6289.1,
+     7178.1
+    ],
+    [
+     5328.7,
+     7178.1
+    ]
+   ]
+  },
+  {
+   "id": "M17",
+   "type": "séparatif",
+   "contour": [
+    [
+     5979.6,
+     7178.1
+    ],
+    [
+     6289.1,
+     7178.1
+    ],
+    [
+     6289.1,
+     12525.4
+    ],
+    [
+     5979.6,
+     12525.4
+    ]
+   ]
+  },
+  {
+   "id": "M18",
+   "type": "façade",
+   "contour": [
+    [
+     5249.3,
+     12525.4
+    ],
+    [
+     6289.1,
+     12525.4
+    ],
+    [
+     6289.1,
+     12834.9
+    ],
+    [
+     5249.3,
+     12834.9
+    ]
+   ]
+  },
+  {
+   "id": "M19",
+   "type": "façade",
+   "contour": [
+    [
+     5249.3,
+     12834.9
+    ],
+    [
+     5638.3,
+     12834.9
+    ],
+    [
+     5638.3,
+     13533.4
+    ],
+    [
+     5249.3,
+     13533.4
+    ]
+   ]
+  },
+  {
+   "id": "M20",
+   "type": "cloison",
+   "contour": [
+    [
+     6289.1,
+     10485.4
+    ],
+    [
+     8247.1,
+     10485.4
+    ],
+    [
+     8247.1,
+     10686.5
+    ],
+    [
+     6289.1,
+     10686.5
+    ]
+   ]
+  },
+  {
+   "id": "M21",
+   "type": "cloison",
+   "contour": [
+    [
+     8247.1,
+     7524.8
+    ],
+    [
+     8347.6,
+     7524.8
+    ],
+    [
+     8347.6,
+     8427
+    ],
+    [
+     8247.1,
+     8427
+    ]
+   ]
+  },
+  {
+   "id": "M22",
+   "type": "cloison",
+   "contour": [
+    [
+     7199.3,
+     7164.9
+    ],
+    [
+     8347.6,
+     7164.9
+    ],
+    [
+     8347.6,
+     7524.8
+    ],
+    [
+     7199.3,
+     7524.8
+    ]
+   ]
+  },
+  {
+   "id": "M23",
+   "type": "cloison",
+   "contour": [
+    [
+     8247.1,
+     9424.5
+    ],
+    [
+     8347.6,
+     9424.5
+    ],
+    [
+     8347.6,
+     10686.5
+    ],
+    [
+     8247.1,
+     10686.5
+    ]
+   ]
+  },
+  {
+   "id": "M24",
+   "type": "cloison",
+   "contour": [
+    [
+     8347.6,
+     10586
+    ],
+    [
+     8495.8,
+     10586
+    ],
+    [
+     8495.8,
+     10686.5
+    ],
+    [
+     8347.6,
+     10686.5
+    ]
+   ]
+  },
+  {
+   "id": "M25",
+   "type": "cloison",
+   "contour": [
+    [
+     9292.2,
+     10586
+    ],
+    [
+     9445.6,
+     10586
+    ],
+    [
+     9445.6,
+     10686.5
+    ],
+    [
+     9292.2,
+     10686.5
+    ]
+   ]
+  },
+  {
+   "id": "M26",
+   "type": "cloison",
+   "contour": [
+    [
+     9445.6,
+     10488.1
+    ],
+    [
+     9625.5,
+     10488.1
+    ],
+    [
+     9625.5,
+     13533.4
+    ],
+    [
+     9445.6,
+     13533.4
+    ]
+   ]
+  },
+  {
+   "id": "M27",
+   "type": "cloison",
+   "contour": [
+    [
+     9445.6,
+     6778.6
+    ],
+    [
+     9625.5,
+     6778.6
+    ],
+    [
+     9625.5,
+     9453.6
+    ],
+    [
+     9445.6,
+     9453.6
+    ]
+   ]
+  },
+  {
+   "id": "M28",
+   "type": "cloison",
+   "contour": [
+    [
+     9625.5,
+     7453.3
+    ],
+    [
+     10445.8,
+     7453.3
+    ],
+    [
+     10445.8,
+     7744.4
+    ],
+    [
+     13525.5,
+     8749.8
+    ],
+    [
+     13493.8,
+     8842.4
+    ],
+    [
+     10345.2,
+     7818.4
+    ],
+    [
+     10345.2,
+     7553.9
+    ],
+    [
+     9625.5,
+     7553.9
+    ]
+   ]
+  },
+  {
+   "id": "M29",
+   "type": "gaine placo",
+   "contour": [
+    [
+     13525.5,
+     8749.8
+    ],
+    [
+     13671,
+     8297.3
+    ],
+    [
+     14020,
+     8411.1
+    ],
+    [
+     13672.5,
+     9477.4
+    ],
+    [
+     13324.4,
+     9363.6
+    ],
+    [
+     13493.8,
+     8842.4
+    ]
+   ]
+  },
+  {
+   "id": "M30",
+   "type": "gaine placo",
+   "contour": [
+    [
+     15805.6,
+     2931.6
+    ],
+    [
+     15475.5,
+     2825.8
+    ],
+    [
+     15615.7,
+     2391.8
+    ],
+    [
+     15946.1,
+     2500.3
+    ]
+   ]
+  },
+  {
+   "id": "M31",
+   "type": "gaine placo",
+   "contour": [
+    [
+     6289.1,
+     6868.6
+    ],
+    [
+     7199.3,
+     6868.6
+    ],
+    [
+     7199.3,
+     7524.8
+    ],
+    [
+     6998.2,
+     7524.8
+    ],
+    [
+     6998.2,
+     7474.5
+    ],
+    [
+     6744.2,
+     7474.5
+    ],
+    [
+     6744.2,
+     8352.9
+    ],
+    [
+     6289.1,
+     8352.9
+    ]
+   ]
+  },
+  {
+   "id": "T01",
+   "type": "écran terrasse",
+   "contour": [
+    [
+     16766.6,
+     8165
+    ],
+    [
+     17245.5,
+     6691.3
+    ],
+    [
+     17436,
+     6754.8
+    ],
+    [
+     16957.1,
+     8225.9
+    ]
+   ]
+  },
+  {
+   "id": "T02",
+   "type": "poteau EP",
+   "contour": [
+    [
+     16465.4,
+     2002.9
+    ],
+    [
+     16655.5,
+     2002.9
+    ],
+    [
+     16655.5,
+     2254.3
+    ],
+    [
+     16383.5,
+     2254.3
+    ]
+   ]
+  },
+  {
+   "id": "T03",
+   "type": "poteau EP",
+   "contour": [
+    [
+     17018,
+     306.9
+    ],
+    [
+     17219.1,
+     306.9
+    ],
+    [
+     17219.1,
+     508
+    ],
+    [
+     17018,
+     508
+    ]
+   ]
+  },
+  {
+   "id": "GA05",
+   "type": "poteau garage",
+   "contour": [
+    [
+     0,
+     9953.6
+    ],
+    [
+     397.7,
+     9953.6
+    ],
+    [
+     397.7,
+     10154.7
+    ],
+    [
+     0,
+     10154.7
+    ]
+   ]
+  },
+  {
+   "id": "GA06",
+   "type": "refend garage",
+   "contour": [
+    [
+     397.7,
+     10017.1
+    ],
+    [
+     3218.1,
+     10017.1
+    ],
+    [
+     3218.1,
+     10088.6
+    ],
+    [
+     397.7,
+     10088.6
+    ]
+   ]
+  },
+  {
+   "id": "GA07",
+   "type": "poteau garage",
+   "contour": [
+    [
+     3218.1,
+     9953.6
+    ],
+    [
+     3518.2,
+     9953.6
+    ],
+    [
+     3518.2,
+     10154.7
+    ],
+    [
+     3218.1,
+     10154.7
+    ]
+   ]
+  },
+  {
+   "id": "GA08",
+   "type": "refend garage",
+   "contour": [
+    [
+     3518.2,
+     10017.1
+    ],
+    [
+     5979.6,
+     10017.1
+    ],
+    [
+     5979.6,
+     10088.6
+    ],
+    [
+     3518.2,
+     10088.6
+    ]
+   ]
+  },
+  {
+   "id": "GA09",
+   "type": "façade garage",
+   "contour": [
+    [
+     0,
+     12729.1
+    ],
+    [
+     4148.7,
+     12729.1
+    ],
+    [
+     4148.7,
+     12927.5
+    ],
+    [
+     0,
+     12927.5
+    ]
+   ]
+  },
+  {
+   "id": "GA10",
+   "type": "façade garage",
+   "contour": [
+    [
+     5050.9,
+     12729.1
+    ],
+    [
+     5249.3,
+     12729.1
+    ],
+    [
+     5249.3,
+     12927.5
+    ],
+    [
+     5050.9,
+     12927.5
+    ]
+   ]
+  }
+ ],
+ "fenetres": [
+  {
+   "id": "V01",
+   "nom": "Chambre 2, baie 100/240",
+   "largeur": 1000,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 1,
+   "allege_fixe": 0
+  },
+  {
+   "id": "V02",
+   "nom": "Chambre 1, baie 200/240",
+   "largeur": 2000,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 2,
+   "allege_fixe": 0
+  },
+  {
+   "id": "V03",
+   "nom": "Chambre 1, baie 103/240",
+   "largeur": 1030,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 1,
+   "allege_fixe": 0
+  },
+  {
+   "id": "V04",
+   "nom": "Espace de vie, baie 103/240 avec allège fixe 100",
+   "largeur": 1035,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 1,
+   "allege_fixe": 1000
+  },
+  {
+   "id": "V05",
+   "nom": "Espace de vie, baie 243/240",
+   "largeur": 2429,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 2,
+   "allege_fixe": 0
+  },
+  {
+   "id": "V06",
+   "nom": "Espace de vie, baie 103/240",
+   "largeur": 1030,
+   "hauteur_modele": 2000,
+   "hauteur_plan": 2400,
+   "vantaux": 1,
+   "allege_fixe": 0
+  }
+ ],
+ "pieces": [
+  {
+   "id": "S1",
+   "nom": "Chambre 2",
+   "contour": [
+    [
+     5638.3,
+     13533.4
+    ],
+    [
+     5638.3,
+     12834.9
+    ],
+    [
+     6289.1,
+     12834.9
+    ],
+    [
+     6289.1,
+     10686.5
+    ],
+    [
+     9445.6,
+     10686.5
+    ],
+    [
+     9445.6,
+     13533.4
+    ]
+   ],
+   "surface_lue_m2": 9.46,
+   "surface_modele_m2": 9.44,
+   "revetement": "parquet Solorovere Loft"
+  },
+  {
+   "id": "S2",
+   "nom": "Chambre 1",
+   "contour": [
+    [
+     9625.5,
+     13533.4
+    ],
+    [
+     9625.5,
+     7553.9
+    ],
+    [
+     10345.2,
+     7553.9
+    ],
+    [
+     10345.2,
+     7818.4
+    ],
+    [
+     13493.8,
+     8842.4
+    ],
+    [
+     13324.4,
+     9363.6
+    ],
+    [
+     13673.7,
+     9477.4
+    ],
+    [
+     12350.8,
+     13533.4
+    ]
+   ],
+   "surface_lue_m2": 18.71,
+   "surface_modele_m2": 18.69,
+   "revetement": "parquet Solorovere Loft"
+  },
+  {
+   "id": "S3",
+   "nom": "Entrée + circulation",
+   "contour": [
+    [
+     5638.3,
+     6868.6
+    ],
+    [
+     5638.3,
+     4669.9
+    ],
+    [
+     7022,
+     4669.9
+    ],
+    [
+     7022,
+     5685.9
+    ],
+    [
+     9445.6,
+     5685.9
+    ],
+    [
+     9445.6,
+     10586
+    ],
+    [
+     8347.6,
+     10586
+    ],
+    [
+     8347.6,
+     7164.9
+    ],
+    [
+     7199.3,
+     7164.9
+    ],
+    [
+     7199.3,
+     6868.6
+    ]
+   ],
+   "surface_lue_m2": 10.34,
+   "surface_modele_m2": 10.33,
+   "revetement": "carrelage Novastone gris clair"
+  },
+  {
+   "id": "S4",
+   "nom": "Salle d'eau",
+   "contour": [
+    [
+     6289.1,
+     10485.4
+    ],
+    [
+     6289.1,
+     8352.9
+    ],
+    [
+     6744.2,
+     8352.9
+    ],
+    [
+     6744.2,
+     7474.5
+    ],
+    [
+     6998.2,
+     7474.5
+    ],
+    [
+     6998.2,
+     7524.8
+    ],
+    [
+     8247.1,
+     7524.8
+    ],
+    [
+     8247.1,
+     10485.4
+    ]
+   ],
+   "surface_lue_m2": 5.43,
+   "surface_modele_m2": 5.43,
+   "revetement": "carrelage Novastone gris clair"
+  },
+  {
+   "id": "S5",
+   "nom": "Espace de vie",
+   "contour": [
+    [
+     10279.1,
+     5685.9
+    ],
+    [
+     10279.1,
+     306.9
+    ],
+    [
+     16660.8,
+     306.9
+    ],
+    [
+     15946.4,
+     2500.3
+    ],
+    [
+     15615.7,
+     2391.8
+    ],
+    [
+     15475.5,
+     2825.8
+    ],
+    [
+     15806.2,
+     2931.6
+    ],
+    [
+     14020.3,
+     8411.1
+    ],
+    [
+     13671,
+     8297.3
+    ],
+    [
+     13525.5,
+     8749.8
+    ],
+    [
+     10445.8,
+     7744.4
+    ],
+    [
+     10445.8,
+     7453.3
+    ],
+    [
+     9625.5,
+     7453.3
+    ],
+    [
+     9625.5,
+     6778.6
+    ],
+    [
+     9445.6,
+     6778.6
+    ],
+    [
+     9445.6,
+     5685.9
+    ]
+   ],
+   "surface_lue_m2": 41.58,
+   "surface_modele_m2": 41.55,
+   "revetement": "carrelage Novastone gris clair"
+  },
+  {
+   "id": "S6",
+   "nom": "Terrasse",
+   "contour": [
+    [
+     12596.8,
+     13874.8
+    ],
+    [
+     17056,
+     190.5
+    ],
+    [
+     19227.3,
+     611.2
+    ],
+    [
+     14906.6,
+     13874.8
+    ]
+   ],
+   "surface_lue_m2": 31.12,
+   "surface_modele_m2": 31.11,
+   "revetement": "terrasse"
+  },
+  {
+   "id": "S7",
+   "nom": "Garage G7",
+   "contour": [
+    [
+     195.8,
+     10154.7
+    ],
+    [
+     397.7,
+     10154.7
+    ],
+    [
+     397.7,
+     10088.6
+    ],
+    [
+     3218.1,
+     10088.6
+    ],
+    [
+     3218.1,
+     10154.7
+    ],
+    [
+     3518.2,
+     10154.7
+    ],
+    [
+     3518.2,
+     10088.6
+    ],
+    [
+     5979.6,
+     10088.6
+    ],
+    [
+     5979.6,
+     12525.4
+    ],
+    [
+     5249.3,
+     12525.4
+    ],
+    [
+     5249.3,
+     12729.1
+    ],
+    [
+     195.8,
+     12729.1
+    ]
+   ],
+   "surface_lue_m2": 15.18,
+   "surface_modele_m2": 15.09,
+   "revetement": "solgarage"
+  }
+ ],
+ "revetements": {
+  "carrelage Novastone gris clair": {
+   "f": "textures/novastone_gris_clair_60x60.jpg",
+   "w": 2400,
+   "h": 2400,
+   "o": [
+    10279.1,
+    306.9
+   ],
+   "produit": "60x60 Novastone White (gris clair), code W03915"
+  },
+  "parquet Solorovere Loft": {
+   "f": "textures/parquet_solorovere_loft_20x120.jpg",
+   "w": 3200,
+   "h": 3600,
+   "o": [
+    5638.3,
+    13533.4
+   ],
+   "produit": "20x120 Solorovere Loft rectifié « Compiègne »"
+  },
+  "grès mural Uniq Purest Black": {
+   "f": "textures/uniq_purest_black_60x120.jpg",
+   "w": 1200,
+   "h": 2400,
+   "mur": true,
+   "x": 8247.1,
+   "z": 120,
+   "produit": "60x120 Uniq Intensity Purest Black rectifié, code W06223"
+  }
+ },
+ "cours_eau": {
+  "largeur": 3000,
+  "niveau_eau": -120,
+  "contour": [
+   [
+    24484.5,
+    16885.7
+   ],
+   [
+    25270.4,
+    15613.1
+   ],
+   [
+    25868.3,
+    14022.9
+   ],
+   [
+    27990.3,
+    8360.8
+   ],
+   [
+    28707.3,
+    4378.9
+   ],
+   [
+    29268.2,
+    2391.8
+   ],
+   [
+    32155.4,
+    3206.9
+   ],
+   [
+    31634,
+    5053.8
+   ],
+   [
+    30894.7,
+    9159.5
+   ],
+   [
+    28676.9,
+    15077.3
+   ],
+   [
+    27975.9,
+    16941.5
+   ],
+   [
+    27037.1,
+    18461.8
+   ]
+  ]
+ }
+}
