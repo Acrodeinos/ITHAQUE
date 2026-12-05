@@ -1,5 +1,5 @@
-// Meuble bas sous la télévision, proposition à la demande du propriétaire : 35 cm de profondeur, 45 cm de haut, sur
-// toute la longueur du mur (du retour côté entrée jusqu'à la gaine technique), teintes de l'îlot de la cuisine.
+// Meuble bas sous la télévision, proposition à la demande du propriétaire : 40 cm de profondeur, 50 cm de haut, sur
+// toute la longueur du mur (du retour côté entrée jusqu'à la gaine technique), teinte gris anthracite.
 // Portes à gauche (bar, apéritifs), tiroirs à droite (appareils liés à la télévision), façade fixe derrière le canapé.
 // Le décrochement du mur, côté gauche, est absorbé par le meuble : la façade reste d'un seul tenant et le caisson y est moins profond.
 module.exports = function meubletv(ajoute, K) {
@@ -14,22 +14,22 @@ module.exports = function meubletv(ajoute, K) {
   const bloc = (nom, poly, z0, z1, mat) => ajoute("MTV" + String(++n).padStart(2, "0"), "Meuble télé - " + nom, "Mobilier", "meuble télé", poly, z0, z1, mat);
   const rect = (nom, a0, a1, d0, d1, z0, z1, mat) => bloc(nom, [q(a0, d0), q(a1, d0), q(a1, d1), q(a0, d1)], z0, z1, mat);
 
-  bloc("plinthe en retrait", emprise(280), 0, 60, "taupe clair");
-  bloc("caisson", emprise(330), 60, 430, "taupe clair");
-  bloc("plateau", emprise(350), 430, 450, "taupe clair");
+  bloc("plinthe en retrait", emprise(330), 0, 60, "gris anthracite");
+  bloc("caisson", emprise(380), 60, 480, "gris anthracite");
+  bloc("plateau", emprise(400), 480, 500, "gris anthracite");
 
   // à la demande du propriétaire, de gauche à droite : façade fixe sur le décrochement du mur ; puis, une
   // fois celui-ci passé (a = 0), deux portes et deux colonnes de deux tiroirs, de largeurs égales, jusqu'à l'aplomb de
   // l'accoudoir du canapé 2 places (a = 2490) ; façade fixe jusqu'à la gaine
-  const DEBUT = -965, PASSE = 0, ACCOUDOIR = 2490, FIN = 3225;
+  const DEBUT = -975, PASSE = 0, ACCOUDOIR = 2490, FIN = 3225;
   const PORTE = (ACCOUDOIR - PASSE) / 4, TIROIRS = PASSE + 2 * PORTE, TIROIR = PORTE;
   // portes et tiroirs à ouverture automatique : aucune poignée
-  const ouvrant = (nom, g, d, z0, z1) => rect(nom + " - façade", g + 2, d - 2, 330, 350, z0, z1, "taupe clair");
-  rect("façade fixe sur le décrochement", DEBUT + 2, PASSE - 2, 330, 350, 64, 428, "taupe clair");
-  for (let i = 0; i < 2; i++) ouvrant("porte", PASSE + i * PORTE, PASSE + (i + 1) * PORTE, 64, 428);
+  const ouvrant = (nom, g, d, z0, z1) => rect(nom + " - façade", g + 2, d - 2, 380, 400, z0, z1, "gris anthracite");
+  rect("façade fixe sur le décrochement", DEBUT + 2, PASSE - 2, 380, 400, 64, 478, "gris anthracite");
+  for (let i = 0; i < 2; i++) ouvrant("porte", PASSE + i * PORTE, PASSE + (i + 1) * PORTE, 64, 478);
   for (let i = 0; i < 2; i++) {
-    ouvrant("tiroir bas", TIROIRS + i * TIROIR, TIROIRS + (i + 1) * TIROIR, 64, 244);
-    ouvrant("tiroir haut", TIROIRS + i * TIROIR, TIROIRS + (i + 1) * TIROIR, 248, 428);
+    ouvrant("tiroir bas", TIROIRS + i * TIROIR, TIROIRS + (i + 1) * TIROIR, 64, 269);
+    ouvrant("tiroir haut", TIROIRS + i * TIROIR, TIROIRS + (i + 1) * TIROIR, 273, 478);
   }
-  rect("façade fixe", ACCOUDOIR + 2, FIN - 2, 330, 350, 64, 428, "taupe clair");
+  rect("façade fixe", ACCOUDOIR + 2, FIN - 2, 380, 400, 64, 478, "gris anthracite");
 };
