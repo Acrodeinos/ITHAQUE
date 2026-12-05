@@ -407,7 +407,7 @@ fs.mkdirSync(path.join(OUT,"github"),{recursive:true});
 W("github/index.html",page(FICH.map(f=>"modele_3D/"+f),"Visite 3D de l'appartement",n=>n=="Garage G7"?"Garage":/^Garage G[56]/.test(n)?"Garage voisin":n));}
 
 // Contrôles
-console.log("Dressing : longueur hors tout",(DRESSING.longueur/1000).toFixed(2),"m | portes blanches",(DRESSING.vantail/1000).toFixed(2),"m | retour de gauche",(DRESSING.retour/1000).toFixed(2),"m");
+console.log("Dressing : longueur hors tout",(DRESSING.longueur/1000).toFixed(2),"m | porte automatique",(DRESSING.automatique/1000).toFixed(2),"m | portes coulissantes",(DRESSING.vantail/1000).toFixed(2),"m | retour de gauche",(DRESSING.retour/1000).toFixed(2),"m");
 {const rive=GANIVELLE.distance,pt=p=>[p[0]/K+OX,p[1]/K+OY],T=GANIVELLE.trace;
  const ecart=p=>Math.min(...T.slice(1).map((b,i)=>{const a=T[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}));
  const cote=(filtre)=>{const v=objets.filter(filtre).flatMap(o=>o.tri.flat());return{n:v.length,eau:v.filter(p=>{const q=pt(p);const y=p[1];const i=T.findIndex(a=>a[1]>=y);const a=T[Math.max(1,i)-1],b=T[Math.max(1,i)];const x=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]||1);return p[0]>x}).length,mini:Math.min(...v.map(ecart))}};
