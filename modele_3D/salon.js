@@ -1,4 +1,4 @@
-// Salon : deux canapés droits Cuir Center "Opera" (fiche catalogue et dimensions du dossier "sallon").
+// Salon : deux canapés droits Cuir Center "Opera", cuir coloris "Taupe" (fiche catalogue et dimensions du dossier "sallon").
 //   2,5 places : L 200 x H 74 x P 106 cm, face au mur télé (parallèle à la cloison de la chambre 1)
 //   2 places   : L 170 x H 74 x P 106 cm, dossier contre la façade qui sépare le séjour de la terrasse,
 //                extrémité à 3 cm de la gaine technique, côté chambre 1
@@ -22,16 +22,16 @@ module.exports = function salon(ajoute, K) {
     // accoudoirs larges, surpiqués en quatre carreaux
     for (const a0 of [-g, g - ACC])
       for (const [b0, b1] of [[-p, 0], [0, p]])
-        for (const [z0, z1] of [[150, 365], [365, 580]]) bloc("accoudoir", a0, a0 + ACC, b0, b1, z0, z1, "cuir navy");
+        for (const [z0, z1] of [[150, 365], [365, 580]]) bloc("accoudoir", a0, a0 + ACC, b0, b1, z0, z1, "cuir taupe");
     // deux places : socle (avec repose-pieds de relaxation replié), assise, dossier et têtière réglable
     const w = (s.L - 2 * ACC) / 2;
     for (const i of [0, 1]) {
       const a0 = -g + ACC + i * w, a1 = a0 + w;
-      bloc("socle", a0 + 3, a1 - 3, -p, p - 25, 150, 290, "cuir navy");
-      bloc("assise", a0 + 3, a1 - 3, -p + 300, p, 290, 450, "cuir navy clair");
-      bloc("dossier", a0 + 3, a1 - 3, -p, -p + 300, 290, 615, "cuir navy clair");
+      bloc("socle", a0 + 3, a1 - 3, -p, p - 25, 150, 290, "cuir taupe");
+      bloc("assise", a0 + 3, a1 - 3, -p + 300, p, 290, 450, "cuir taupe clair");
+      bloc("dossier", a0 + 3, a1 - 3, -p, -p + 300, 290, 615, "cuir taupe clair");
       for (const a of [a0 + w * 0.25, a1 - w * 0.25 - 25]) bloc("tige de têtière", a, a + 25, -p + 110, -p + 135, 615, 630, "pied métal");
-      bloc("têtière", a0 + 25, a1 - 25, -p + 30, -p + 250, 630, H, "cuir navy");
+      bloc("têtière", a0 + 25, a1 - 25, -p + 30, -p + 250, 630, H, "cuir taupe");
     }
   }
 
