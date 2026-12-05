@@ -110,11 +110,11 @@ module.exports = function exterieur(ajoute, R, K) {
   refend(R(-42.5, 407.5, -27.47, 415), "Poteau garage");
   refend(R(-27.47, 409.9, 79.13, 412.6));
   refend(R(79.13, 407.5, 90.47, 415), "Poteau garage");
-  refend([[90.47, 409.9], [158.8, 409.9], [158.8, 405], [161.5, 405], [161.5, 412.6], [90.47, 412.6]]);
+  refend([[90.47, 409.9], [158.9, 409.9], [158.9, 405], [161.5, 405], [161.5, 412.6], [90.47, 412.6]]);
   pose("PG", "Porte garage G5", GAR, "porte de garage", R(-42.5, 310.2, -41.07, 407.5), 0, 2000, "portegarage");
   pose("PG", "Porte garage G6", GAR, "porte de garage", R(-42.5, 415, -41.07, 509.9), 0, 2000, "portegarage");
-  sol("Dalle garage G5", GAR, [[-42.5, 302.6], [158.8, 302.6], [158.8, 407.5], [-42.5, 407.5]], "dalle");
-  sol("Dalle garage G6", GAR, [[-42.5, 407.5], [158.8, 407.5], [158.8, 405], [183.5, 405], [183.5, 509.9], [-42.5, 509.9]], "dalle");
+  sol("Dalle garage G5", GAR, [[-42.5, 302.6], [158.9, 302.6], [158.9, 407.5], [-42.5, 407.5]], "dalle");
+  sol("Dalle garage G6", GAR, [[-42.5, 407.5], [158.9, 407.5], [158.9, 405], [183.5, 405], [183.5, 509.9], [-42.5, 509.9]], "dalle");
 
   // ---- Place de stationnement PMR du logement 2 : 5,25 x 3,30 m ----
   const PMR = "Stationnement PMR";
