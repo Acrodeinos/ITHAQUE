@@ -405,10 +405,12 @@ const visites=[["Entrée",[194,372],88],["Miroir de l'entrée, vu du séjour",[3
 const CIRC=require("./circulation.js")(objets,rooms);
 console.log("Plus grand cercle libre :",CIRC.c.map(c=>c.n+" "+(c.d/1000).toFixed(2)+" m").join(" | "));
 console.log("Portes (2 = 60 à 90 cm) : chambre 2",CIRC.releve(mm([293.7,535.7])),"| chambre 1",CIRC.releve(mm([317.9,510.6])),"");delete CIRC.releve;
+const PLAN=require("./plan_imprime.js")(objets,rooms);
+console.log("Plan imprimé au 1/75 :",((PLAN.cadre[2]-PLAN.cadre[0])/75).toFixed(0),"x",((PLAN.cadre[3]-PLAN.cadre[1])/75).toFixed(0),"mm sur A4,",PLAN.formes.length,"formes");
 const gabarit=fs.readFileSync(path.join(OUT,"gabarit.html"),"utf8");
 // données de la page compressées (deflate) puis décodées au chargement par gonfle(), pour garder la page légère
 const serre=d=>'JSON.parse(gonfle("'+require("zlib").deflateRawSync(Buffer.from(JSON.stringify(d),"utf8"),{level:9}).toString("base64")+'"))';
-const page=(images,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>serre({img:images,x:TK.map(k=>{const t=TEX[k];return{i:FICH.indexOf(t.f),w:t.w,h:t.h,...(t.mur?{mur:1,x:t.x,y:t.y,z:t.z,...(t.boite?{boite:1}:{})}:{o:t.o}),...(t.teinte?{t:t.teinte}:{})}}),m:palette.map(k=>MAT[k]),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)})),circ:CIRC}));
+const page=(images,titre,nom)=>gabarit.split("__TITRE__").join(titre).replace("/*DATA*/null",()=>serre({img:images,x:TK.map(k=>{const t=TEX[k];return{i:FICH.indexOf(t.f),w:t.w,h:t.h,...(t.mur?{mur:1,x:t.x,y:t.y,z:t.z,...(t.boite?{boite:1}:{})}:{o:t.o}),...(t.teinte?{t:t.teinte}:{})}}),m:palette.map(k=>MAT[k]),o:obj,r:etiquettes.map(e=>({...e,n:nom(e.n)})),w:visites.map(w=>({...w,n:nom(w.n)})),circ:CIRC,plan:PLAN}));
 
 W("visionneuse.html",page(FICH.map(f=>"data:image/jpeg;base64,"+fs.readFileSync(path.join(OUT,f.replace(".jpg","_web.jpg"))).toString("base64")),"Appartement T3-002",n=>n));
 // version à publier : textures en pleine définition, chargées depuis modele_3D/textures (page légère, images mises
