@@ -1,4 +1,4 @@
-// Entrée de l'immeuble, cage d'escalier, allées, garages voisins, place PMR, portillon et canapé.
+// Entrée de l'immeuble, cage d'escalier, allées, garages voisins, place PMR et portillon.
 // Géométrie relevée sur le plan de masse (1/50) et recalée sur le plan A3 (points PDF) :
 //   xA3 = 212,4 + (xm - 1167,1) x 2/3 ; yA3 = 449,4 + (ym - 1201,2) x 2/3
 module.exports = function exterieur(ajoute, R, K) {
@@ -136,19 +136,6 @@ module.exports = function exterieur(ajoute, R, K) {
   clot("Portillon - poignée", "portillon", R(155.4, 698.5, 156.5, 702), 960, 1000);
   // les deux tronçons de haie de part et d'autre du portillon sont dessinés par haie.js
   pose("PA", "Passage pavé du portillon", J, "marquage", R(158.9, 666, 180.5, 703.8), 0, 6, "pavés");
-
-  // ---- Canapé 2,00 x 0,92 m, chambre 2, adossé au mur ouest depuis l'angle de la salle d'eau (hauteurs supposées) ----
-  // x : le long de la longueur (du sud au nord) ; y : profondeur, du dossier (contre le mur) vers l'assise
-  const M = "Mobilier", x0 = 538, x1 = x0 + 2000 / K, y0 = 195.2 + 15 / K, y1 = y0 + 920 / K, bras = 180 / K, mi = (x0 + x1) / 2;
-  const sofa = (nom, a, b, c, d, z0, z1, mat) => pose("CAN", "Canapé - " + nom, M, "canapé", R(b, a, d, c), z0, z1, mat);
-  for (const x of [x0 + 1, x1 - 3]) for (const y of [y0 + 1, y1 - 3]) sofa("pied", x, y, x + 2, y + 2, 0, 80, "bois");
-  sofa("assise", x0, y0, x1, y1, 80, 300, "canapé");
-  sofa("dossier", x0, y0, x1, y0 + 220 / K, 300, 850, "canapé");
-  for (const [a, b] of [[x0, x0 + bras], [x1 - bras, x1]]) sofa("accoudoir", a, y0 + 220 / K, b, y1, 300, 620, "canapé");
-  for (const [a, b] of [[x0 + bras, mi - 0.15], [mi + 0.15, x1 - bras]]) {
-    sofa("coussin d'assise", a, y0 + 340 / K, b, y1 - 0.4, 300, 450, "coussin");
-    sofa("coussin de dossier", a, y0 + 220 / K, b, y0 + 340 / K, 300, 780, "coussin");
-  }
 
   // ---- Table de jardin Fatboy "Toní Tablo" anthracite : 220 x 99 x 76 cm (page du dossier "terrasse") ----
   // Parallèle à la façade, centrée dans la largeur de la terrasse, à cheval entre le séjour et la chambre 1,

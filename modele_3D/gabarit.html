@@ -19,13 +19,37 @@ button.actif{background:#2563eb;border-color:#2563eb;color:#fff}
 #joy{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(122px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(40,40,50,.35);display:none;touch-action:none}
 #pouce{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(40,40,50,.6);pointer-events:none}
 .l{position:fixed;transform:translate(-50%,-50%);text-align:center;pointer-events:none;background:rgba(255,255,255,.75);border-radius:4px;padding:1px 5px;font-size:11px;white-space:nowrap}
+#mob{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;background:#eef0f3}
+#mob.ouvert{display:flex}
+#barre,#titre{z-index:6}
+#defile{flex:1;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(14px + env(safe-area-inset-top)) 12px 14px}
+.feuille{max-width:680px;margin:0 auto}
+#mob h1{font-size:22px;margin:0 0 2px}
+#mob h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin:18px 0 6px}
+#mob p{margin:0;color:#555;font-size:12px;line-height:1.5}
+.ligne{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #dde0e5;border-radius:10px;padding:11px 12px;margin-bottom:6px;cursor:pointer}
+.ligne.choisie{border-color:#2563eb;background:#f3f7ff}
+.ligne input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:#2563eb;cursor:pointer}
+.ligne .quoi{flex:1;min-width:0}
+.ligne .quoi label{display:block;font-weight:600;cursor:pointer}
+.ligne small{display:block;color:#555;font-size:12px;margin-top:2px}
+.ligne a{color:#2563eb;font-size:12px;display:inline-block;padding:4px 0 0}
+.ligne .prix{flex:none;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ligne .prix input{width:92px;min-height:36px;font:16px system-ui,-apple-system,sans-serif;text-align:right;border:1px solid #c5c8ce;border-radius:8px;padding:0 8px;-webkit-user-select:text;user-select:text}
+#somme{flex:none;background:#fff;border-top:1px solid #c5c8ce;box-shadow:0 -2px 8px rgba(0,0,0,.08);padding:9px 12px calc(66px + env(safe-area-inset-bottom))}
+#somme .feuille{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#somme b{font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#somme span{color:#555;font-size:13px}
+@media(max-width:430px){#barre{gap:4px;padding:5px}#barre button{padding:0 9px;font-size:15px}}
 </style></head>
 <body>
 <canvas id="c"></canvas>
 <div id="titre" class="carte"><b>__TITRE__</b><small id="ou"></small><small id="aide"></small></div>
 <div id="lieux"><select id="aller" aria-label="Aller à"></select></div>
 <div id="joy" aria-label="Manette de déplacement"><div id="pouce"></div></div>
-<div id="barre" class="carte"><button id="b3">3D</button><button id="bp">Plan</button><button id="bv">Visite</button><button id="lb" class="actif">Pièces</button></div>
+<div id="barre" class="carte"><button id="b3">3D</button><button id="bp">Plan</button><button id="bv">Visite</button><button id="lb" class="actif">Pièces</button><button id="bm">Mobilier</button></div>
+<div id="mob" aria-label="Mobilier"><div id="defile"><div class="feuille"><h1>Mobilier</h1><p>Cochez les meubles à additionner. Prix relevés le 6 décembre 2026 sur les sites des fabricants et vendeurs, susceptibles de changer.</p><div id="liste"></div></div></div>
+<div id="somme"><div class="feuille"><span id="compte"></span><b id="total"></b></div></div></div>
 <script>
 // ouvert directement depuis le dossier, github/index.html ne peut pas lire ses textures : on ouvre la visionneuse autonome
 if(location.protocol=="file:"&&location.pathname.endsWith("/github/index.html"))location.replace("../visionneuse.html");
@@ -129,7 +153,7 @@ const champ=()=>borne(.75/aspect(),.66,1.3);
 // zoomer en gardant sous les doigts (ou la souris) le même point de la scène
 function zoomer(k,x,y){const z=borne(zoom*k,1,4),t=champ(),nx=(2*x/innerWidth-1)*t*aspect(),ny=(1-2*y/innerHeight)*t;
  cap+=Math.atan(nx/zoom)-Math.atan(nx/z);regard=borne(regard+Math.atan(ny/zoom)-Math.atan(ny/z),-1.35,1.2);zoom=z}
-function changeMode(m){mode=m;zoom=1;for(const[id,n]of[["b3","3d"],["bp","plan"],["bv","visite"]])$(id).className=n==m?"actif":"";
+function changeMode(m){mode=m;zoom=1;$("mob").classList.remove("ouvert");$("bm").className="";$("titre").style.display="";for(const[d]of labels)d.style.visibility="";for(const[id,n]of[["b3","3d"],["bp","plan"],["bv","visite"]])$(id).className=n==m?"actif":"";
  $("aide").textContent=AIDE[m];$("joy").style.display=$("lieux").style.display=m=="visite"?"block":"none";$("lb").style.display=m=="visite"?"none":"";stopJoy();ask()}
 function v3(){const a=aspect();yaw=a<1?1.15:.6;pitch=.9;dist=Math.max(21,21/a)*1.45;T=a<1?[-1.5,-1,0]:[0,0,0];changeMode("3d")}
 function vp(){const a=aspect();yaw=a<1?-Math.PI/2:0;pitch=Math.PI/2;const w=a<1?23:37,h=a<1?37:23;dist=Math.max(h*1.2,w*1.08/a)*1.45;T=[0,0,0];changeMode("plan")}
@@ -190,7 +214,7 @@ J.onpointerdown=e=>{e.preventDefault();doigtJoy=e.pointerId;J.setPointerCapture(
 J.onpointermove=e=>{if(e.pointerId==doigtJoy)bougerJoy(e)};
 J.onpointerup=J.onpointercancel=e=>{if(e.pointerId==doigtJoy)stopJoy()};
 const CODES=["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
-onkeydown=e=>{if(mode=="visite"&&CODES.includes(e.code)){e.preventDefault();touches.add(e.code);lancer()}};
+onkeydown=e=>{if(mode=="visite"&&!$("mob").classList.contains("ouvert")&&CODES.includes(e.code)){e.preventDefault();touches.add(e.code);lancer()}};
 onkeyup=e=>touches.delete(e.code);onblur=()=>{touches.clear();stopJoy()};
 
 // ---- gestes à la souris et au doigt ----
@@ -216,5 +240,57 @@ $("aller").onchange=e=>{aller(+e.target.value);e.target.blur()};
 $("b3").onclick=v3;$("bp").onclick=vp;$("bv").onclick=()=>aller(0);
 $("lb").onclick=()=>{etiquettes=!etiquettes;$("lb").className=etiquettes?"actif":"";ask()};
 onresize=ask;v3();
+
+// ---- page Mobilier : uniquement les meubles dont le propriétaire a fourni le lien (hotte exclue : comprise dans la cuisine) ----
+// p : prix unitaire TTC en euros ; absent quand le vendeur ne publie pas le tarif de ce modèle (à saisir)
+const MOBILIER=[
+ ["Séjour",[
+  {id:"opera25",n:"Canapé Opera 2,5 places",d:"Cuir Taupe · L 200 × P 106 × H 74 cm",q:1,i:"Tarif de cette taille non publié (à demander en magasin)",u:"https://www.cuircenter.com/fr-FR/produit/opera-canape-d-angle-droit/A2670713619.html"},
+  {id:"opera2",n:"Canapé Opera 2 places",d:"Cuir Taupe · L 170 × P 106 × H 74 cm",q:1,i:"Tarif de cette taille non publié (à demander en magasin)",u:"https://www.cuircenter.com/fr-FR/produit/opera-canape-d-angle-droit/A2670713619.html"},
+  {id:"barcelona",n:"Table basse Barcelona",d:"Cuir Center · deux plateaux synchronisés · hors livraison",q:1,p:1279,u:"https://www.cuircenter.com/fr-FR/produit/barcelona-deux-plateaux-a-mouvements-synchronises/A5073290.html"},
+  {id:"treveris",n:"Commode 6 tiroirs Treveris",d:"SKLUM · chêne · 120 × 40 cm",q:1,p:1099.95,u:"https://www.sklum.com/fr/acheter-chiffonnier/159753-commode-en-bois-de-chene-treveris.html?id_c=355571"},
+  {id:"snozy",n:"Panier pour chien Snozy",d:"Cafide · velours côtelé noir · taille M",q:1,p:119,u:"https://www.cafidepets.com/fr/products/cama-perro-pana-negro-snozy"}]],
+ ["Chambre 2",[
+  {id:"e7plus",n:"Bureau assis-debout E7 Plus",d:"FlexiSpot · cadre noir, plateau hêtre massif 160 × 80 cm · prix remisé (affiché 1 059,98 € avant remise)",q:1,p:879.98,u:"https://www.flexispot.fr/bureau-assis-debout-a-4-pieds-e7-plus"},
+  {id:"orion",n:"Canapé-lit Orion, couchage 120",d:"Cuir Center · tissu Liberty Ash · L 172 × P 102 × H 101 cm",q:1,i:"Tarif du 120 non publié (le 140 est affiché 1 780 €)",u:"https://www.cuircenter.com/fr-FR/produit/orion-canape-lit-couchage-140-cm/A4135088374.html"}]],
+ ["Terrasse et jardin",[
+  {id:"tablo",n:"Table Toní Tablo",d:"Fatboy · anthracite · 220 × 99 cm",q:1,p:1449,u:"https://www.fatboy.com/fr-fr/toni-tablo-anthracite-103820.html"},
+  {id:"fauteuil",n:"Fauteuil Toní Armchair",d:"Fatboy · avec accoudoirs",q:2,p:299,u:"https://www.fatboy.com/fr-fr/toni-armchair-mist-green-103812.html"},
+  {id:"chaise",n:"Chaise Toní Chair",d:"Fatboy · anthracite",q:6,p:249,u:"https://www.fatboy.com/fr-fr/toni-chair-anthracite-103805.html"},
+  {id:"weber",n:"Barbecue Weber Performer Ø 57 cm",d:"Weber · charbon",q:1,p:499,u:"https://www.weber.com/FR/fr/barbecues-%C3%A0-charbon/performer/1501630.html"}]]];
+const euros=v=>v.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+// choix et prix saisis gardés sur l'appareil
+const CLE="mobilier-t3";let choix={coche:{},prix:{}};
+try{const m=JSON.parse(localStorage.getItem(CLE));if(m)choix={coche:m.coche||{},prix:m.prix||{}}}catch(e){}
+const retenir=()=>{try{localStorage.setItem(CLE,JSON.stringify(choix))}catch(e){}};
+const unitaire=a=>a.p!=null?a.p:choix.prix[a.id];
+function totaliser(){let total=0,n=0,sans=0;
+ for(const[,l]of MOBILIER)for(const a of l){const k=!!choix.coche[a.id],u=unitaire(a);$("l-"+a.id).classList.toggle("choisie",k);
+  if(a.p==null)$("s-"+a.id).textContent=a.q>1&&u!=null?"soit "+euros(u*a.q):"";
+  if(!k)continue;n++;if(u!=null)total+=Math.round(u*a.q*100)/100;else sans++}
+ $("total").textContent=euros(total);
+ $("compte").textContent=(n?n+(n>1?" lignes cochées":" ligne cochée"):"Aucune ligne cochée")+(sans?" · "+sans+" sans prix, non comptée"+(sans>1?"s":""):"")}
+const cree=(balise,attr,...enfants)=>{const e=document.createElement(balise);Object.assign(e,attr);e.append(...enfants);return e};
+for(const[piece,l]of MOBILIER){$("liste").append(cree("h2",{textContent:piece}));
+ for(const a of l){
+  const coche=cree("input",{type:"checkbox",id:"c-"+a.id,checked:!!choix.coche[a.id]});
+  coche.onchange=()=>{choix.coche[a.id]=coche.checked;retenir();totaliser()};
+  const quoi=cree("div",{className:"quoi"},cree("label",{htmlFor:coche.id,textContent:a.n}),cree("small",{textContent:a.d}));
+  if(a.q>1&&a.p!=null)quoi.append(cree("small",{textContent:a.q+" × "+euros(a.p)}));
+  if(a.i)quoi.append(cree("small",{textContent:a.i}));
+  quoi.append(cree("a",{href:a.u,target:"_blank",rel:"noopener noreferrer",textContent:"Voir la fiche"}));
+  const prix=cree("div",{className:"prix"});
+  if(a.p!=null)prix.textContent=euros(a.p*a.q);
+  else{const saisie=cree("input",{type:"number",min:"0",step:"0.01",inputMode:"decimal",placeholder:"Prix €",value:choix.prix[a.id]!=null?choix.prix[a.id]:""});
+   saisie.setAttribute("aria-label","Prix de "+a.n);
+   // saisir un prix coche la ligne
+   saisie.oninput=()=>{const v=parseFloat(saisie.value);if(v>=0){choix.prix[a.id]=v;coche.checked=choix.coche[a.id]=true}else delete choix.prix[a.id];retenir();totaliser()};
+   prix.append(saisie,cree("small",{id:"s-"+a.id}))}
+  const ligne=cree("div",{className:"ligne",id:"l-"+a.id},coche,quoi,prix);
+  ligne.onclick=e=>{if(!e.target.closest("input,a,label"))coche.click()};
+  $("liste").append(ligne)}}
+totaliser();
+$("bm").onclick=()=>{touches.clear();stopJoy();$("mob").classList.add("ouvert");for(const id of["b3","bp","bv"])$(id).className="";$("bm").className="actif";
+ $("lb").style.display=$("titre").style.display=$("joy").style.display=$("lieux").style.display="none";for(const[d]of labels)d.style.visibility="hidden"};
 </script>
 </body></html>
