@@ -313,7 +313,7 @@ const inverse=m=>{const a=[0,1,2,3].map(l=>[m[l],m[4+l],m[8+l],m[12+l],+(l==0),+
 const projeter=(m,p)=>[0,1,2,3].map(i=>m[i]*p[0]+m[4+i]*p[1]+m[8+i]*p[2]+m[12+i]);
 const ecran=q=>[(q[0]/q[3]+1)/2*innerWidth,(1-q[1]/q[3])/2*innerHeight];
 // premier triangle de la maquette rencontré par le rayon qui passe au pixel (x, y) ; l : position le long du rayon
-function lancer(I,x,y){const nx=2*x/innerWidth-1,ny=1-2*y/innerHeight;
+function rayonSous(I,x,y){const nx=2*x/innerWidth-1,ny=1-2*y/innerHeight;
  const bout=z=>{const q=I.map(l=>l[0]*nx+l[1]*ny+l[2]*z+l[3]);return[q[0]/q[3],q[1]/q[3],q[2]/q[3]]};
  const O=bout(-1),F=bout(1),d=[F[0]-O[0],F[1]-O[1],F[2]-O[2]],o0=(O[0]+CX)*1000,o1=(O[1]+CY)*1000,o2=O[2]*1000,d0=d[0]*1000,d1=d[1]*1000,d2=d[2]*1000;
  let proche=1.0001;
@@ -339,9 +339,9 @@ function viser(x,y,rayon){const m=matrix(),I=inverse(m),coins=new Map();
    const e=Math.hypot(a-x,b-y);if(e<=rayon)coins.set(t[i]+","+t[i+1]+","+t[i+2],{p:[u,v,z],a,b,e})}}
  // du plus proche à l'écran au plus éloigné ; à égalité, le coin situé le plus près de l'observateur
  const tries=[...coins.values()].map(c=>({...c,w:projeter(m,c.p)[mode=="plan"?2:3]})).sort((u,v)=>Math.round(u.e/3)-Math.round(v.e/3)||u.w-v.w).slice(0,12);
- for(const k of tries){const r=lancer(I,k.a,k.b),lp=k.p.reduce((s,v,i)=>s+(v-r.O[i])*r.d[i],0)/r.d.reduce((s,v)=>s+v*v,0);
+ for(const k of tries){const r=rayonSous(I,k.a,k.b),lp=k.p.reduce((s,v,i)=>s+(v-r.O[i])*r.d[i],0)/r.d.reduce((s,v)=>s+v*v,0);
   if(r.l>=lp-.012/Math.hypot(...r.d))return{p:k.p,plat:mode=="plan"}}
- const r=lancer(I,x,y);if(r.l>1)return null;
+ const r=rayonSous(I,x,y);if(r.l>1)return null;
  return{p:r.O.map((v,i)=>v+r.d[i]*r.l),plat:mode=="plan"}}
 const longueur=v=>v<.995?Math.round(v*100)+" cm":v.toFixed(2).replace(".",",")+" m";
 function mesures(){const[a,b]=mesure.pts,plat=Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1]),haut=Math.abs(b.p[2]-a.p[2]);
