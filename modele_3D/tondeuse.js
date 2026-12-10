@@ -1,10 +1,11 @@
-// Robot tondeuse Mammotion LUBA mini 2 AWD 1500 (lien du dossier "terrasse"), posé sur sa station de charge au pied
+// Robots (tondeuse au jardin, aspirateur dans la cuisine).
+// Tondeuse : Mammotion LUBA mini 2 AWD 1500 (lien du dossier "terrasse"), posé sur sa station de charge au pied
 // de la façade nord (chambre 2), sous la prise extérieure. Cotes du robot publiées par les revendeurs :
 // 584 x 460 x 290 mm. Station et détails de carrosserie supposés. Coordonnées en mm.
 module.exports = function tondeuse(maille, mm) {
   const [PX, MUR] = mm([257.6, 658.1]);   // prise extérieure et nu extérieur de la façade
-  let n = 0;
-  const pose = (nom, tri, mat) => maille("RT" + String(++n).padStart(2, "0"), nom, "robot tondeuse", tri, mat, "Jardin", true);
+  let n = 0, piece = "Jardin";
+  const pose = (nom, tri, mat) => maille("RT" + String(++n).padStart(2, "0"), nom, "robot", tri, mat, piece, true);
   // prisme fermé : profil [a, b] tourné dans le sens direct, extrudé de h0 à h1 ; pt place (a, b, h) dans l'espace
   const prisme = (nom, profil, h0, h1, pt, mat) => {
     const A = profil.map(([a, b]) => pt(a, b, h0)), B = profil.map(([a, b]) => pt(a, b, h1)), N = profil.length, tri = [];
@@ -39,4 +40,18 @@ module.exports = function tondeuse(maille, mm) {
     prisme("LUBA mini 2 - roue", cercle(r), 172, 230, flanc, "robot noir");
     prisme("LUBA mini 2 - moyeu", cercle(r * 0.45), 230, 234, flanc, "robot gris");
   }
+
+  // Aspirateur Roborock Saros 20 Flow Complete (lien du dossier "cuisine") sur sa station, au pied du mur de la hotte,
+  // à côté de la prise basse. Robot 352 x 353 x 89,8 mm, station 381 x 454 x 451 mm (fiche Roborock) ; formes simplifiées.
+  piece = "Espace de vie";
+  const X = 15900, Y = 307;                              // milieu de la station et nu du mur (la prise commence à x = 16138)
+  const sol = cb => (a, b, z) => [X + a, Y + cb + b, z];
+  prisme("Station aspirateur - socle", arrondi(381, 454, 40), 4, 14, sol(227), "robot gris foncé");
+  prisme("Station aspirateur - dosseret", arrondi(381, 90, 25), 14, 112, sol(45), "robot noir");
+  prisme("Station aspirateur - réservoirs", arrondi(381, 250, 60), 112, 425, sol(125), "robot noir");
+  prisme("Station aspirateur - couvercle", arrondi(370, 240, 60), 425, 451, sol(125), "robot gris foncé");
+  prisme("Station aspirateur - liseré", arrondi(200, 4, 1), 330, 342, sol(252), "robot gris");
+  prisme("Saros 20 Flow - corps", cercle(176), 14, 94, sol(272), "robot noir");
+  prisme("Saros 20 Flow - dessus", cercle(150), 94, 100, sol(272), "robot gris foncé");
+  prisme("Saros 20 Flow - bouton", cercle(22), 100, 104, sol(372), "robot gris");
 };
