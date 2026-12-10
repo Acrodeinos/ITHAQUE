@@ -122,6 +122,15 @@ module.exports = function luminaires(maille) {
     eclaire(x, y, 2250, 0.6);
   });
 
+  // Terrasse : les 4 « OMEGALED 18 W » du plan électrique, aux emplacements du plan (environ 1,10 m devant la façade).
+  // Le plan les suppose fixés sous un débord qui n'est pas dessiné ici ; forme et diamètre (30 cm) supposés.
+  [[14489, 11551], [15184, 9396], [15879, 7253], [16575, 5123]].forEach(([x, y], i) => {
+    const nom = "Éclairage terrasse OMEGALED " + (i + 1);
+    cyl(nom + " - corps", [x, y, PLAFOND - 1], [x, y, PLAFOND - 62], 150, "luminaire blanc", 32);
+    cyl(nom + " - diffuseur", [x, y, PLAFOND - 62], [x, y, PLAFOND - 70], 125, "ampoule", 32);
+    eclaire(x, y, 2350, 1.3);
+  });
+
   // éclairage déjà présent dans la maquette : miroir de la salle d'eau
   eclaire(6560, 8960, 1550, 0.65);
   lumieres.ombres = ombres;
