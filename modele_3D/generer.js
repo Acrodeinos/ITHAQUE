@@ -185,11 +185,11 @@ ajoute("FM2","Carrelage mural douche - retour","Sanitaires","carrelage mural",R(
   const N=Math.ceil(l/5),S=[...Array(N+1)].map((_,k)=>Math.min(l-.5,Math.max(.5,l*k/N)));let debut=vu(S[0])?0:null;
   for(let k=1;k<=N;k++){const e=vu(S[k]);if(e&&debut===null)debut=limite(S[k-1],S[k]);else if(!e&&debut!==null){pose(debut,limite(S[k-1],S[k]));debut=null}}
   if(debut!==null)pose(debut,l);
-  // coloris "Brouillard" (fichier "nuancier gris bleu", 205, 223, 237) : dans la chambre 1, mur au pied du lit (façade
-  // côté terrasse, repeint en Galet, nuancier gris 3) ; dans la chambre 2, mur qui la sépare de la chambre 1 (M26, face ouest)
+  // coloris "Galet" (nuancier gris 3, 162, 161, 166) : dans la chambre 1, mur au pied du lit (façade
+  // côté terrasse) ; dans la chambre 2, mur qui la sépare de la chambre 1 (M26, face ouest)
   function pose(s0,s1){if(s1-s0<5)return;const dans=z=>dedans(z,...pt((s0+s1)/2,15)),pied=v[0]*-0.9508+v[1]*-0.3099>.999&&dans(zones[1])||o.id=="M26"&&v[0]<-.999&&dans(zones[0]);
     const sejour=!pied&&dans(zones[3]),m=pt((s0+s1)/2,0),baies=sejour&&Math.abs((m[0]-16661)*8104+(m[1]-307)*2641)/Math.hypot(8104,2641)<650&&Math.abs(v[0]*-0.3099+v[1]*0.9508)<.999;
-    const teinte=pied?(dans(zones[1])?["Galet","peinture galet"]:["Brouillard","peinture brouillard"]):baies?["Aluminium Naturel","peinture alu naturel"]:sejour||dans(zones[1])?["Gris Doha","peinture gris doha"]:["Porcelaine","peinture porcelaine"];objets.push({id:"PE"+String(++n).padStart(3,"0"),nom:"Peinture "+teinte[0]+" - "+o.id,balise:"Peinture",type:"peinture",base:ccw([pt(s0,0),pt(s1,0),pt(s1,1),pt(s0,1)]),z0:0,z1:o.z1,mat:teinte[1],mur:o.id,longueur:s1-s0})}});}
+    const teinte=pied?["Galet","peinture galet"]:baies?["Aluminium Naturel","peinture alu naturel"]:sejour||dans(zones[1])?["Gris Doha","peinture gris doha"]:["Porcelaine","peinture porcelaine"];objets.push({id:"PE"+String(++n).padStart(3,"0"),nom:"Peinture "+teinte[0]+" - "+o.id,balise:"Peinture",type:"peinture",base:ccw([pt(s0,0),pt(s1,0),pt(s1,1),pt(s0,1)]),z0:0,z1:o.z1,mat:teinte[1],mur:o.id,longueur:s1-s0})}});}
 // Lit 140 x 190 de la chambre 1, emprise relevée sur le plan A3, tête contre la cloison côté circulation
 // (hauteurs et finitions supposées)
 {let n=0;const lit=(nom,x0,y0,x1,y1,z0,z1,mat)=>ajoute("LIT"+(++n),nom,"Mobilier","lit",R(x0,y0,x1,y1),z0,z1,mat);
@@ -430,7 +430,7 @@ console.log("Dressing : longueur hors tout",(DRESSING.longueur/1000).toFixed(2),
  const cote=(filtre)=>{const v=objets.filter(filtre).flatMap(o=>o.tri.flat());return{n:v.length,eau:v.filter(p=>{const q=pt(p);const y=p[1];const i=T.findIndex(a=>a[1]>=y);const a=T[Math.max(1,i)-1],b=T[Math.max(1,i)];const x=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]||1);return p[0]>x}).length,mini:Math.min(...v.map(ecart))}};
  for(const[nom,f]of[["cabane",o=>o.id.startsWith("CAB")],["canards",o=>/Can(ard|e) colvert/.test(o.nom||"")],["chien",o=>/Jack/.test(o.nom||"")],["barbecue",o=>o.type=="barbecue"]]){const r=cote(f);console.log("Ganivelle |",nom,": côté eau",r.eau+"/"+r.n,"| écart mini",(r.mini/1000).toFixed(2),"m")}
  const touche=objets.filter(o=>["bosquet","herbacée"].includes(o.type)&&!/Ganivelle|Haie|Couvre|Can|Jack/.test(o.nom||"")&&o.tri.flat().some(p=>ecart(p)<30&&p[2]<1200));console.log("Ganivelle : longueur",(GANIVELLE.longueur/1000).toFixed(1),"m | plantes touchées :",[...new Set(touche.map(o=>o.nom))].join(", ")||"aucune")}
-{const p=objets.filter(o=>o.type=="peinture");console.log("Peinture : ",p.length,"faces |",(p.reduce((t,o)=>t+o.longueur,0)/1000).toFixed(1),"m de mur | Brouillard :",p.filter(o=>/Brouillard/.test(o.nom)).map(o=>o.mur+" "+(o.longueur/1000).toFixed(2)+" m").join(", "));
+{const p=objets.filter(o=>o.type=="peinture");console.log("Peinture : ",p.length,"faces |",(p.reduce((t,o)=>t+o.longueur,0)/1000).toFixed(1),"m de mur | Galet :",p.filter(o=>/Galet/.test(o.nom)).map(o=>o.mur+" "+(o.longueur/1000).toFixed(2)+" m").join(", "));
  console.log("Peinture sur 3 m :",[...new Set(p.filter(o=>o.z1>H).map(o=>o.mur))].join(" "));console.log("Murs peints :",[...new Set(p.map(o=>o.mur))].join(" "));console.log("Carrelage salle d'eau :",objets.filter(o=>o.mat=="carrelage mural Novastone gris clair").reduce((t,o)=>{const X=o.base.map(q=>q[0]),Y=o.base.map(q=>q[1]);return t+Math.max(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y))*(o.z1-o.z0)},0)/1e6,"m2")}
 console.log("Triangles du modèle :",objets.reduce((t,o)=>t+o.tri.length,0));
 {const as=objets.filter(o=>/^AS\d/.test(o.id)),u=[-0.3099,0.9508],n=[0.9508,0.3099],F=mm([437.8+0.32587*(645.2-453.1),453.1]);
