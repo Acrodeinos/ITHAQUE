@@ -61,8 +61,7 @@ module.exports = function electricite(ajoute, K) {
   const ch2s = face([274, 537.6], [0, 1]);
   rang([I("chambre 2"), I("chambre 2")], ch2s, H_INTER); prise("chambre 2", ch2s);
   rang([P("chambre 2"), P("chambre 2"), P("chambre 2"), P("chambre 2"), R("chambre 2"), R("chambre 2")], face([314.5, 622.9], [-1, 0]), H_PRISE);
-  {const f = face([314.5, 589.7], [-1, 0]);
-    el("Applique chambre 2 - platine", f, -70, 70, 0, 20, 1640, 1820, "appareillage"); el("Applique chambre 2 - diffuseur", f, -55, 55, 20, 75, 1660, 1800, "led");}
+  // applique du plan électrique remplacée par le spot LOOM Aim choisi par le propriétaire (voir luminaires.js)
 
   // ---- Entrée et circulation ----
   const porte = face([222.9, 317.4], [-1, 0]);

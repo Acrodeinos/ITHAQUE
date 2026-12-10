@@ -98,7 +98,7 @@ if(location.protocol=="file:"&&location.pathname.endsWith("/github/index.html"))
 function gonfle(b64){
  const s=atob(b64);let p=0,tampon=0,nb=0,o=new Uint8Array(1<<20),n=0;
  const bits=k=>{while(nb<k){tampon|=s.charCodeAt(p++)<<nb;nb+=8}const v=tampon&((1<<k)-1);tampon>>>=k;nb-=k;return v};
- const arbre=l=>{const c=new Array(16).fill(0),d=[0],t=[];for(const x of l)c[x]++;c[0]=0;for(let i=1;i<20;i++)d[i]=d[i-1]+c[i-1];l.forEach((x,i)=>{if(x)t[d[x]++]=i});return{c,t}};
+ const arbre=l=>{const c=new Array(16).fill(0),d=[0],t=[];for(const x of l)c[x]++;c[0]=0;for(let i=1;i<16;i++)d[i]=d[i-1]+c[i-1];l.forEach((x,i)=>{if(x)t[d[x]++]=i});return{c,t}};
  const lire=a=>{let code=0,premier=0,i=0;for(let l=1;l<16;l++){code|=bits(1);const c=a.c[l];if(code-premier<c)return a.t[i+code-premier];i+=c;premier=(premier+c)<<1;code<<=1}throw new Error("données illisibles")};
  const ecrire=x=>{if(n==o.length){const g=new Uint8Array(n*2);g.set(o);o=g}o[n++]=x};
  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
@@ -122,20 +122,20 @@ const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antial
 if(!gl)$("aide").textContent="Ce navigateur ne permet pas l'affichage 3D (WebGL).";
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 nv;varying vec3 col;varying vec2 uv;varying float lu;varying vec3 w;void main(){w=p;nv=n;uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;lu=l;}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform vec4 pc;uniform sampler2D s;varying vec3 w;varying vec3 nv;uniform float nuit,emis;uniform vec3 oeil;uniform vec4 L[20],zr;uniform sampler2D z;void main(){if(dot(vec4(w,1.),pc)<0.)discard;if(nuit<.5){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);return;}vec3 al=tx>.5?texture2D(s,uv).rgb*te:col/max(lu,.5);if(emis>.5){gl_FragColor=vec4(mix(al,vec3(1.,.94,.76),.8),1.);return;}vec3 d0=normalize(nv+vec3(0.,0.,1e-5));if(dot(d0,oeil-w)<0.)d0=-d0;float piece=floor(texture2D(z,(w.xy+d0.xy*.07-zr.xy)*zr.zw).r*8.5+.5);vec3 e=vec3(.16,.19,.29);for(int i=0;i<16;i++){float k=floor(L[i].w/10.);if(k<.5||abs(k-piece)>.5)continue;vec3 d=L[i].xyz-w;float r2=dot(d,d);float f=abs(dot(d0,d))/sqrt(r2+.001);e+=vec3(1.,.80,.55)*(L[i].w-10.*k)*(.3+.7*f)/(.5+.42*r2);}gl_FragColor=vec4(al*(1.-exp(-1.15*e))*1.18,a);}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform vec4 pc;uniform sampler2D s;varying vec3 w;varying vec3 nv;uniform float nuit,emis,arase;uniform vec3 oeil;uniform vec4 L[24],zr;uniform sampler2D z;void main(){if(dot(vec4(w,1.),pc)<0.)discard;if(arase>.5&&abs(w.z-2.)<.004)discard;if(nuit<.5){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);return;}vec3 al=tx>.5?texture2D(s,uv).rgb*te:uv.x<-.5?col/.94:col/max(lu,.5);if(emis>.5){gl_FragColor=vec4(mix(al,vec3(1.,.94,.76),.8),1.);return;}vec3 d0=normalize(nv+vec3(0.,0.,1e-5));if(dot(d0,oeil-w)<0.)d0=-d0;float piece=floor(texture2D(z,(w.xy+d0.xy*.07-zr.xy)*zr.zw).r*8.5+.5);vec3 e=vec3(.16,.19,.29);for(int i=0;i<24;i++){float k=floor(L[i].w/10.);if(k<.5||abs(k-piece)>.5)continue;vec3 d=L[i].xyz-w;float r2=dot(d,d);float f=abs(dot(d0,d))/sqrt(r2+.001);e+=vec3(1.,.80,.55)*(L[i].w-10.*k)*(.3+.7*f)/(.5+.42*r2);}gl_FragColor=vec4(al*(1.-exp(-e)),a);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
 const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),ute=gl.getUniformLocation(pr,"te"),uom=gl.getUniformLocation(pr,"om"),aq=gl.getAttribLocation(pr,"q");
 const upc=gl.getUniformLocation(pr,"pc");gl.uniform4f(upc,0,0,0,1);
 const CX=14.45,CY=7.75;
 // carte des pièces (une teinte par pièce) : une lampe n'éclaire que la sienne, les cloisons arrêtent la lumière
 let nuit=false;
-const un=n=>gl.getUniformLocation(pr,n),u_nuit=un("nuit"),u_emis=un("emis"),u_oeil=un("oeil");
+const un=n=>gl.getUniformLocation(pr,n),u_nuit=un("nuit"),u_emis=un("emis"),u_arase=un("arase"),u_oeil=un("oeil");
 {const S=D.plan.sols,tous=S.flat(),X=tous.filter((v,i)=>!(i%2)),Y=tous.filter((v,i)=>i%2),x0=Math.min(...X)-300,y0=Math.min(...Y)-300,l=Math.max(...X)+300-x0,h=Math.max(...Y)+300-y0,N=1024;
  const k=document.createElement("canvas");k.width=k.height=N;const g=k.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,N,N);
  const trace=p=>{g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo((p[i]-x0)/l*N,(p[i+1]-y0)/h*N);g.closePath()};
  S.forEach((p,i)=>{g.fillStyle="rgb("+(i+1)*30+",0,0)";trace(p);g.fill()});
  const dans=(p,x,y)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>y)!=(p[j+1]>y)&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])r=!r;return r};
- const L=new Float32Array(80);(D.lum||[]).slice(0,20).forEach(([x,y,z,i],n)=>L.set([x/1000-CX,y/1000-CY,z/1000,(S.findIndex(p=>dans(p,x,y))+1)*10+i],4*n));
+ const L=new Float32Array(96);(D.lum||[]).slice(0,24).forEach(([x,y,z,i],n)=>L.set([x/1000-CX,y/1000-CY,z/1000,(S.findIndex(p=>dans(p,x,y))+1)*10+i],4*n));
  gl.uniform4fv(un("L[0]"),L);gl.uniform4f(un("zr"),x0/1000-CX,y0/1000-CY,1000/l,1000/h);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);
  for(const[c,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,c,v);
@@ -153,10 +153,13 @@ for(const o of D.o){if(o.m){const M={g:o.m.g,v:entiers(o.m.v)},s=o.m.s||10;o.t=e
  o.t=tri.flat(2).map(Math.round);o.c=D.m[o.c];if(o.b)o.b=o.p;
  if(o.x!==undefined){const T=D.x[o.x];o.u=tri.flatMap(f=>{const e=k=>Math.max(f[0][k],f[1][k],f[2][k])-Math.min(f[0][k],f[1][k],f[2][k]),en_y=T.mur&&e(1)>e(0);return f.flatMap(p=>T.mur?[(en_y?p[1]-(o.d??T.y):p[0]-(o.d??T.x))/T.w,-(p[2]-T.z)/T.h]:[(p[0]-T.o[0])/T.w,(p[1]-T.o[1])/T.h])})}}
 
+// rallonges de carrelage jusqu'au plafond : mises à part, dessinées seulement en visite, à l'intérieur
+const HAUTS=D.o.filter(o=>o.ht);D.o=D.o.filter(o=>!o.ht);
+
 // ---- géométrie ----
 function douceur(o){const S=new Map(),F=[];for(let i=0;i<o.t.length;i+=9){const t=o.t,u=[0,1,2].map(k=>t[i+3+k]-t[i+k]),w=[0,1,2].map(k=>t[i+6+k]-t[i+k]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1,f={n,u:n.map(x=>x/l)};F.push(f);for(let s=0;s<3;s++){const k=t.slice(i+3*s,i+3*s+3).join();(S.get(k)||S.set(k,[]).get(k)).push(f)}}
  return(i,s)=>{const f=F[i/9],m=[0,0,0];for(const g of S.get(o.t.slice(i+3*s,i+3*s+3).join()))if(g.u[0]*f.u[0]+g.u[1]*f.u[1]+g.u[2]*f.u[2]>.45)for(let k=0;k<3;k++)m[k]+=g.n[k];const l=Math.hypot(...m)||1;return m.map(x=>x/l)}}
-function mesh(list){const v=[],e=[];for(const o of list){const lisse=o.l&&douceur(o);for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);const d=Math.abs(n[0]*.352-n[1]*.553+n[2]*.755),k=o.pt?o.c.map(x=>x*(.88+.12*d)/(.66+.34*d)):o.c;q.forEach((p,s)=>{const m=lisse?lisse(i,s):n,t=lisse?.9+.11*m[2]:1;v.push(...p,...m,...k.map(x=>x*t),...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[0,0]))});
+function mesh(list){const v=[],e=[];for(const o of list){const lisse=o.l&&douceur(o);for(let i=0;i<o.t.length;i+=9){const q=[0,3,6].map(j=>[o.t[i+j]/1000-CX,o.t[i+j+1]/1000-CY,o.t[i+j+2]/1000]);const u=q[1].map((x,k)=>x-q[0][k]),w=q[2].map((x,k)=>x-q[0][k]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);const d=Math.abs(n[0]*.352-n[1]*.553+n[2]*.755),k=o.pt?o.c.map(x=>x*(.88+.12*d)/(.66+.34*d)):o.c;q.forEach((p,s)=>{const m=lisse?lisse(i,s):n,t=lisse?.9+.11*m[2]:1;v.push(...p,...m,...k.map(x=>x*t),...(o.u?[o.u[i/9*6+s*2],o.u[i/9*6+s*2+1]]:[o.pt?-1:0,0]))});
  const trait=o.c.map(x=>x*.52);
  for(let s=0;s<3;s++){const a=q[s],b=q[(s+1)%3],d=b.map((x,k)=>x-a[k]);if(!o.m&&!(o.x!==undefined&&D.x[o.x].mur)&&d.filter(x=>Math.abs(x)>1e-4).length&&!diag(o,a,b))for(const[g,h]of o.f?raccords(o,a,b):[[a,b]])e.push(...g,0,0,1,...trait,0,0,...h,0,0,1,...trait,0,0)}}}
  return[v,e].map(d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return[b,d.length/11]})}
@@ -185,6 +188,16 @@ function raccords(o,a,b){const mm=p=>[(p[0]+CX)*1000,(p[1]+CY)*1000,p[2]*1000],A
  if(debut!==null)R.push([debut,L]);
  const pt=t=>[0,1,2].map(k=>a[k]+(b[k]-a[k])*t/L);return R.map(([x,y])=>[pt(x),pt(y)])}
 const lampes=mesh(D.o.filter(o=>o.lu&&!o.e)),ampoules=mesh(D.o.filter(o=>o.lu&&o.e)),leds=mesh(D.o.filter(o=>o.e&&!o.lu));
+// plafond et retombées des murs (visite à pied seulement)
+const plafond=(()=>{const P=D.plaf,blanc=D.m[P.blanc],volume=(t,c)=>({t,c,m:1,pt:1}),liste=[];
+ const T=[];for(let i=0;i<P.t.length;i+=6)T.push(P.t[i],P.t[i+1],2500,P.t[i+4],P.t[i+5],2500,P.t[i+2],P.t[i+3],2500);liste.push(volume(T,blanc));
+ const A=[];for(let i=0;i<P.o.length;i+=6)A.push(P.o[i],P.o[i+1],2498,P.o[i+4],P.o[i+5],2498,P.o[i+2],P.o[i+3],2498);liste.push(volume(A,blanc.map(v=>v*.83)));
+ const traits=[],bandes=[];for(const[x0,y0,x1,y1,c]of P.h){bandes.push(volume([x0,y0,1996,x1,y1,1996,x1,y1,2500,x0,y0,1996,x1,y1,2500,x0,y0,2500],D.m[c]));
+  // arête entre mur et plafond, et angles des murs
+  const k=D.m[c].map(v=>v*.62);for(const[p,q]of[[[x0,y0,2497],[x1,y1,2497]],[[x0,y0,1996],[x0,y0,2500]]])for(const s of[p,q])traits.push(s[0]/1000-CX,s[1]/1000-CY,s[2]/1000,0,0,1,...k,0,0)}
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(traits),gl.STATIC_DRAW);return[mesh(liste.concat(bandes))[0],[b,traits.length/11],mesh(bandes)[0]]})();
+// vu de la terrasse ou du jardin, la maquette reste ouverte : plafond seulement quand on est à l'intérieur
+const sousPlafond=()=>{const x=(pos[0]+CX)*1000,y=(pos[1]+CY)*1000,t=D.plaf.t;for(let i=0;i<t.length;i+=6)if(dans([[t[i],t[i+1]],[t[i+2],t[i+3]],[t[i+4],t[i+5]]],x,y))return true;return false};
 const solid=mesh(D.o.filter(o=>!o.v&&!o.mr&&o.x===undefined&&!o.lu&&!o.e)),glass=mesh(D.o.filter(o=>o.v));
 // miroirs plans verticaux : mr donne la normale vers la pièce ; ceux d'un même plan partagent un seul reflet
 const miroirs=[];for(const o of D.o.filter(o=>o.mr)){const[a,b]=o.mr,h=i=>a*(o.t[i]/1000-CX)+b*(o.t[i+1]/1000-CY);let k=-1e9;for(let i=0;i<o.t.length;i+=3)k=Math.max(k,h(i));
@@ -192,6 +205,8 @@ const miroirs=[];for(const o of D.o.filter(o=>o.mr)){const[a,b]=o.mr,h=i=>a*(o.t
  let g=miroirs.find(g=>g.n[0]==a&&g.n[1]==b&&Math.abs(g.k-k)<.004);if(!g)miroirs.push(g={n:[a,b],k,t:[],o:[],c:o.c});g.t.push(...t);g.o.push(o)}
 for(const g of miroirs){g.face=mesh([{t:g.t,c:g.c}]);g.tout=mesh(g.o)}
 // revêtements texturés : un maillage et une image par produit
+// (HAUTS : sans traits, l'objet est marqué lisse-à-plat par m pour ne dessiner aucune arête)
+const carrelageHaut=D.x.map((_,i)=>mesh(HAUTS.filter(o=>o.x===i).map(o=>({...o,m:1}))));
 const sols=D.x.map((src,i)=>{const g={m:mesh(D.o.filter(o=>o.x===i)),t:null,k:src.t||[.98,.98,.98],mur:src.mur?1:0},im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const x=gl.getExtension("EXT_texture_filter_anisotropic");if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);g.t=t;ask()};im.src=D.img[src.i];return g});
 // en visite, un terrain neutre sous le modèle évite qu'il flotte dans le ciel
 const terrain=(()=>{const z=D.o.reduce((m,o)=>{for(let i=2;i<o.t.length;i+=3)m=Math.min(m,o.t[i]);return m},0)/1000-.03,R=140,v=[];for(const[x,y]of[[-R,-R],[R,-R],[R,R],[-R,-R],[R,R],[-R,R]])v.push(x,y,z,0,0,1,.66,.70,.62,0,0);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);return[b,6]})();
@@ -228,9 +243,9 @@ function draw(){const r=Math.min(devicePixelRatio||1,2.5),W=Math.round(innerWidt
  const O=mode=="visite"?[pos[0],pos[1],1.6]:[T[0]-Math.sin(yaw)*Math.cos(pitch)*dist,T[1]-Math.cos(yaw)*Math.cos(pitch)*dist,T[2]+Math.sin(pitch)*dist];gl.uniform3fv(u_oeil,O);
  if(soir)gl.clearColor(.04,.06,.11,1);else if(mode=="visite")gl.clearColor(.80,.87,.94,1);else gl.clearColor(.933,.941,.953,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const m=matrix();gl.uniformMatrix4fv(um,false,new Float32Array(m));
  const go=([b,n],type)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);A.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,44,i*12)});gl.enableVertexAttribArray(aq);gl.vertexAttribPointer(aq,2,gl.FLOAT,false,44,36);if(n)gl.drawArrays(type,0,n)};
- const opaque=()=>{gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite")go(terrain,gl.TRIANGLES);go(solid[0],gl.TRIANGLES);if(mode!="plan")go(lampes[0],gl.TRIANGLES);gl.uniform1f(u_emis,1);go(leds[0],gl.TRIANGLES);if(mode!="plan")go(ampoules[0],gl.TRIANGLES);gl.uniform1f(u_emis,0);for(const g of miroirs)go(g.tout[0],gl.TRIANGLES);
- for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(uom,g.mur);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);gl.uniform1f(ut,0)}
- gl.disable(gl.POLYGON_OFFSET_FILL);go(solid[1],gl.LINES);go(leds[1],gl.LINES);if(mode!="plan"){go(lampes[1],gl.LINES);go(ampoules[1],gl.LINES)}for(const g of sols)go(g.m[1],gl.LINES)},
+ const opaque=()=>{gl.uniform1f(ut,0);gl.disable(gl.BLEND);gl.depthMask(true);gl.uniform1f(ua,1);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);if(mode=="visite"){go(terrain,gl.TRIANGLES);if(sousPlafond())go(plafond[0],gl.TRIANGLES)}go(solid[0],gl.TRIANGLES);if(mode!="plan")go(lampes[0],gl.TRIANGLES);gl.uniform1f(u_emis,1);go(leds[0],gl.TRIANGLES);if(mode!="plan")go(ampoules[0],gl.TRIANGLES);gl.uniform1f(u_emis,0);for(const g of miroirs)go(g.tout[0],gl.TRIANGLES);
+ for(const g of sols){if(g.t){gl.bindTexture(gl.TEXTURE_2D,g.t);gl.uniform3fv(ute,g.k);gl.uniform1f(uom,g.mur);gl.uniform1f(ut,1)}go(g.m[0],gl.TRIANGLES);if(mode=="visite"&&sousPlafond())go(carrelageHaut[sols.indexOf(g)][0],gl.TRIANGLES);gl.uniform1f(ut,0)}
+ gl.disable(gl.POLYGON_OFFSET_FILL);gl.uniform1f(u_arase,mode=="visite"&&sousPlafond()?1:0);go(solid[1],gl.LINES);if(mode=="visite"&&sousPlafond()){go(plafond[2],gl.TRIANGLES);go(plafond[1],gl.LINES)}go(leds[1],gl.LINES);if(mode!="plan"){go(lampes[1],gl.LINES);go(ampoules[1],gl.LINES)}for(const g of sols)go(g.m[1],gl.LINES);gl.uniform1f(u_arase,0)},
  vitres=()=>{gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(ua,.37);go(glass[0],gl.TRIANGLES);gl.depthMask(true)};
  opaque();
  for(const g of miroirs){const[a,b]=g.n,oeil=mode=="visite"?a*pos[0]+b*pos[1]:a*(T[0]-Math.sin(yaw)*Math.cos(pitch)*dist)+b*(T[1]-Math.cos(yaw)*Math.cos(pitch)*dist);
@@ -396,9 +411,10 @@ addEventListener("keydown",e=>{if(e.key=="Escape"&&mesure.actif){mesure.pts=[];r
 const MOBILIER=[
  ["Luminaires",[
  {id:"lu_sean",n:"Spots Sean, 6 lampes (séjour, télé)",d:"Blanc · rail 130 cm · prix relevé le 10 décembre",q:1,p:156.9,u:"https://www.luminaire.fr/p/spot-pour-plafond-sean-a-6-lampes-blanc-10015865.html"},
- {id:"lu_barbano",n:"Plafonnier EGLO Barbano-Z (séjour, baie)",d:"Gris · ø 56,5 cm · prix relevé le 10 décembre",q:1,p:251.09,u:"https://www.luminaire.fr/p/eglo-connect-plafonnier-led-intelligent-barbano-z-gris-10043712.html"},
+ {id:"lu_table",n:"Spots Arcchio à lentilles, 3 lampes (au-dessus de la table à manger)",d:"Blanc · prix relevé le 10 décembre",q:1,p:259.9,u:"https://www.luminaire.fr/p/spot-pour-plafond-led-arcchio-lentilles-a-3-lampes-blanc-10008669.html"},
  {id:"lu_rotari",n:"Spot Arcchio Rotari (cuisine)",d:"Blanc · 1987 lm · tarif par 4 · prix relevé le 10 décembre",q:4,p:94.9,u:"https://www.luminaire.fr/p/spot-led-pour-plafond-arcchio-rotari-blanc-a-1-lampe-1987-lm-9928036.html"},
  {id:"lu_couloir",n:"Spot Arcchio Rotari (entrée et couloir)",d:"Blanc · 1987 lm · tarif par 4 · prix relevé le 10 décembre",q:4,p:94.9,u:"https://www.luminaire.fr/p/spot-led-pour-plafond-arcchio-rotari-blanc-a-1-lampe-1987-lm-9928036.html"},
+ {id:"lu_sde",n:"Spot Arcchio Rotari (salle d’eau et WC)",d:"Blanc · 1987 lm · tarif par 4 · à valider pour pièce d’eau · prix relevé le 10 décembre",q:3,p:94.9,u:"https://www.luminaire.fr/p/spot-led-pour-plafond-arcchio-rotari-blanc-a-1-lampe-1987-lm-9928036.html"},
  {id:"lu_brinja",n:"Spots Arcchio Brinja, 4 lampes (chambre 1)",d:"Blanc · ampoules GU10 non comprises · prix relevé le 10 décembre",q:1,p:89.9,u:"https://www.luminaire.fr/p/spot-arcchio-brinja-blanc-angulaire-o-7-cm-a-4-lampes-gu10-10008813.html"},
  {id:"lu_lentilles",n:"Spots Arcchio à lentilles, 3 lampes (chambre 2)",d:"Blanc · prix relevé le 10 décembre",q:1,p:259.9,u:"https://www.luminaire.fr/p/spot-pour-plafond-led-arcchio-lentilles-a-3-lampes-blanc-10008669.html"},
  {id:"lu_aim",n:"Spot LOOM Design Aim, 2 lampes (chambre 2, bureau)",d:"Blanc · au mur · prix relevé le 10 décembre",q:1,p:183.9,u:"https://www.luminaire.fr/p/loom-design-aim-spot-pour-plafond-led-a-2-lampes-blanc-6125061.html"},
