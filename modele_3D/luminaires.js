@@ -131,6 +131,18 @@ module.exports = function luminaires(maille) {
     eclaire(x, y, 2350, 1.3);
   });
 
+  // Massif fleuri : 8 spots à piquet 12 V au bord de la pelouse, inclinés vers les plantes et la haie ou la clôture
+  // (proposition retenue par le propriétaire ; position [x, y] et direction vers le massif)
+  [[26158, 9282, 0.814, 0.582], [26331, 7546, 0.964, 0.268], [26621, 5822, 0.97, 0.244], [26874, 4244, 0.97, 0.241],
+   [25272, 3727, 0.265, -0.964], [23500, 3476, 0.189, -0.982], [21754, 3146, 0.104, -0.995], [20066, 2526, 0.169, -0.986]].forEach(([x, y, u, v], i) => {
+    const nom = "Spot de massif " + (i + 1), d = unite([u, v, 0.75]), pivot = [x, y, 140];
+    const dos = plus(pivot, d, -35), face = plus(pivot, d, 65);
+    cyl(nom + " - piquet", [x, y, 0], pivot, 9, "luminaire noir", 10);
+    cyl(nom + " - corps", dos, face, 38, "luminaire noir");
+    cyl(nom + " - ampoule", face, plus(face, d, 3), 31, "ampoule");
+    eclaire(x + u * 450, y + v * 450, 420, 0.95);
+  });
+
   // éclairage déjà présent dans la maquette : miroir de la salle d'eau
   eclaire(6560, 8960, 1550, 0.65);
   lumieres.ombres = ombres;

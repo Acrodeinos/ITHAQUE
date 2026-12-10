@@ -143,7 +143,7 @@ module.exports = function electricite(ajoute, K) {
     const u = [-0.3099, 0.9508], F = [xi(400) + 13.5, 400], t = (x - F[0]) * u[0] + (y - F[1]) * u[1];
     return face([F[0] + u[0] * t, F[1] + u[1] * t], EXT);
   };
-  // les appliques de terrasse du plan électrique ne sont pas représentées (choix du propriétaire)
+  // les éclairages de terrasse du plan électrique sont dans luminaires.js
   ip55("Prise extérieure IP55 - terrasse", dehors([522.4, 396.8]));
   ip55("Prise extérieure IP55 - terrasse, près de la gaine", dehors([573.5, 239.6]));
   ip55("Prise extérieure IP55 - façade nord", face([257.6, 658.1], [0, 1]));
