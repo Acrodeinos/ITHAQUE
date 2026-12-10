@@ -98,7 +98,7 @@ if(location.protocol=="file:"&&location.pathname.endsWith("/github/index.html"))
 function gonfle(b64){
  const s=atob(b64);let p=0,tampon=0,nb=0,o=new Uint8Array(1<<20),n=0;
  const bits=k=>{while(nb<k){tampon|=s.charCodeAt(p++)<<nb;nb+=8}const v=tampon&((1<<k)-1);tampon>>>=k;nb-=k;return v};
- const arbre=l=>{const c=new Array(16).fill(0),d=[0],t=[];for(const x of l)c[x]++;c[0]=0;for(let i=1;i<16;i++)d[i]=d[i-1]+c[i-1];l.forEach((x,i)=>{if(x)t[d[x]++]=i});return{c,t}};
+ const arbre=l=>{const c=new Array(16).fill(0),d=[0],t=[];for(const x of l)c[x]++;c[0]=0;for(let i=1;i<20;i++)d[i]=d[i-1]+c[i-1];l.forEach((x,i)=>{if(x)t[d[x]++]=i});return{c,t}};
  const lire=a=>{let code=0,premier=0,i=0;for(let l=1;l<16;l++){code|=bits(1);const c=a.c[l];if(code-premier<c)return a.t[i+code-premier];i+=c;premier=(premier+c)<<1;code<<=1}throw new Error("données illisibles")};
  const ecrire=x=>{if(n==o.length){const g=new Uint8Array(n*2);g.set(o);o=g}o[n++]=x};
  const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
@@ -122,7 +122,7 @@ const $=id=>document.getElementById(id),c=$("c"),gl=c.getContext("webgl",{antial
 if(!gl)$("aide").textContent="Ce navigateur ne permet pas l'affichage 3D (WebGL).";
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec3 p,n,k;attribute vec2 q;uniform mat4 m;varying vec3 nv;varying vec3 col;varying vec2 uv;varying float lu;varying vec3 w;void main(){w=p;nv=n;uv=q;gl_Position=m*vec4(p,1.);float l=.66+.34*abs(dot(n,normalize(vec3(.35,-.55,.75))));col=k*l;lu=l;}"));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform vec4 pc;uniform sampler2D s;varying vec3 w;varying vec3 nv;uniform float nuit,emis;uniform vec3 oeil;uniform vec4 L[16],zr;uniform sampler2D z;void main(){if(dot(vec4(w,1.),pc)<0.)discard;if(nuit<.5){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);return;}vec3 al=tx>.5?texture2D(s,uv).rgb*te:col/max(lu,.5);if(emis>.5){gl_FragColor=vec4(mix(al,vec3(1.,.94,.76),.8),1.);return;}vec3 d0=normalize(nv+vec3(0.,0.,1e-5));if(dot(d0,oeil-w)<0.)d0=-d0;float piece=floor(texture2D(z,(w.xy+d0.xy*.07-zr.xy)*zr.zw).r*8.5+.5);vec3 e=vec3(.16,.19,.29);for(int i=0;i<16;i++){float k=floor(L[i].w/10.);if(k<.5||abs(k-piece)>.5)continue;vec3 d=L[i].xyz-w;float r2=dot(d,d);float f=abs(dot(d0,d))/sqrt(r2+.001);e+=vec3(1.,.80,.55)*(L[i].w-10.*k)*(.3+.7*f)/(.5+.42*r2);}gl_FragColor=vec4(al*(1.-exp(-1.15*e))*1.18,a);}"));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;varying vec3 col;varying vec2 uv;varying float lu;uniform float a,tx,om;uniform vec3 te;uniform vec4 pc;uniform sampler2D s;varying vec3 w;varying vec3 nv;uniform float nuit,emis;uniform vec3 oeil;uniform vec4 L[20],zr;uniform sampler2D z;void main(){if(dot(vec4(w,1.),pc)<0.)discard;if(nuit<.5){gl_FragColor=vec4(tx>.5?texture2D(s,uv).rgb*te*mix(1.,lu*1.16,om):col,a);return;}vec3 al=tx>.5?texture2D(s,uv).rgb*te:col/max(lu,.5);if(emis>.5){gl_FragColor=vec4(mix(al,vec3(1.,.94,.76),.8),1.);return;}vec3 d0=normalize(nv+vec3(0.,0.,1e-5));if(dot(d0,oeil-w)<0.)d0=-d0;float piece=floor(texture2D(z,(w.xy+d0.xy*.07-zr.xy)*zr.zw).r*8.5+.5);vec3 e=vec3(.16,.19,.29);for(int i=0;i<16;i++){float k=floor(L[i].w/10.);if(k<.5||abs(k-piece)>.5)continue;vec3 d=L[i].xyz-w;float r2=dot(d,d);float f=abs(dot(d0,d))/sqrt(r2+.001);e+=vec3(1.,.80,.55)*(L[i].w-10.*k)*(.3+.7*f)/(.5+.42*r2);}gl_FragColor=vec4(al*(1.-exp(-1.15*e))*1.18,a);}"));
 gl.linkProgram(pr);gl.useProgram(pr);
 const A=["p","n","k"].map(n=>gl.getAttribLocation(pr,n)),um=gl.getUniformLocation(pr,"m"),ua=gl.getUniformLocation(pr,"a"),ut=gl.getUniformLocation(pr,"tx"),ute=gl.getUniformLocation(pr,"te"),uom=gl.getUniformLocation(pr,"om"),aq=gl.getAttribLocation(pr,"q");
 const upc=gl.getUniformLocation(pr,"pc");gl.uniform4f(upc,0,0,0,1);
@@ -135,7 +135,7 @@ const un=n=>gl.getUniformLocation(pr,n),u_nuit=un("nuit"),u_emis=un("emis"),u_oe
  const trace=p=>{g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo((p[i]-x0)/l*N,(p[i+1]-y0)/h*N);g.closePath()};
  S.forEach((p,i)=>{g.fillStyle="rgb("+(i+1)*30+",0,0)";trace(p);g.fill()});
  const dans=(p,x,y)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>y)!=(p[j+1]>y)&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])r=!r;return r};
- const L=new Float32Array(64);(D.lum||[]).slice(0,16).forEach(([x,y,z,i],n)=>L.set([x/1000-CX,y/1000-CY,z/1000,(S.findIndex(p=>dans(p,x,y))+1)*10+i],4*n));
+ const L=new Float32Array(80);(D.lum||[]).slice(0,20).forEach(([x,y,z,i],n)=>L.set([x/1000-CX,y/1000-CY,z/1000,(S.findIndex(p=>dans(p,x,y))+1)*10+i],4*n));
  gl.uniform4fv(un("L[0]"),L);gl.uniform4f(un("zr"),x0/1000-CX,y0/1000-CY,1000/l,1000/h);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);
  for(const[c,v]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,c,v);
@@ -398,6 +398,7 @@ const MOBILIER=[
  {id:"lu_sean",n:"Spots Sean, 6 lampes (séjour, télé)",d:"Blanc · rail 130 cm · prix relevé le 10 décembre",q:1,p:156.9,u:"https://www.luminaire.fr/p/spot-pour-plafond-sean-a-6-lampes-blanc-10015865.html"},
  {id:"lu_barbano",n:"Plafonnier EGLO Barbano-Z (séjour, baie)",d:"Gris · ø 56,5 cm · prix relevé le 10 décembre",q:1,p:251.09,u:"https://www.luminaire.fr/p/eglo-connect-plafonnier-led-intelligent-barbano-z-gris-10043712.html"},
  {id:"lu_rotari",n:"Spot Arcchio Rotari (cuisine)",d:"Blanc · 1987 lm · tarif par 4 · prix relevé le 10 décembre",q:4,p:94.9,u:"https://www.luminaire.fr/p/spot-led-pour-plafond-arcchio-rotari-blanc-a-1-lampe-1987-lm-9928036.html"},
+ {id:"lu_couloir",n:"Spot Arcchio Rotari (entrée et couloir)",d:"Blanc · 1987 lm · tarif par 4 · prix relevé le 10 décembre",q:4,p:94.9,u:"https://www.luminaire.fr/p/spot-led-pour-plafond-arcchio-rotari-blanc-a-1-lampe-1987-lm-9928036.html"},
  {id:"lu_brinja",n:"Spots Arcchio Brinja, 4 lampes (chambre 1)",d:"Blanc · ampoules GU10 non comprises · prix relevé le 10 décembre",q:1,p:89.9,u:"https://www.luminaire.fr/p/spot-arcchio-brinja-blanc-angulaire-o-7-cm-a-4-lampes-gu10-10008813.html"},
  {id:"lu_lentilles",n:"Spots Arcchio à lentilles, 3 lampes (chambre 2)",d:"Blanc · prix relevé le 10 décembre",q:1,p:259.9,u:"https://www.luminaire.fr/p/spot-pour-plafond-led-arcchio-lentilles-a-3-lampes-blanc-10008669.html"},
  {id:"lu_aim",n:"Spot LOOM Design Aim, 2 lampes (chambre 2, bureau)",d:"Blanc · au mur · prix relevé le 10 décembre",q:1,p:183.9,u:"https://www.luminaire.fr/p/loom-design-aim-spot-pour-plafond-led-a-2-lampes-blanc-6125061.html"},

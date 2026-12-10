@@ -102,6 +102,15 @@ module.exports = function luminaires(maille) {
     eclaire(x - 280, y, 1500, 0.55);
   }
 
+  // Entrée et couloir : les 4 « SPOTLED » du plan électrique (27/05/2026), avec, à la demande du propriétaire, le même
+  // Rotari que sur l'îlot (le plan prévoit des spots encastrés dans un faux plafond, non dessiné ici)
+  [[8897, 10040], [8897, 8145], [8897, 6270], [6330, 5780]].forEach(([x, y], i) => {
+    const nom = "Spot Rotari couloir " + (i + 1);
+    cyl(nom + " - socle", [x, y, PLAFOND], [x, y, PLAFOND - 22], 62.5, "luminaire blanc");
+    tete(nom, [x, y, PLAFOND - 22], [0, 0, -1], 90, 55, 20);
+    eclaire(x, y, 2250, 0.75);
+  });
+
   // éclairages déjà présents dans la maquette : applique de la chambre 2 et miroir de la salle d'eau
   eclaire(9190, 12065, 1730, 0.4);
   eclaire(6560, 8960, 1550, 0.65);
