@@ -2,15 +2,14 @@
 // toute la hauteur des murs, 70 cm de profondeur, cinq portes. Tout à droite, devant le décrochement du mur et son coffret
 // technique, une porte blanche à ouverture automatique (sans rail ni poignée, comme le meuble du séjour) ; puis quatre
 // portes coulissantes (les deux du milieu en miroir, les deux des extrémités en blanc comme le mur).
-// À gauche, un retour blanc d'un seul tenant, à fleur, masque le décrochement de la gaine jusqu'à la façade.
+// La gaine technique en saillie de la façade ayant été supprimée, la cloison est droite jusqu'à la façade : le dressing s'y arrête.
 // Profils, rails, prises de main et largeur des vantaux : proposés. L'intérieur n'est pas détaillé.
 module.exports = function dressing(ajoute, K) {
-  const P1 = [348.5, 429.2], FIN = [467.5, 467.9];                       // nu de la cloison, côté chambre (pt PDF)
+  const P1 = [348.5, 429.2], FIN = [480.7, 472.2];                       // nu de la cloison, côté chambre (pt PDF)
   const l = Math.hypot(FIN[0] - P1[0], FIN[1] - P1[1]), u = [(FIN[0] - P1[0]) / l, (FIN[1] - P1[1]) / l], n = [-u[1], u[0]];
   // a : le long de la cloison (mm, vers la gaine) ; d : distance à la cloison (mm, vers la chambre)
   const q = (a, d) => [P1[0] + (u[0] * a + n[0] * d) / K, P1[1] + (u[1] * a + n[1] * d) / K];
   const PROF = 700, A1 = l * K, JOUE = 19;                                // flanc de la gaine technique, à gauche
-  const FAC = A1 + ((474.3 - FIN[0]) * u[0] + (491.9 - FIN[1]) * u[1]) * K - 1;   // nu peint de la façade de l'immeuble
   const mur = d => (321.3 - P1[0] - n[0] * d / K) / u[0] * K;             // cloison de droite (oblique par rapport au dressing)
   const H = 2000, PLINTHE = 20, BANDEAU = 1950, AV = 600, JEU = 3;
   const A0 = mur(PROF) + 5, AG = A1 - JOUE;                               // limites des portes
@@ -27,8 +26,7 @@ module.exports = function dressing(ajoute, K) {
   bloc("plinthe", [q(mur(AV), AV), q(AG, AV), q(AG, PROF), q(mur(PROF), PROF)], 0, PLINTHE, BLANC, UNI);
   bloc("fileur contre la cloison", [q(mur(630), 630), q(A0, 630), q(A0, PROF), q(mur(PROF), PROF)], PLINTHE, BANDEAU, BLANC, UNI);
   rect("montant du décrochement", E - M, E + M, AV, PROF, PLINTHE, BANDEAU, BLANC, UNI);
-  rect("joue côté gaine", AG, A1, 0, PROF, 0, H, BLANC, UNI);
-  rect("retour de gauche", A1, FAC, AV, PROF, 0, H, BLANC, UNI);
+  rect("joue côté façade", AG, A1, 0, PROF, 0, H, BLANC, UNI);
 
   // ---- quatre vantaux coulissants sur deux rails : les miroirs devant, les portes blanches derrière ----
   const Z0 = PLINTHE + JEU, Z1 = BANDEAU - JEU, L = (AG - S0) / 4, REC = 25, PROFIL = 12;
@@ -50,5 +48,5 @@ module.exports = function dressing(ajoute, K) {
   miroir(S0 + L, S0 + 2 * L - 1);
   miroir(S0 + 2 * L + 1, S0 + 3 * L);
   blanche("porte blanche de gauche", S0 + 3 * L - REC, AG - 1, AG - 55);
-  return { longueur: FAC - mur(PROF), vantail: L + REC, automatique: E - M - JEU - A0, retour: FAC - AG };
+  return { longueur: A1 - mur(PROF), vantail: L + REC, automatique: E - M - JEU - A0, retour: A1 - AG };
 };

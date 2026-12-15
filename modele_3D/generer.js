@@ -37,10 +37,10 @@ const murs=[
  ["M25","cloison",R(308.7,533.8,314.5,537.6)],
  ["M26","cloison",R(314.5,530.1,321.3,645.2)],
  ["M27","cloison",R(314.5,389.9,321.3,491)],
- ["M28","cloison",[[321.3,415.4],[352.3,415.4],[352.3,426.4],[468.7,464.4],[467.5,467.9],[348.5,429.2],[348.5,419.2],[321.3,419.2]]],
- ["M29","gaine placo",[[467.5,467.9],[461.1,487.6],[xi(491.9),491.9],[xi(451.6),451.6],[474.2,447.3],[468.7,464.4]]],
+ ["M28","cloison",[[321.3,415.4],[352.3,415.4],[352.3,426.4],[xi(468.7),468.7],[xi(472.2),472.2],[348.5,429.2],[348.5,419.2],[321.3,419.2]]],
+ // la gaine technique en saillie de la façade (ancien M29) est supprimée : la cloison rejoint directement un mur droit
  ["M30","gaine placo",[[xi(244.5),244.5],[542.4,240.5],[547.7,224.1],[xi(228.2),228.2]]],
- ["M31","gaine placo",[[195.2,393.3],[229.6,393.3],[229.6,418.1],[222,418.1],[222,416.2],[212.4,416.2],[212.4,449.4],[195.2,449.4]]],
+ ["M31","gaine placo",[[195.2,393.3],[229.6,393.3],[229.6,418.1],[195.2,418.1]]],   // la gaine en saillie côté salle d'eau est supprimée : mur droit
  // Terrasse : écran maçonné hachuré en rive et descentes d'eaux pluviales (EP)
  ["T01","écran terrasse",[[591.2,442.3],[609.3,386.6],[616.5,389.0],[598.4,444.6]]],
  ["T02","poteau EP",[[xo(209.4),209.4],[587,209.4],[587,218.9],[xo(218.9),218.9]]],
@@ -80,10 +80,10 @@ for(const[id,nom,f,vantaux,allege]of fenetres){let k=0;
 // Pièces : contours intérieurs relevés dans les tracés vectoriels du PDF
 const pieces=[
  ["S1","Chambre 2",9.46,[[170.6,645.2],[170.6,618.8],[195.2,618.8],[195.2,537.6],[314.5,537.6],[314.5,645.2]]],
- ["S2","Chambre 1",18.71,[[321.3,645.2],[321.3,419.2],[348.5,419.2],[348.5,429.2],[467.5,467.9],[461.1,487.6],[474.3,491.9],[424.3,645.2]]],
+ ["S2","Chambre 1",18.91,[[321.3,645.2],[321.3,419.2],[348.5,419.2],[348.5,429.2],[xi(472.2),472.2],[424.3,645.2]]],
  ["S3","Entrée + circulation",10.34,[[229.6,393.3],[229.6,404.5],[273,404.5],[273,533.8],[314.5,533.8],[314.5,348.6],[222.9,348.6],[222.9,310.2],[170.6,310.2],[170.6,393.3]]],
- ["S4","Salle d'eau",5.43,[[269.2,530],[269.2,418.1],[222,418.1],[222,416.2],[212.4,416.2],[212.4,449.4],[195.2,449.4],[195.2,530]]],
- ["S5","Espace de vie",41.58,[[314.5,348.6],[314.5,389.9],[321.3,389.9],[321.3,415.4],[352.3,415.4],[352.3,426.4],[468.7,464.4],[474.2,447.3],[487.4,451.6],[554.9,244.5],[542.4,240.5],[547.7,224.1],[560.2,228.2],[587.2,145.3],[346,145.3],[346,348.6]]],
+ ["S4","Salle d'eau",5.80,[[269.2,530],[269.2,418.1],[195.2,418.1],[195.2,530]]],
+ ["S5","Espace de vie",41.75,[[314.5,348.6],[314.5,389.9],[321.3,389.9],[321.3,415.4],[352.3,415.4],[352.3,426.4],[xi(468.7),468.7],[487.4,451.6],[554.9,244.5],[542.4,240.5],[547.7,224.1],[560.2,228.2],[587.2,145.3],[346,145.3],[346,348.6]]],
  ["S6","Terrasse",31.12,[[433.6,658.1],[xo(140.9),140.9],[684.2,156.8],[520.9,658.1]]],
  ["S7","Garage G7",15.18,[[-35.1,517.5],[-27.47,517.5],[-27.47,515],[79.13,515],[79.13,517.5],[90.47,517.5],[90.47,515],[183.5,515],[183.5,607.1],[155.9,607.1],[155.9,614.8],[-35.1,614.8]]],
  ["S8","Garage G6",15.31,[[-35.1,415],[-27.47,415],[-27.47,412.6],[79.13,412.6],[79.13,415],[90.47,415],[90.47,412.6],[161.5,412.6],[161.5,405],[183.5,405],[183.5,512.3],[90.47,512.3],[90.47,509.9],[79.13,509.9],[79.13,512.3],[-27.47,512.3],[-27.47,509.9],[-35.1,509.9]]],
@@ -154,7 +154,7 @@ ajoute("FM2","Carrelage mural douche - retour","Sanitaires","carrelage mural",R(
 // (60 x 120 posé à l'horizontale), 1 cm d'épaisseur. Calepinage de carreleur : rangs depuis le sol (joints à 60, 120 et
 // 180 cm, comme sur le mur de douche) et chaque pan de mur reparti d'un angle avec une dalle entière :
 //   - mur nord (WC), 124 cm : un seul joint, au milieu, pour éviter une languette de 4 cm ;
-//   - mur ouest, 212 cm : dalle entière depuis la gaine, joint au droit de la paroi de douche ;
+//   - mur ouest, 212 cm : dalle entière depuis l'angle du meuble vasque, joint au droit de la paroi de douche ;
 //   - tous les autres pans font moins de 120 cm : aucun joint vertical.
 // Les volumes sont découpés derrière le meuble vasque (35 à 86 cm) et le réservoir des WC, au-dessus du bac côté douche.
 {const t=10/K;let n=0;
@@ -163,11 +163,10 @@ ajoute("FM2","Carrelage mural douche - retour","Sanitaires","carrelage mural",R(
   objets[objets.length-1].cal=axe=="x"?mm([depart,0])[0]:mm([0,depart])[1]};
  const est1=pan("y",418.1+t),est2=pan("y",489.9);
  est1(269.2-t,418.1,269.2,452.2);est2(269.2-t,489.9,269.2,530-t);                       // mur est, de part et d'autre de la porte
- const nord_=pan("x",(222+269.2-t)/2-1200/K);
- nord_(222,418.1,246.8,418.1+t);nord_(246.8,418.1,260.4,418.1+t,800,H);nord_(260.4,418.1,269.2-t,418.1+t);   // mur nord (WC)
- pan("y",416.2)(222-t,416.2,222,418.1+t);pan("x",212.4+t)(212.4+t,416.2,222-t,416.2+t);pan("y",416.2)(212.4,416.2,212.4+t,449.4+t);   // gaine technique
- const gaine=pan("x",195.2);gaine(195.2,449.4,212.4,449.4+t,0,350);gaine(195.2,449.4,212.4,449.4+t,860,H);
+ const nord_=pan("x",195.2+t);
+ nord_(195.2+t,418.1,246.8,418.1+t);nord_(246.8,418.1,260.4,418.1+t,800,H);nord_(260.4,418.1,269.2-t,418.1+t);   // mur sud (WC), 1,95 m : une dalle entière de 1,20 m depuis l'angle ouest
  const ouest=pan("y",449.4+t);
+ ouest(195.2,418.1+t,195.2+t,449.4+t);                                                 // mur ouest, là où était la gaine : place du sèche-serviettes
  ouest(195.2,449.4+t,195.2+t,495.2,0,350);ouest(195.2,449.4+t,195.2+t,495.2,860,H);   // mur ouest derrière le meuble vasque
  ouest(195.2,495.2,195.2+t,496);ouest(195.2,496,195.2+t,530-t,120,H);
  // dans la douche, le retour qui porte la colonne est dans le même grès noir que le mur côté chambre 2
@@ -474,7 +473,7 @@ console.log("Canapé Orion :",ORION.largeur/1000,"x",ORION.profondeur/1000,"m | 
  const mini=(pre,cibles)=>Math.min(...emprise(pre).flatMap(o=>cibles.map(c=>dist(o.base,c.base))))/1000;
  const murs_=objets.filter(o=>o.balise=="Murs"||o.balise=="Ouvertures"&&o.z0<700),ilot=objets.filter(o=>/Îlot/.test(o.nom||"")),cloison=objets.filter(o=>o.id=="M28"),ouest=objets.filter(o=>["M10","M11"].includes(o.id)),facade=objets.filter(o=>/^M0[4-8]$/.test(o.id));
  console.log("Canapé 2,5 pl. : mur télé",mini("SA",cloison).toFixed(2),"m | mur ouest",mini("SA",ouest).toFixed(2),"m | îlot",mini("SA",ilot).toFixed(2),"m");
- console.log("Canapé 2 pl.   : façade",mini("SB",facade).toFixed(2),"m | autres murs",mini("SB",objets.filter(o=>o.id=="M28")).toFixed(2),"m (cloison) |",mini("SB",objets.filter(o=>o.id=="M29")).toFixed(2),"m (gaine)");
+ console.log("Canapé 2 pl.   : façade",mini("SB",facade).toFixed(2),"m | autres murs",mini("SB",objets.filter(o=>o.id=="M28")).toFixed(2),"m (cloison)");
  console.log("Entre les deux canapés",mini("SA",emprise("SB")).toFixed(2),"m");
  const inP=(p,[x,y])=>p.reduce((c,a,i)=>{const b=p[(i+1)%p.length];return((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])?!c:c},false);
  let chocs=0;for(const o of [...emprise("SA"),...emprise("SB")]){const X=o.base.map(p=>p[0]),Y=o.base.map(p=>p[1]);for(let x=Math.min(...X)+5;x<Math.max(...X);x+=25)for(let y=Math.min(...Y)+5;y<Math.max(...Y);y+=25)if(inP(o.base,[x,y])&&murs_.some(m=>inP(m.base,[x,y])))chocs++}

@@ -83,13 +83,13 @@ module.exports = function electricite(ajoute, K) {
     eq(N, f, -345, 345, 0, 90, 150, 900, "appareillage"); eq(N + " - porte", f, -325, 325, 90, 96, 170, 880, "appareillage blanc"); eq(N + " - serrure", f, 270, 295, 96, 100, 510, 540, "inox");}
 
   // ---- Salle d'eau ----
-  const sdeP = x => face([x, 449.4 + T], [0, 1]);
-  for (const x of [199.2, 205.6]) prise("salle d'eau", sdeP(x), 0, H_SDE);
+  // prises du meuble vasque : la gaine qui les portait est supprimée, elles passent sur le mur ouest, sous le miroir
+  for (const y of [456, 464]) prise("salle d'eau", face([195.2 + T, y], [1, 0]), 0, 1000);
   {// miroir LED au-dessus du meuble vasque : largeur du meuble (1,20 m), hauteur supposée 0,70 m
     const f = face([195.2 + T, 472.35], [1, 0]), N = "Miroir LED Domao";
     eq(N + " - éclairage", f, -600, 600, 0, 24, 1150, 1850, "led"); eq(N + " - glace", f, -565, 565, 24, 28, 1185, 1815, "glace miroir");}
-  {// sèche-serviettes électrique Atlantic 2012, 750 W, blanc : sur la gaine technique, face à la pièce
-    const f = face([212.4 + T, 433.3], [1, 0]), N = "Sèche-serviettes Atlantic 750 W";
+  {// sèche-serviettes électrique Atlantic 2012, 750 W, blanc : sur le mur en béton, côté ouest (la gaine technique est supprimée)
+    const f = face([195.2 + T, 433.3], [1, 0]), N = "Sèche-serviettes Atlantic 750 W";
     for (const a of [-275, 240]) { eq(N + " - montant", f, a, a + 35, 45, 75, 620, 1800, "radiateur"); for (const z of [700, 1700]) eq(N + " - fixation", f, a + 8, a + 27, 0, 45, z, z + 30, "inox"); }
     for (const [base, nb] of [[660, 5], [1060, 5], [1460, 5]]) for (let i = 0; i < nb; i++) eq(N + " - barreau", f, -240, 240, 60, 82, base + i * 68, base + i * 68 + 24, "radiateur");
     eq(N + " - boîtier de commande", f, 205, 290, 40, 80, 540, 620, "appareillage");}
