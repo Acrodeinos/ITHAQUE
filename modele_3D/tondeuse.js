@@ -44,7 +44,7 @@ module.exports = function tondeuse(maille, mm) {
   // Aspirateur Roborock Saros 20 Flow Complete (lien du dossier "cuisine") sur sa station, au pied du mur de la hotte,
   // à côté de la prise basse. Robot 352 x 353 x 89,8 mm, station 381 x 454 x 451 mm (fiche Roborock) ; formes simplifiées.
   piece = "Espace de vie";
-  const X = 15900, Y = 307;                              // milieu de la station et nu du mur (la prise commence à x = 16138)
+  const X = 14909 + 50 + 190.5, Y = 307;                   // milieu de la station : à 5 cm du meuble de la cuisine (dont la joue finit à x = 14909), côté baie ; nu du mur
   const sol = cb => (a, b, z) => [X + a, Y + cb + b, z];
   prisme("Station aspirateur - socle", arrondi(381, 454, 40), 4, 14, sol(227), "robot gris foncé");
   prisme("Station aspirateur - dosseret", arrondi(381, 90, 25), 14, 112, sol(45), "robot noir");

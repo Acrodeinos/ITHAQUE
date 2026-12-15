@@ -1,5 +1,5 @@
 // Dressing de la chambre 1, à la demande du propriétaire : sur toute la longueur de la cloison qui la sépare du séjour,
-// toute la hauteur des murs, 70 cm de profondeur, cinq portes. Tout à droite, devant le décrochement du mur et son coffret
+// toute la hauteur sous plafond (2,50 m), 70 cm de profondeur, cinq portes. Tout à droite, devant le décrochement du mur et son coffret
 // technique, une porte blanche à ouverture automatique (sans rail ni poignée, comme le meuble du séjour) ; puis quatre
 // portes coulissantes (les deux du milieu en miroir, les deux des extrémités en blanc comme le mur).
 // La gaine technique en saillie de la façade ayant été supprimée, la cloison est droite jusqu'à la façade : le dressing s'y arrête.
@@ -11,7 +11,7 @@ module.exports = function dressing(ajoute, K) {
   const q = (a, d) => [P1[0] + (u[0] * a + n[0] * d) / K, P1[1] + (u[1] * a + n[1] * d) / K];
   const PROF = 700, A1 = l * K, JOUE = 19;                                // flanc de la gaine technique, à gauche
   const mur = d => (321.3 - P1[0] - n[0] * d / K) / u[0] * K;             // cloison de droite (oblique par rapport au dressing)
-  const H = 2000, PLINTHE = 20, BANDEAU = 1950, AV = 600, JEU = 3;
+  const H = 2500, PLINTHE = 20, BANDEAU = 2450, AV = 600, JEU = 3;
   const A0 = mur(PROF) + 5, AG = A1 - JOUE;                               // limites des portes
   // à la demande du propriétaire, la porte du décrochement va jusqu'en face de la fin de celui-ci : le montant est dans
   // le prolongement du flanc du décrochement (x = P1), prolongé jusqu'à la façade du dressing
