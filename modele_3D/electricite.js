@@ -42,10 +42,7 @@ module.exports = function electricite(ajoute, K) {
   prise("espace de vie, façade", est(392.1)); prise("espace de vie, près de la gaine", est(246.9));
   prise("espace de vie, mur sud", face([569, 145.3], [0, 1]));
   rang(Array(4).fill(I("salle à manger")), face([545.05, 232.3], [-0.9511, -0.3095]), H_INTER);   // sur la gaine technique
-  {// prise de sol : cotée sur le plan à 2,52 m de la cloison télé et 2,00 m du mur de la cage d'escalier
-    const f = face([421.6, 348.6], [0, 1]);
-    el("Prise de sol - cadre", f, -75, 75, -75, 75, 4, 7, "inox"); el("Prise de sol - couvercle", f, -58, 58, -58, 58, 7, 8, "pied métal");
-  }
+  // la prise de sol du plan (2,52 m de la cloison télé) est supprimée : elle sera cachée sous le canapé
 
   // ---- Chambre 1 ----
   const ch1 = y => face([321.3, y], [1, 0]);

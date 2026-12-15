@@ -9,6 +9,10 @@ module.exports = function salon(ajoute, K, maille, mm) {
     { id: "SA", nom: "Canapé 2,5 places", L: 2000, c: [436.54, 326.13], u: [0.9507, 0.3103], f: [-0.3103, 0.9507] },
     { id: "SB", nom: "Canapé 2 places", L: 1700, c: [476.77, 413.15], u: [-0.3099, 0.9508], f: [-0.9508, -0.3099] },
   ];
+  // à la demande du propriétaire, le canapé face à la télé est décalé de 15 cm vers sa gauche (vu de l'assise, -u) et de 15 cm
+  // vers la télé (+f) ; la table basse et la télé restent là où elles étaient, calées sur l'ancienne position (c0)
+  const SA0 = CANAPES[0], c0 = SA0.c.slice();
+  SA0.c = [c0[0] + (-150 * SA0.u[0] + 150 * SA0.f[0]) / K, c0[1] + (-150 * SA0.u[1] + 150 * SA0.f[1]) / K];
   const P = 1060, ACC = 250;                   // profondeur, largeur d'accoudoir (mm) ; hauteur hors tout 74 cm
   for (const s of CANAPES) {
     let n = 0;
@@ -79,9 +83,11 @@ module.exports = function salon(ajoute, K, maille, mm) {
   //   L 95 x H 42 x P 60 cm (163 cm plateaux déployés). Plateau supérieur céramique coloris "Acier" (3 mm sur verre 6 mm),
   //   plateau inférieur en verre trempé 10 mm, bras acier laqué noir évidés, base en tôle d'acier noire.
   //   Les cotes du piétement et du plateau inférieur ne figurent pas sur la fiche : proportions relevées sur les photos.
-  //   Placée parallèle au canapé 2,5 places et centrée sur lui, avec un passage d'environ 70 cm devant chacun des deux canapés.
+  //   Placée parallèle au canapé 2,5 places et centrée sur lui, à 75 cm du meuble télé (demande du propriétaire).
   {
-    const sa = CANAPES[0], A = 0, B = 530 + 700 + 300;
+    const sa = { ...CANAPES[0], c: c0 }, A = 0;
+    // distance du centre du canapé au nu de la cloison télé (la cloison est perpendiculaire à l'axe avant f), moins le meuble télé (40 cm), le passage (75 cm) et la demi-profondeur du plateau (30 cm)
+    const B = ((352.3 - sa.c[0]) * sa.f[0] + (426.4 - sa.c[1]) * sa.f[1]) * K - 400 - 750 - 300;
     const q = (a, b) => [sa.c[0] + (sa.u[0] * (A + a) + sa.f[0] * (B + b)) / K, sa.c[1] + (sa.u[1] * (A + a) + sa.f[1] * (B + b)) / K];
     let n = 0;
     const bloc = (nom, a0, a1, b0, b1, z0, z1, mat) =>
@@ -106,7 +112,9 @@ module.exports = function salon(ajoute, K, maille, mm) {
   // ---- Table à manger ronde et 4 chaises ----
   // Position relevée sur la vue de dessus du cuisiniste (cuisine/IMG_5042.jpeg, 21/05/2026), redressée
   // d'après les murs ; style d'après sa visualisation 3D. Repère cuisiniste (mm) : u le long du Mur 2, v le long du Mur 3.
-  const C = [4181, 3102], RT = 650;
+  // à la demande du propriétaire, table décalée de 15 cm vers l'intérieur (perpendiculairement à la façade, vers l'ouest)
+  // pour gagner de la place côté mur extérieur ; position d'origine : [4181, 3102]
+  const C = [4181 - 150 * 0.9508, 3102 - 150 * 0.3099], RT = 650;
   const A3 = (u, v) => [346 + u / K, 145.3 + v / K];
   const disque = (cu, cv, r, n = 32) => [...Array(n)].map((_, i) => A3(cu + r * Math.cos(2 * Math.PI * i / n), cv + r * Math.sin(2 * Math.PI * i / n)));
   let t = 0;
@@ -123,7 +131,7 @@ module.exports = function salon(ajoute, K, maille, mm) {
 
   // ---- Télévision : écran plat de format LG OLED 65 pouces (environ 144,1 x 82,6 cm), au mur face au canapé ----
   const P0 = [352.3, 426.4], uw = [0.9507, 0.3103], nw = [0.3103, -0.9507];       // nu de la cloison côté séjour
-  const sofa = CANAPES[0], tc = (sofa.c[0] - P0[0]) * uw[0] + (sofa.c[1] - P0[1]) * uw[1];   // centrée sur le canapé 2,5 places
+  const sofa = { c: c0 }, tc = (sofa.c[0] - P0[0]) * uw[0] + (sofa.c[1] - P0[1]) * uw[1];   // centrée sur le canapé 2,5 places
   const AXE = 1100;                                                                // hauteur du centre de l'écran (mm)
   let m = 0;
   const tv = (nom, a0, a1, d0, d1, z0, z1, mat) => {
