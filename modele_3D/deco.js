@@ -1,10 +1,10 @@
-// Décoration demandée par le propriétaire : vase et trois fleurs sur la commode, coupe de fruits sur l'îlot.
+// Décoration demandée par le propriétaire : vase, trois fleurs et bougie sur la commode, coupe de fruits sur l'îlot.
 // Formes, teintes et emplacements supposés.
 module.exports = function deco(ajoute, maille, mm, K) {
   const pt = (u, v) => [346 + u / K, 145.3 + v / K];                       // repère de cuisine.js (mm)
   const P = (u, v, z) => [...mm(pt(u, v)), z];
   let n = 0;
-  const pose = (nom, mat, tri) => maille("DEC" + String(++n).padStart(2, "0"), nom, "herbacée", tri, mat, "Mobilier", true);
+  const pose = (nom, mat, tri, fin = true) => maille("DEC" + String(++n).padStart(2, "0"), nom, "herbacée", tri, mat, "Mobilier", fin);
   // volume de révolution autour de la verticale passant par (u, v) : profil [rayon, hauteur] parcouru de bas en haut
   // par l'extérieur (puis, pour un creux, redescendant par l'intérieur)
   const tour = (u, v, profil, seg) => {
@@ -67,4 +67,32 @@ module.exports = function deco(ajoute, maille, mm, K) {
   const banane = d => tube([...Array(7)].map((_, i) => { const t = i / 6 * 2 - 1; return [x - 62 + d + 38 * t * t, y + t * 105, z + 135 + 28 * t * t + d * 0.15, 1 - 0.62 * t * t * t * t]; }), 19, 6);
   fruit("fruit citron", [...banane(0), ...banane(-38)]);
   pose("Queues des fruits", "bois foncé", [...tube([[x - 8, y + 8, z + 180], [x - 6, y + 10, z + 194]], 5), ...tube([[x + 62, y - 55, z + 120], [x + 66, y - 53, z + 140]], 4), ...tube([[x + 90, y + 22, z + 123], [x + 93, y + 24, z + 142]], 4)]);
+
+  // ---- bougie à trois mèches sur la commode, à côté du vase : pot de 12 cm de diamètre et 10 cm de haut ----
+  // maillage au demi-millimètre, pour que le bord du pot et les mèches restent nets
+  const BU = 225, BV = 3560, CIRE = Z + 77, FIN = .5;
+  pose("Bougie - pot", "pot de bougie", tour(BU, BV, [[53, Z], [57, Z + 1.5], [59.5, Z + 5], [60, Z + 9], [60, Z + 97], [59, Z + 99.5], [57.5, Z + 100], [56, Z + 99], [55.5, Z + 96.5], [55.5, Z + 68]], 56), FIN);
+  // cire : bord remonté contre le pot, surface à peine creusée au milieu
+  pose("Bougie - cire", "cire de bougie", tour(BU, BV, [[55, Z + 69], [55, CIRE + 2.5], [53, CIRE + 1], [48, CIRE], [20, CIRE - .5]], 56), FIN);
+  // étiquette collée sur le pot, tournée vers la pièce
+  const etiquette = [], arc = [...Array(13)].map((_, k) => (k / 12 - .5) * 62 * Math.PI / 180), E = (a, ray, h) => P(BU + ray * Math.cos(a), BV + ray * Math.sin(a), Z + h);
+  for (let k = 0; k < 12; k++) {
+    const [a, b] = [arc[k], arc[k + 1]], q = (A, B, C, D) => etiquette.push([A, B, C], [A, C, D]);
+    q(E(a, 61, 30), E(b, 61, 30), E(b, 61, 68), E(a, 61, 68)); q(E(b, 59.5, 30), E(a, 59.5, 30), E(a, 59.5, 68), E(b, 59.5, 68));
+    q(E(a, 61, 68), E(b, 61, 68), E(b, 59.5, 68), E(a, 59.5, 68)); q(E(a, 59.5, 30), E(b, 59.5, 30), E(b, 61, 30), E(a, 61, 30));
+    if (!k) q(E(a, 59.5, 30), E(a, 61, 30), E(a, 61, 68), E(a, 59.5, 68));
+    if (k == 11) q(E(b, 61, 30), E(b, 59.5, 30), E(b, 59.5, 68), E(b, 61, 68));
+  }
+  pose("Bougie - étiquette", "étiquette de bougie", etiquette, FIN);
+  // trois mèches de coton en triangle, chacune dans un petit bourrelet de cire ; bout noirci, légèrement courbé
+  const bourrelets = [], coton = [], bouts = [];
+  for (const deg of [0, 120, 240]) {
+    const a = deg * Math.PI / 180, mu = BU + 27 * Math.cos(a), mv = BV + 27 * Math.sin(a), c = Math.cos(a + 1.1), s = Math.sin(a + 1.1);
+    bourrelets.push(...tour(mu, mv, [[8, CIRE - 2], [7.5, CIRE], [4.5, CIRE + 1], [2.5, CIRE + 2.5]], 14));
+    coton.push(...tube([[mu, mv, CIRE], [mu, mv, CIRE + 4], [mu + .5 * c, mv + .5 * s, CIRE + 9]], 2.1, 8));
+    bouts.push(...tube([[mu + .5 * c, mv + .5 * s, CIRE + 8, 1.1], [mu + 1.5 * c, mv + 1.5 * s, CIRE + 13, 1.15], [mu + 4 * c, mv + 4 * s, CIRE + 17.5, .8]], 2.1, 8));
+  }
+  pose("Bougie - cire des mèches", "cire de bougie", bourrelets, FIN);
+  pose("Bougie - mèches", "mèche de coton", coton, FIN);
+  pose("Bougie - bout des mèches", "mèche noircie", bouts, FIN);
 };

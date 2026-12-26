@@ -284,7 +284,7 @@ function dessiner(m, O, opt = {}) {
   const go = (g, zf) => { if (!g || !g.n) return; gl.bindBuffer(gl.ARRAY_BUFFER, g.b); for (const [a, n, t, norm, d] of ATT) gl.vertexAttribPointer(a, n, t, norm, PAS, d); for (const z of g.zones) { zone(zf ?? z.z); gl.drawArrays(gl.TRIANGLES, z.d, z.n); } };
   const drap = (n, v) => gl.uniform1f(u[n], v);
   gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); if (opt.plan) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); }
-  const lampes = !opt.plan && lumi;
+  const lampes = !opt.plan && nuitF > .02;                   // les luminaires n'apparaissent que la nuit
   drap("brume", opt.haut ? 1 : 0); if (opt.haut) { go(M.terrain); go(M.hauts); }
   go(M.solide); go(M.etats[+dressOuvert].solide); if (lampes) go(M.lampes);
   drap("emis", opt.plan ? 0 : 1); go(M.leds); if (lampes) go(M.ampoules); drap("emis", 0);
@@ -302,7 +302,7 @@ function dessinerOmbre(m) {
   gl.uniform1i(u.lj, 2); gl.uniform1i(u.ln, 3); gl.uniform1f(u.nuit, nuitF); gl.uniform1f(u.ref, b.ref); gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO, gl.SRC_COLOR); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.depthMask(true); gl.disable(gl.BLEND);
 }
 function dessinerHalos(m, O) {
-  if (nuitF < .02 || !lumi) return; gl.useProgram(halo.p); desactiver(); gl.bindBuffer(gl.ARRAY_BUFFER, M.halos.b); const a = gl.getAttribLocation(halo.p, "p"), b = gl.getAttribLocation(halo.p, "q"); gl.enableVertexAttribArray(a); gl.enableVertexAttribArray(b); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(b, 3, gl.FLOAT, false, 28, 16);
+  if (nuitF < .02) return; gl.useProgram(halo.p); desactiver(); gl.bindBuffer(gl.ARRAY_BUFFER, M.halos.b); const a = gl.getAttribLocation(halo.p, "p"), b = gl.getAttribLocation(halo.p, "q"); gl.enableVertexAttribArray(a); gl.enableVertexAttribArray(b); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(b, 3, gl.FLOAT, false, 28, 16);
   const d = [m[0], m[4], m[8]], h = [m[1], m[5], m[9]], n = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }; gl.uniformMatrix4fv(halo.u.m, false, new Float32Array(m)); gl.uniform3fv(halo.u.oeil, O); gl.uniform3fv(halo.u.dr, n(d)); gl.uniform3fv(halo.u.ha, n(h)); gl.uniform1f(halo.u.force, nuitF);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, M.halos.n); gl.depthMask(true); gl.disable(gl.BLEND);
 }

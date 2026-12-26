@@ -5,7 +5,7 @@
 // lumiere_nuit.webp (une image où chaque surface a sa place) et lumiere.json (le plan de ces images).
 //
 // Hypothèses : soleil de matinée venant du jardin (les plans ne portent pas de flèche du nord), ciel clair ; la nuit,
-// lampes allumées et clair de lune. Les pièces sans fenêtre (entrée, salle d'eau) ont leurs lampes allumées même de jour.
+// lampes allumées et clair de lune. Les luminaires ne se montrent que la nuit : de jour, les rayons les traversent. Les pièces sans fenêtre (entrée, salle d'eau) ont leurs lampes allumées même de jour.
 const fs = require("fs"), path = require("path"), os = require("os"), zlib = require("zlib"), { Worker, isMainThread, workerData, parentPort } = require("worker_threads");
 const GEO = require("./geometrie.js");
 const CX = 14.45, CY = 7.75;
@@ -95,7 +95,7 @@ function voirCiel(x, y, z) {
 
 if (!isMainThread) {
   const W = workerData; ({ NB, NI, TV, TI } = W); RACINE = W.racine;
-  const { P, N, zr, T, dU, dV, tg, tr, alb, spec, Ed, E, Es, etat, cpt, lampes, emet, env, ind, cadre } = W, tmp = new Float64Array(9);
+  const { P, N, zr, T, dU, dV, tg, tr, alb, spec, Ed, E, Es, etat, cpt, lampes, emet, env, ind, cadre, lu } = W, tmp = new Float64Array(9), garde = new Float64Array(9);
   // suite à faible discrépance en 4 dimensions, décalée pour chaque récepteur
   const A = [.8566748838545029, .733891856627126, .6287067210378087, .5385972572236101], fr = v => v - Math.floor(v);
   const hash = (i, s) => { let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b) + Math.imul(s, 0xc2b2ae35); h ^= h >>> 13; h = Math.imul(h, 0x27d4eb2f); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
@@ -110,6 +110,12 @@ if (!isMainThread) {
     const e = u >= 0 ? ECART : ECART * 2.5; px += nx * e; py += ny * e; pz += nz * e;
   };
   const repere = () => { const s = nz >= 0 ? 1 : -1, a = -1 / (s + nz), b = nx * ny * a; tx = 1 + s * nx * nx * a; ty = s * b; tz = -s * nx; bx = b; by = s + ny * ny * a; bz = -ny; };
+  // de jour : la voie est-elle libre, luminaires mis à part ?
+  const libreJour = (x, y, z, l) => {
+    let ox = px, oy = py, oz = pz;
+    for (let k = 0; k < 80; k++) { if (!tirer(ox, oy, oz, x, y, z, l)) return true; if (!lu[TI[hI]]) return false; const a = hT + 2e-5; ox += x * a; oy += y * a; oz += z * a; l -= a; }
+    return false;
+  };
   // lumière renvoyée par le point touché vers l'arrière du rayon, ajoutée à tmp
   const renvoi = () => {
     const i = hI, o = TI[i], a = 3 * o, g = tg[4 * i];
@@ -138,7 +144,7 @@ if (!isMainThread) {
               const a = 2 * Math.PI * fr(h2 + i * A[2]), q = L.r * Math.sqrt(fr(h3 + i * A[3])); let x = L.d[0] + q * Math.cos(a), y = L.d[1] + q * Math.sin(a), z = L.d[2]; const l = 1 / Math.sqrt(x * x + y * y + z * z); x *= l; y *= l; z *= l;
               const c = nx * x + ny * y + nz * z; if (c <= 0) continue;
               if (pz < 2.65) { const t = (2.65 - pz) / z; if (dedans(px + x * t, py + y * t)) continue; }   // étages au-dessus
-              if (!tirer(px, py, pz, x, y, z, 200)) { s[m] += c * L.c[0]; s[m + 1] += c * L.c[1]; s[m + 2] += c * L.c[2]; }
+              if (m ? !tirer(px, py, pz, x, y, z, 200) : libreJour(x, y, z, 200)) { s[m] += c * L.c[0]; s[m + 1] += c * L.c[1]; s[m + 2] += c * L.c[2]; }
             }
           }
           for (let k = 0; k < 6; k++) s[k] /= n;
@@ -164,24 +170,31 @@ if (!isMainThread) {
           }
           for (let m = 0; m < 3; m++) for (let k = 0; k < 3; k++) Ed[m][3 * r + k] = s[3 * m + k];
         } else {                                             // lumière reçue de tout l'hémisphère
-          tmp.fill(0); let n = 0, dos = 0;
+          tmp.fill(0); let n = 0, nj = 0;                     // rayons retenus : la nuit, le jour
           for (let i = 1; i <= S; i++) {
             const q = i + graine; placer(r, fr(h0 + q * A[0]) - .5, fr(h1 + q * A[1]) - .5); repere();
             const u = fr(h2 + q * A[2]), a = 2 * Math.PI * fr(h3 + q * A[3]), c = Math.sqrt(1 - u), s = Math.sqrt(u), ca = Math.cos(a) * s, sa = Math.sin(a) * s;
-            let x = tx * ca + bx * sa + nx * c, y = ty * ca + by * sa + ny * c, z = tz * ca + bz * sa + nz * c, ox = px, oy = py, oz = pz, ok = 1;
-            for (let b = 0; ; b++) {
-              if (!tirer(ox, oy, oz, x, y, z, 400)) { voirCiel(x, y, z); for (let k = 0; k < 9; k++) tmp[k] += ciel[k]; break; }
-              if (hS <= 0) { if (!b) { ok = 0; dos++; } break; }
-              if (spec[TI[hI]] && b < 3) {                   // glace : le rayon repart
-                const k = hI * 9, a0 = TV[k + 3], a1 = TV[k + 4], a2 = TV[k + 5], b0 = TV[k + 6], b1 = TV[k + 7], b2 = TV[k + 8]; let mx = a1 * b2 - a2 * b1, my = a2 * b0 - a0 * b2, mz = a0 * b1 - a1 * b0; const l = 1 / Math.sqrt(mx * mx + my * my + mz * mz); mx *= l; my *= l; mz *= l;
-                ox += x * hT + mx * ECART; oy += y * hT + my * ECART; oz += z * hT + mz * ECART; const d = 2 * (x * mx + y * my + z * mz); x -= d * mx; y -= d * my; z -= d * mz; continue;
+            let x = tx * ca + bx * sa + nx * c, y = ty * ca + by * sa + ny * c, z = tz * ca + bz * sa + nz * c, ox = px, oy = py, oz = pz, ok = 1, okj = 1, jour = 0;
+            for (let b = 0, k9 = 0; ;) {
+              const touche = tirer(ox, oy, oz, x, y, z, 400);
+              if (touche && lu[TI[hI]] && k9++ < 80) {       // luminaire : il arrête la lumière de la nuit, celle du jour continue
+                if (!jour) { if (hS > 0) { garde.set(tmp); renvoi(); for (const k of [0, 1, 2, 6, 7, 8]) tmp[k] = garde[k]; } else if (!b) ok = 0; jour = 1; }
+                const a = hT + 2e-5; ox += x * a; oy += y * a; oz += z * a; continue;
               }
-              renvoi(); break;
+              if (jour) garde.set(tmp);
+              if (!touche) { voirCiel(x, y, z); for (let k = 0; k < 9; k++) tmp[k] += ciel[k]; }
+              else if (hS <= 0) { if (!b) { okj = 0; if (!jour) ok = 0; } }
+              else if (spec[TI[hI]] && b < 3) {                   // glace : le rayon repart
+                const k = hI * 9, a0 = TV[k + 3], a1 = TV[k + 4], a2 = TV[k + 5], b0 = TV[k + 6], b1 = TV[k + 7], b2 = TV[k + 8]; let mx = a1 * b2 - a2 * b1, my = a2 * b0 - a0 * b2, mz = a0 * b1 - a1 * b0; const l = 1 / Math.sqrt(mx * mx + my * my + mz * mz); mx *= l; my *= l; mz *= l;
+                ox += x * hT + mx * ECART; oy += y * hT + my * ECART; oz += z * hT + mz * ECART; const d = 2 * (x * mx + y * my + z * mz); x -= d * mx; y -= d * my; z -= d * mz; b++; continue;
+              } else renvoi();
+              if (jour) for (let k = 3; k < 6; k++) tmp[k] = garde[k];
+              break;
             }
-            n += ok;
+            n += ok; nj += okj;
           }
           if (n < S * .06) { etat[r] = 1; continue; }        // caché dans un autre volume
-          for (let m = 0; m < 3; m++) for (let k = 0; k < 3; k++) Es[m][3 * r + k] = tmp[3 * m + k] / n;
+          for (let m = 0; m < 3; m++) for (let k = 0; k < 3; k++) Es[m][3 * r + k] = tmp[3 * m + k] / (m == 1 ? n : Math.max(1, nj));
         }
       }
     }
@@ -281,8 +294,8 @@ async function principal() {
   rameaux.forEach((f, i) => { const r = baseR + i; P.set([f.c[0] / 1000 - CX + f.n[0] * .03, f.c[1] / 1000 - CY + f.n[1] * .03, f.c[2] / 1000 + f.n[2] * .03], 3 * r); NN.set(f.n, 3 * r); T[r] = -1; });
 
   // ---- matières et liens triangle → récepteur ----
-  const alb = partage(Float32Array, D.o.length * 3), spec = partage(Uint8Array, D.o.length), tg = partage(Int32Array, nt * 4), tr = partage(Float32Array, nt * 6);
-  for (const o of D.o) { for (let k = 0; k < 3; k++) alb[3 * o.i + k] = genre(o.k) == "lumière" ? .8 : Math.min(.86, lin(o.c[k])); spec[o.i] = o.mr ? 1 : 0; if (o.F) for (const f of o.F) for (const t of f.T) (o.tf = o.tf || [])[t] = f; }
+  const alb = partage(Float32Array, D.o.length * 3), spec = partage(Uint8Array, D.o.length), lu = partage(Uint8Array, D.o.length), tg = partage(Int32Array, nt * 4), tr = partage(Float32Array, nt * 6);
+  for (const o of D.o) { for (let k = 0; k < 3; k++) alb[3 * o.i + k] = genre(o.k) == "lumière" ? .8 : Math.min(.86, lin(o.c[k])); spec[o.i] = o.mr ? 1 : 0; lu[o.i] = o.lu ? 1 : 0; if (o.F) for (const f of o.F) for (const t of f.T) (o.tf = o.tf || [])[t] = f; }
   arbre.ordre.forEach((t, i) => { const o = D.o[ti[t]], k = ou[t]; if (o.F) { const f = o.tf[k]; tg[4 * i] = f.c.id; for (let s = 0; s < 3; s++) { const [u, v] = GEO.reperer(f, ...o.t.slice(k * 9 + 3 * s, k * 9 + 3 * s + 3)); tr[6 * i + 2 * s] = f.w ? u / f.w : 0; tr[6 * i + 2 * s + 1] = f.h ? v / f.h : 0; } } else { tg[4 * i] = -1; for (let s = 0; s < 3; s++) tg[4 * i + 1 + s] = o.base + o.S.r[3 * k + s]; } });
 
   // ---- sources de lumière artificielle ----
@@ -296,7 +309,7 @@ async function principal() {
 
   // ---- calcul ----
   const tableau = () => Array.from({ length: MODES }, () => partage(Float32Array, nr * 3)), Ed = tableau(), E = tableau(), Es = tableau(), cpt = partage(Int32Array, 1);
-  const nw = Math.max(1, os.cpus().length - 2), ouvriers = Array.from({ length: nw }, () => new Worker(__filename, { workerData: { NB, NI, TV, TI, racine: RACINE, P, N: NN, zr, T, dU, dV, tg, tr, alb, spec, Ed, E, Es, etat, cpt, lampes, emet, env: D.en.flatMap(p => [p[0] / 1000 - CX, p[1] / 1000 - CY]), ind, cadre } }));
+  const nw = Math.max(1, os.cpus().length - 2), ouvriers = Array.from({ length: nw }, () => new Worker(__filename, { workerData: { NB, NI, TV, TI, racine: RACINE, P, N: NN, zr, T, dU, dV, tg, tr, alb, spec, Ed, E, Es, etat, cpt, lampes, emet, env: D.en.flatMap(p => [p[0] / 1000 - CX, p[1] / 1000 - CY]), ind, cadre, lu } }));
   const lancer = (phase, S, graine = 0, debut = 0, fin = nr) => { cpt[0] = debut; return Promise.all(ouvriers.map(w => new Promise((ok, non) => { w.removeAllListeners(); w.once("message", ok); w.once("error", non); w.postMessage({ phase, S, graine, debut, fin, pas: 256 }); }))); };
   // compléter les cases cachées avec leurs voisines, et lisser le bruit du calcul sans effacer les ombres
   const voisins = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
