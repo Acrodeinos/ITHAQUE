@@ -30,9 +30,9 @@ const ASPECT = Object.fromEntries([
   ...R("sol", .3, "grès mural Uniq Purest Black"),
   ...R("sol", .42, "parquet Solorovere Loft", "hêtre massif"),
   // genre « sol » : le seul qui garde l'échelle réelle de l'image
-  ...R("sol", .55, "coffre façade", "contreplaqué", "contreplaqué à plat", "contreplaqué fond"),
+  ...R("sol", .55, "coffre façade", "OSB", "OSB à plat", "OSB fond"),
   ...R("sol", .5, "noyer dressing", "noyer dressing à plat", "noyer dressing façade"),
-  ...R("sol", .75, "chant contreplaqué", "chant contreplaqué couché"),
+  ...R("sol", .75, "chant OSB", "chant OSB couché"),
   ...R("sol", .9, "châtaignier", "châtaignier grisé", "châtaignier écorce", "châtaignier coupe", "châtaignier de travers")]);
 const aspect = nom => ASPECT[nom] || (/plume|poil/.test(nom) ? [GENRES.indexOf("pelage"), .85] : [0, .6]);
 // rameaux plantés sur les volumes de verdure : [rameaux au m², taille en mm, modèle de feuille, débord hors du volume]

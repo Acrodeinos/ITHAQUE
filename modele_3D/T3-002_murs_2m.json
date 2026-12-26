@@ -3968,10 +3968,10 @@
     11813.4
    ]
   },
-  "contreplaqué": {
-   "f": "textures/contreplaque.jpg",
-   "w": 1220,
-   "h": 2440,
+  "OSB": {
+   "f": "textures/osb.jpg",
+   "w": 900,
+   "h": 1800,
    "mur": true,
    "x": 0,
    "y": 0,
@@ -3981,10 +3981,10 @@
     1
    ]
   },
-  "contreplaqué à plat": {
-   "f": "textures/contreplaque.jpg",
-   "w": 1220,
-   "h": 2440,
+  "OSB à plat": {
+   "f": "textures/osb.jpg",
+   "w": 900,
+   "h": 1800,
    "mur": true,
    "x": 0,
    "y": 0,
@@ -3995,10 +3995,10 @@
    ],
    "s": 1
   },
-  "contreplaqué fond": {
-   "f": "textures/contreplaque.jpg",
-   "w": 1220,
-   "h": 2440,
+  "OSB fond": {
+   "f": "textures/osb.jpg",
+   "w": 900,
+   "h": 1800,
    "mur": true,
    "x": 0,
    "y": 0,
@@ -4013,10 +4013,10 @@
     0.86
    ]
   },
-  "chant contreplaqué": {
-   "f": "textures/chant_contreplaque.jpg",
-   "w": 19,
-   "h": 76,
+  "chant OSB": {
+   "f": "textures/chant_osb.jpg",
+   "w": 22,
+   "h": 176,
    "mur": true,
    "x": 0,
    "y": 0,
@@ -4026,10 +4026,10 @@
     1
    ]
   },
-  "chant contreplaqué couché": {
-   "f": "textures/chant_contreplaque.jpg",
-   "w": 19,
-   "h": 76,
+  "chant OSB couché": {
+   "f": "textures/chant_osb.jpg",
+   "w": 22,
+   "h": 176,
    "mur": true,
    "x": 0,
    "y": 0,
