@@ -40,7 +40,7 @@ void main(){
  float g=floor(gp.w+.5),ru=col.a,al=1.;vec3 V=normalize(oeil-w),N=normalize(nv),a;
  float dv=dot(N,V);if(vitre>.5&&dv<0.){N=-N;dv=-dv;}if(dv<.02)N=normalize(N+V*(.02-dv));
  if(plan>.5){vec3 b=tx>.5?texture2D(s,uv).rgb*te:col.rgb;float lu=.66+.34*abs(dot(nv,vec3(.352,-.553,.755)));vec3 e=el.a>.5?el.rgb:texture2D(lj,ue).rgb;e=e*e*2.2;
-  float o=lm<.5?1.:clamp(.62+.46*dot(e,vec3(.25,.6,.15)),.6,1.04);gl_FragColor=vec4(vitre>.5?vec3(.62,.78,.86):b*mix(1.,lu*1.1,tx>.5?.3:1.)*o,vitre>.5?.4:1.);return;}
+  float o=lm<.5||ru<.07?1.:clamp(.62+.46*dot(e,vec3(.25,.6,.15)),.6,1.04);gl_FragColor=vec4(vitre>.5?vec3(.62,.78,.86):b*mix(1.,lu*1.1,tx>.5?.3:1.)*o,vitre>.5?.4:1.);return;}
  if(feu>.5){vec4 f=texture2D(s,uv);al=f.a;${xDer ? "al=clamp((f.a-.42)/max(fwidth(f.a),.02)+.5,0.,1.);" : ""}if(al<.08||(sortie>.5||mir>.5)&&f.a<.42)discard;a=lin(col.rgb)*f.rgb*1.45;}
  else a=lin(tx>.5?texture2D(s,uv).rgb*te:col.rgb);
  if(g>8.5&&g<9.5)a*=.74;if(g>13.5&&g<14.5){float q=dot(a,vec3(.3,.6,.1));a=mix(a,q*vec3(.80,1.19,.44),.55);}
@@ -120,6 +120,8 @@ const TOUS = D.o, zoneDe = (() => { const Z = D.zo.map(z => ({ ...z, x0: Math.mi
 TOUS.forEach((o, i) => o.i = i);
 // volumes de la visite (plafonds, retombées, rive haute) : mis à part, dessinés seulement en visite
 const HAUTS = D.o.filter(o => o.ht); D.o = D.o.filter(o => !o.ht);
+// dressing (marque po) : pièces mises à part, 1 = visibles fermé (portes, tiroirs rentrés), 2 = visibles ouvert (tiroirs tirés)
+const PORTES = D.o.filter(o => o.po == 1), SORTIS = D.o.filter(o => o.po == 2); D.o = D.o.filter(o => !o.po); let dressOuvert = false;
 
 // ---- maillages pour la carte graphique : 44 octets par sommet, triangles rangés par pièce pour les reflets ----
 // position (3 réels), normale (3 x 16 bits), couleur et rugosité, grain ou image (2 réels), place dans l'image de
@@ -191,11 +193,14 @@ function raccords(o, a, b) { const mm = p => [(p[0] + CX) * 1000, (p[1] + CY) * 
 let traitsPlan = null;
 function traits() {
   if (traitsPlan) return traitsPlan;
-  for (const o of D.o.filter(o => o.f)) { const b = []; for (let i = 0; i < o.p.length; i += 2) b.push([o.p[i], o.p[i + 1]]); const X = b.map(p => p[0]), Y = b.map(p => p[1]), s = { b, f: o.f, c: o.c, z0: o.z[0], z1: o.z[o.z.length - 1] }; o.s = s;
+  for (const o of [...D.o, ...PORTES, ...SORTIS].filter(o => o.f)) { const b = []; for (let i = 0; i < o.p.length; i += 2) b.push([o.p[i], o.p[i + 1]]); const X = b.map(p => p[0]), Y = b.map(p => p[1]), s = { b, f: o.f, c: o.c, z0: o.z[0], z1: o.z[o.z.length - 1] }; o.s = s;
     for (let i = Math.floor((Math.min(...X) - 60) / CASE); i <= (Math.max(...X) + 60) / CASE; i++) for (let j = Math.floor((Math.min(...Y) - 60) / CASE); j <= (Math.max(...Y) + 60) / CASE; j++) { const k = i + "," + j; (grille.get(k) || grille.set(k, []).get(k)).push(s); } }
-  const e = []; for (const o of D.o) { if (o.m || o.lu || o.x !== undefined && D.x[o.x].mur) continue; const c = o.c.map(x => x * .52);
+  traitsPlan = aretes(D.o); traitsPlan.etats = [aretes(PORTES), aretes(SORTIS)]; return traitsPlan;
+}
+function aretes(L) {
+  const e = []; for (const o of L) { if (o.m || o.lu || o.x !== undefined && D.x[o.x].mur) continue; const c = o.c.map(x => x * .52);
     for (let i = 0; i < o.t.length; i += 9) { const q = [0, 3, 6].map(j => [o.t[i + j] / 1000 - CX, o.t[i + j + 1] / 1000 - CY, o.t[i + j + 2] / 1000]); for (let s = 0; s < 3; s++) { const a = q[s], b = q[(s + 1) % 3], d = b.map((x, k) => x - a[k]); if (Math.hypot(...d) > 1e-4 && Math.hypot(d[0], d[1]) > 1e-4 && !diag(o, a, b)) for (const [g, h] of o.f ? raccords(o, a, b) : [[a, b]]) e.push(...g, ...c, ...h, ...c); } } o.E = null; }
-  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(e), gl.STATIC_DRAW); return traitsPlan = { b, n: e.length / 6 };
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(e), gl.STATIC_DRAW); return { b, n: e.length / 6 };
 }
 
 // ---- préparation : les images de lumière d'abord, puis les maillages ----
@@ -212,11 +217,11 @@ async function preparer() {
     }
   } catch (e) { console.warn("lumière indisponible", e); D.lm = null; }
   const uni = o => !o.v && !o.mr && o.x === undefined && !o.lu && !o.e;
-  const m = { solide: mesh(D.o.filter(uni)), hauts: mesh(HAUTS.filter(o => o.x === undefined)), vitres: mesh(D.o.filter(o => o.v)), lampes: mesh(D.o.filter(o => o.lu && !o.e)), ampoules: mesh(D.o.filter(o => o.lu && o.e)), leds: mesh(D.o.filter(o => o.e && !o.lu)), feuilles: feuillage(), miroirs: [] };
+  const m = { solide: mesh(D.o.filter(uni)), hauts: mesh(HAUTS.filter(o => o.x === undefined)), vitres: mesh(D.o.filter(o => o.v)), lampes: mesh(D.o.filter(o => o.lu && !o.e)), ampoules: mesh(D.o.filter(o => o.lu && o.e)), leds: mesh(D.o.filter(o => o.e && !o.lu)), feuilles: feuillage(), miroirs: [], etats: [PORTES, SORTIS].map(L => ({ solide: mesh(L.filter(uni)), vitres: mesh(L.filter(o => o.v)), x: D.x.map((_, i) => mesh(L.filter(o => o.x === i))) })) };
   // miroirs plans verticaux : mr donne la normale vers la pièce ; ceux d'un même plan partagent un seul reflet
-  for (const o of D.o.filter(o => o.mr)) { const [a, b] = o.mr, h = i => a * (o.t[i] / 1000 - CX) + b * (o.t[i + 1] / 1000 - CY); let k = -1e9; for (let i = 0; i < o.t.length; i += 3) k = Math.max(k, h(i));
+  for (const o of [...D.o, ...PORTES].filter(o => o.mr)) { const [a, b] = o.mr, h = i => a * (o.t[i] / 1000 - CX) + b * (o.t[i + 1] / 1000 - CY); let k = -1e9; for (let i = 0; i < o.t.length; i += 3) k = Math.max(k, h(i));
     const t = []; for (let i = 0; i < o.t.length; i += 9) if ([0, 3, 6].every(j => h(i + j) > k - .003)) t.push(...o.t.slice(i, i + 9));
-    let g = m.miroirs.find(g => g.n[0] == a && g.n[1] == b && Math.abs(g.k - k) < .004); if (!g) m.miroirs.push(g = { n: [a, b], k, t: [], o: [], c: o.c, kk: o.k }); g.t.push(...t); g.o.push(o); }
+    let g = m.miroirs.find(g => g.n[0] == a && g.n[1] == b && Math.abs(g.k - k) < .004 && g.po == !!o.po); if (!g) m.miroirs.push(g = { n: [a, b], k, t: [], o: [], c: o.c, kk: o.k, po: !!o.po }); g.t.push(...t); g.o.push(o); }
   for (const g of m.miroirs) { g.face = mesh([{ t: g.t, c: g.c, k: g.kk, m: 1, i: -1 }]); g.tout = mesh(g.o); }
   D.x.forEach((_, i) => { sols[i].m = mesh(D.o.filter(o => o.x === i)); sols[i].h = mesh(HAUTS.filter(o => o.x === i)); });
   // sol lointain de la visite, et grande feuille claire sous la maquette
@@ -281,14 +286,14 @@ function dessiner(m, O, opt = {}) {
   gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); if (opt.plan) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1); }
   const lampes = !opt.plan && lumi;
   drap("brume", opt.haut ? 1 : 0); if (opt.haut) { go(M.terrain); go(M.hauts); }
-  go(M.solide); if (lampes) go(M.lampes);
+  go(M.solide); go(M.etats[+dressOuvert].solide); if (lampes) go(M.lampes);
   drap("emis", opt.plan ? 0 : 1); go(M.leds); if (lampes) go(M.ampoules); drap("emis", 0);
-  for (const g of M.miroirs) go(g.tout);
-  gl.activeTexture(gl.TEXTURE0); for (const g of sols) { if (g.t) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.uniform3fv(u.te, g.k); drap("tx", 1); } go(g.m); if (opt.haut) go(g.h); drap("tx", 0); }
+  for (const g of M.miroirs) if (!(g.po && dressOuvert)) go(g.tout);
+  gl.activeTexture(gl.TEXTURE0); for (const [i, g] of sols.entries()) { if (g.t) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, g.t); gl.uniform3fv(u.te, g.k); drap("tx", 1); } go(g.m); go(M.etats[+dressOuvert].x[i]); if (opt.haut) go(g.h); drap("tx", 0); }
   if (!opt.plan && !(opt.sortie && !opt.sonde && tactile)) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tFeuilles); drap("feu", 1); if (!opt.sortie && !opt.mir) gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); go(M.feuilles); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); drap("feu", 0); }
   if (opt.plan) gl.disable(gl.POLYGON_OFFSET_FILL);
   if (opt.sortie) return;
-  gl.enable(gl.BLEND); opt.plan ? gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA) : gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); drap("vitre", 1); go(M.vitres, opt.plan ? 0 : zoneDe((O[0] + CX) * 1000, (O[1] + CY) * 1000)); drap("vitre", 0); gl.depthMask(true); gl.disable(gl.BLEND);
+  gl.enable(gl.BLEND); opt.plan ? gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA) : gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); drap("vitre", 1); { const zv = opt.plan ? 0 : zoneDe((O[0] + CX) * 1000, (O[1] + CY) * 1000); go(M.vitres, zv); go(M.etats[+dressOuvert].vitres, zv); } drap("vitre", 0); gl.depthMask(true); gl.disable(gl.BLEND);
 }
 // ombre de la maquette sur le fond clair de la vue 3D
 function dessinerOmbre(m) {

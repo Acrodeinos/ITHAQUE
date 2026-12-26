@@ -7,13 +7,14 @@ module.exports = function planImprime(objets, rooms) {
   const tous = pieces.flatMap(r => r.contour), X = tous.map(p => p[0]), Y = tous.map(p => p[1]);
   const cadre = [Math.min(...X) - 400, Math.min(...Y) - 300, Math.max(...X) + 130, Math.max(...Y) + 330].map(Math.round);
   const MURS = ["cloison", "façade", "séparatif", "gaine placo", "mur", "écran terrasse", "poteau EP", "façade garage", "refend garage", "poteau garage", "escalier"];
-  const HORS = ["peinture", "appareillage", "seuil", "pièce", "dalle", "jardin", "pelouse", "berge", "herbacée", "massif", "bosquet", "haie", "cours d'eau", "marquage", "carrelage mural"];
+  const HORS = ["vêtement", "peinture", "appareillage", "seuil", "pièce", "dalle", "jardin", "pelouse", "berge", "herbacée", "massif", "bosquet", "haie", "cours d'eau", "marquage", "carrelage mural"];
   const dedans = o => o.base.some(([x, y]) => x > cadre[0] && x < cadre[2] && y > cadre[1] && y < cadre[3]);
   // style : 0 = meuble ou équipement, 1 = mur, 2 = fenêtre ; les meubles sont empilés du plus bas au plus haut
   const formes = objets
     .filter(o => o.balise != "Cuisine réseaux" && !HORS.includes(o.type) && dedans(o))
-    .filter(o => MURS.includes(o.type) || o.type == "fenêtre" || o.z0 < 1500 || o.nom == "Dressing - bandeau et dessus")
-    .map(o => ({ s: MURS.includes(o.type) ? 1 : o.type == "fenêtre" ? 2 : 0, z: o.z1, p: o.base.flat().map(Math.round) }))
+    // le dressing est dessiné par son emprise (portée par le rail haut), sans le détail de l'aménagement
+    .filter(o => o.type == "dressing" ? o.emprise : MURS.includes(o.type) || o.type == "fenêtre" || o.z0 < 1500)
+    .map(o => ({ s: MURS.includes(o.type) ? 1 : o.type == "fenêtre" ? 2 : 0, z: o.z1, p: (o.emprise || o.base).flat().map(Math.round) }))
     .sort((a, b) => [0, 2, 1].indexOf(a.s) - [0, 2, 1].indexOf(b.s) || a.z - b.z)
     .map(o => [o.s, o.p]);
   const centre = c => {

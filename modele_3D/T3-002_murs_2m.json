@@ -9,7 +9,6 @@
   },
   "cuisine": {
    "fichier": "2026-05-22 - PLAN TECHNIQUE CUISINE.pdf",
-   "reference": "26HV26125",
    "elements": [
     {
      "id": "K001",
@@ -2965,6 +2964,29 @@
    "hauteur": 2500
   },
   {
+   "id": "M29",
+   "type": "gaine placo",
+   "contour": [
+    [
+     13842.4,
+     8956.1
+    ],
+    [
+     13672.5,
+     9477.4
+    ],
+    [
+     13324.4,
+     9363.6
+    ],
+    [
+     13493.8,
+     8842.4
+    ]
+   ],
+   "hauteur": 2000
+  },
+  {
    "id": "M30",
    "type": "gaine placo",
    "contour": [
@@ -3329,16 +3351,24 @@
      7818.4
     ],
     [
-     13842.4,
-     8956.1
+     13493.8,
+     8842.4
+    ],
+    [
+     13324.4,
+     9363.6
+    ],
+    [
+     13672.5,
+     9477.4
     ],
     [
      12350.8,
      13533.4
     ]
    ],
-   "surface_lue_m2": 18.91,
-   "surface_modele_m2": 18.89,
+   "surface_lue_m2": 18.71,
+   "surface_modele_m2": 18.69,
    "revetement": "parquet Solorovere Loft"
   },
   {
@@ -3935,8 +3965,80 @@
    "h": 2000,
    "o": [
     8615.6,
-    11913.4
+    11813.4
    ]
+  },
+  "contreplaqué": {
+   "f": "textures/contreplaque.jpg",
+   "w": 1220,
+   "h": 2440,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0,
+    1
+   ]
+  },
+  "contreplaqué à plat": {
+   "f": "textures/contreplaque.jpg",
+   "w": 1220,
+   "h": 2440,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0,
+    1
+   ],
+   "s": 1
+  },
+  "contreplaqué fond": {
+   "f": "textures/contreplaque.jpg",
+   "w": 1220,
+   "h": 2440,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0,
+    1
+   ],
+   "teinte": [
+    0.93,
+    0.9,
+    0.86
+   ]
+  },
+  "chant contreplaqué": {
+   "f": "textures/chant_contreplaque.jpg",
+   "w": 19,
+   "h": 76,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0,
+    1
+   ]
+  },
+  "chant contreplaqué couché": {
+   "f": "textures/chant_contreplaque.jpg",
+   "w": 19,
+   "h": 76,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0,
+    1
+   ],
+   "s": 1
   },
   "gazon": {
    "f": "textures/gazon.jpg",
@@ -3969,6 +4071,61 @@
     24407.8,
     16835.4
    ]
+  },
+  "noyer dressing": {
+   "f": "textures/noyer_dressing.jpg",
+   "w": 600,
+   "h": 1200,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0.950960034202278,
+    0.30931377814446265
+   ]
+  },
+  "noyer dressing à plat": {
+   "f": "textures/noyer_dressing.jpg",
+   "w": 600,
+   "h": 1200,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0.950960034202278,
+    0.30931377814446265
+   ],
+   "s": 1
+  },
+  "noyer dressing façade": {
+   "f": "textures/noyer_dressing.jpg",
+   "w": 600,
+   "h": 1200,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "r": [
+    0.950960034202278,
+    0.30931377814446265
+   ],
+   "s": 1,
+   "teinte": [
+    0.96,
+    0.95,
+    0.94
+   ]
+  },
+  "coffre façade": {
+   "f": "textures/coffre_facade.jpg",
+   "w": 418.4,
+   "h": 670,
+   "mur": true,
+   "x": 0,
+   "y": 0,
+   "z": 676
   }
  },
  "cours_eau": {

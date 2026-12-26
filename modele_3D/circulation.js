@@ -24,13 +24,13 @@ module.exports = function circulation(objets, rooms) {
     for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) if (a * a + b * b <= 10 && i + a >= 0 && i + a < nx && j + b >= 0 && j + b < ny) permis[(j + b) * nx + i + a] = 1;
 
   // obstacles : tout volume entre 10 cm et 1,20 m du sol
-  const HORS = ["porte de garage", "porte", "portillon", "marquage", "seuil", "pièce", "peinture", "appareillage", "herbacée", "massif"];
+  const HORS = ["porte de garage", "porte", "portillon", "marquage", "seuil", "pièce", "peinture", "appareillage", "herbacée", "massif", "vêtement"];
   const obstacle = new Uint8Array(N);
   for (const o of objets) {
-    // le dressing est creux dans la maquette : son bandeau haut donne l'emprise du meuble fermé
-    const meubleFerme = o.nom == "Dressing - bandeau et dessus";
+    // le dressing est ouvert entre ses montants : son rail haut porte l'emprise du meuble fermé
+    const meubleFerme = !!o.emprise; if (o.po == 2) continue;                // tiroirs tirés : dessinés seulement dressing ouvert
     if (!meubleFerme && (o.balise == "Cuisine réseaux" || !(o.z1 > 100 && o.z0 < 1200) || HORS.includes(o.type))) continue;
-    remplir(obstacle, o.base);
+    remplir(obstacle, o.emprise || o.base);
     const X = o.base.map(p => p[0]), Y = o.base.map(p => p[1]);
     // les volumes très minces (vitrages, parois) passeraient entre les centres des cases : on suit leur contour
     let aire = 0, tour = 0;

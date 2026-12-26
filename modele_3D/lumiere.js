@@ -204,6 +204,9 @@ async function principal() {
   // les communs et garages reçoivent le ciel par le haut (maquette ouverte) : leurs plafonds n'arrêtent pas les rayons ; de
   // même les plafonniers de la terrasse, fixés sous un débord que la maquette ne montre pas, ne font pas d'ombre
   for (const o of O) { const x = o.t.reduce((s, v, i) => i % 3 == 0 ? s + v : s, 0) / (o.t.length / 3), y = o.t.reduce((s, v, i) => i % 3 == 1 ? s + v : s, 0) / (o.t.length / 3), z = Math.min(...o.t.slice(0, 3).map((_, i) => o.t[3 * i + 2])); const N = o.q ? o.F[0].N : [0, 0, 0]; if (o.ht && !(o.q && o.z[1] > 2500) && zone(x + N[0] * 40, y + N[1] * 40) == 6 || o.lu && z > 1900 && !zone(x, y)) sousCiel.add(o); }
+  // dressing (marque po) : l'aménagement est éclairé comme ouvert ; les portes et les tiroirs rentrés (1), que la page masque
+  // alors, n'arrêtent pas les rayons
+  for (const o of O) if (o.po == 1) sousCiel.add(o);
   for (const o of O) if (!sousCiel.has(o)) for (let i = 0; i < o.t.length; i += 9) { for (let k = 0; k < 9; k += 3) soup.push(o.t[i + k] / 1000 - CX, o.t[i + k + 1] / 1000 - CY, o.t[i + k + 2] / 1000); ti.push(o.i); ou.push(i / 9); }
   const nt = ti.length, arbre = construire(soup, nt), partage = (T, n) => new T(new SharedArrayBuffer(n * T.BYTES_PER_ELEMENT));
   NB = partage(Float32Array, arbre.nb.length); NB.set(arbre.nb); NI = partage(Int32Array, arbre.ni.length); NI.set(arbre.ni); TV = partage(Float64Array, nt * 9); TI = partage(Int32Array, nt); RACINE = arbre.racine;
@@ -221,7 +224,7 @@ async function principal() {
   let caches = 0, coupes = 0;
   for (const o of O) if (o.F) for (const [fi, f] of o.F.entries()) {
     const c = { o, f, fi, n: 0 }; plaques.push(c); f.c = c;
-    if (f.N[2] > 0 && f.O[2] >= 1990 && !o.ht) { c.coupe = 1; coupes++; continue; }     // dessus des murs coupés : teinte de coupe
+    if (f.N[2] > 0 && f.O[2] >= 1990 && !o.ht && !o.cl) { c.coupe = 1; coupes++; continue; }     // dessus des murs coupés : teinte de coupe
     if (o.ht && f.N[2] == 0 && f.O[2] == 2000 && false) continue;
     const p3 = (u, v) => [0, 1, 2].map(k => f.O[k] + f.U[k] * u + f.V[k] * v), na = Math.min(14, 2 + Math.ceil(f.w / 160)), nb = Math.min(14, 2 + Math.ceil(f.h / 160)), zs = new Set(); let vus = 0;
     for (let i = 0; i < na; i++) for (let j = 0; j < nb; j++) { const u = f.w * (i + .5) / na, v = f.h * (j + .5) / nb; if (f.P.length > 4 && !GEO.dans(f.P, u, v)) continue; const p = p3(u, v); if (visible(...p, f.N)) { vus++; zs.add(zone(p[0] + f.N[0] * 40, p[1] + f.N[1] * 40)); } }
@@ -229,6 +232,7 @@ async function principal() {
     if (!vus) { caches++; continue; }
     const g = genre(o.k), ext = D.g[o.k][0] == GENRES.indexOf("gazon") ? 70 : g == "eau" ? 260 : g == "terre" ? 130 : f.w * f.h > 3e6 ? 45 : 26;
     let t = Math.min(...[...zs].map(z => z ? FIN[z] : ext)); if (f.N[2] > 0 && f.w * f.h > 5e5 && [...zs].every(z => z && z < 6)) t = 15; if (o.q && f.O[2] >= 1990) t = Math.max(t, zs.has(0) ? 200 : 40);
+    if (o.cl) t = Math.min(t, o.cl);                     // finesse demandée par l'objet (casier du garage)
     c.nx = Math.min(1200, f.w < t * .6 ? 1 : Math.round(f.w / t) + 1); c.ny = Math.min(1200, f.h < t * .6 ? 1 : Math.round(f.h / t) + 1);
   }
   const lim = [0, 1].map(k => { let a = 1e9, b = -1e9; for (let i = k; i < soup.length; i += 3) { a = Math.min(a, soup[i]); b = Math.max(b, soup[i]); } return [a * 1000 + [CX, CY][k] * 1000 - 9000, b * 1000 + [CX, CY][k] * 1000 + 9000]; });

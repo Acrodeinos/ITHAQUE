@@ -51,14 +51,23 @@ const GEO = (() => {
     }
     return u;
   };
+  // bois des meubles : image à l'échelle, projetée selon la face dans l'axe du meuble (X.r) ; fil vertical, ou dans la longueur (X.s).
+  // Chaque face plane prend l'image à un autre endroit, comme des panneaux débités l'un après l'autre ; d la cale sur une cote (chants)
+  function bois(f, X, d, libre) {
+    const [a, b] = X.r, R = f.map(p => [p[0] * a + p[1] * b, p[1] * a - p[0] * b, p[2]]), u = R[1].map((v, k) => v - R[0][k]), w = R[2].map((v, k) => v - R[0][k]);
+    const N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]].map(Math.abs), k = N[2] >= N[0] && N[2] >= N[1] ? 2 : N[1] >= N[0] ? 1 : 0;
+    const [h, v] = k == 2 ? [0, 1] : k == 1 ? [0, 2] : [1, 2], c = libre || d !== undefined ? 0 : Math.round(R[0][k]) * .0613 % 1;
+    return R.flatMap(p => { const [x, y] = X.s ? [p[v], p[h]] : [p[h], p[v]]; return [(x - (d || 0)) / X.w + c, -y / X.h + c * .37]; });
+  }
   function reconstruire(D) {
     for (const o of D.o) {
       o.k = o.c; o.c = D.m[o.c];
       const X = o.x === undefined ? null : D.x[o.x];
       if (o.m) {                                                   // maillage : sommets partagés
-        const v = entiers(o.m.v), s = o.m.s || 10; o.t = [];
-        for (const k of entiers(o.m.i)) o.t.push(o.m.g[0] + s * v[3 * k], o.m.g[1] + s * v[3 * k + 1], s * v[3 * k + 2]);
-        if (o.b) o.b = o.p; o.l = !!o.m.s; if (X) o.u = uvBoite(o.t, X);
+        const v = entiers(o.m.v), s = o.m.s || 10; o.t = []; let haut = 0;
+        for (let k = 3; k < v.length; k++) v[k] = v[k] + v[k - 3] & 4095;                              // notés par différences
+        for (const e of entiers(o.m.i)) { const k = haut - e; if (!e) haut++; o.t.push(o.m.g[0] + s * v[3 * k], o.m.g[1] + s * v[3 * k + 1], s * v[3 * k + 2]); }
+        if (o.b) o.b = o.p; o.l = !!o.m.s; if (X) o.u = X.r ? Array.from({ length: o.t.length / 9 }, (_, i) => bois([0, 3, 6].map(j => o.t.slice(9 * i + j, 9 * i + j + 3)), X, o.d, 1)).flat() : uvBoite(o.t, X);
         continue;
       }
       const tri = []; o.F = [];
@@ -80,6 +89,7 @@ const GEO = (() => {
       }
       o.t = tri.flat(2).map(Math.round); if (o.b) o.b = o.p;
       if (X) o.u = tri.flatMap(f => {
+        if (X.r) return bois(f, X, o.d);
         const e = k => Math.max(f[0][k], f[1][k], f[2][k]) - Math.min(f[0][k], f[1][k], f[2][k]), en_y = X.mur && e(1) > e(0);
         return f.flatMap(p => X.mur ? [(en_y ? p[1] - (o.d ?? X.y) : p[0] - (o.d ?? X.x)) / X.w, -(p[2] - X.z) / X.h] : [(p[0] - X.o[0]) / X.w, (p[1] - X.o[1]) / X.h]);
       });
@@ -136,6 +146,6 @@ const GEO = (() => {
     }
     return R;
   }
-  return { decoupe, entiers, code, dans, reconstruire, reperer, sommets, feuillages };
+  return { decoupe, entiers, code, dans, bois, reconstruire, reperer, sommets, feuillages };
 })();
 if (typeof module != "undefined") module.exports = GEO;

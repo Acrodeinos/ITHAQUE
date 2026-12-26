@@ -41,5 +41,31 @@ function fuseau(a, b, profil, seg = 12) {
   return tri;
 }
 
+// volume fermé tendu entre des anneaux successifs de même nombre de points (points en 3D, repère quelconque) ;
+// bouts fermés en éventail autour de leur centre, ou anneaux bouclés (ferme) pour un tore
+function anneaux(R, ferme = false) {
+  const tri = [], h = R.length - 1, m = R[0].length, c = r => [0, 1, 2].map(i => r.reduce((t, p) => t + p[i], 0) / m);
+  for (let i = 0; i < (ferme ? R.length : h); i++) {
+    const A = R[i], B = R[(i + 1) % R.length];
+    for (let k = 0; k < m; k++) { const j = (k + 1) % m; tri.push([A[k], A[j], B[j]], [A[k], B[j], B[k]]); }
+  }
+  if (!ferme) { const b = c(R[0]), e = c(R[h]); for (let k = 0; k < m; k++) { const j = (k + 1) % m; tri.push([b, R[0][j], R[0][k]], [e, R[h][k], R[h][j]]); } }
+  return tri;
+}
+// section ronde ou ovale (demi-axes p et q), en n points
+const cercle = (p, n = 8, q = p) => [...Array(n)].map((_, k) => { const t = 2 * Math.PI * k / n; return [p * Math.cos(t), q * Math.sin(t)]; });
+// section de profil balayée le long d'un chemin 3D : repère transporté d'un point au suivant, ou tenu par la direction
+// "haut" ; ech : facteurs d'échelle [p, q] de la section en chaque point du chemin
+function gaine(chemin, section, { ferme = false, haut = null, ech = null } = {}) {
+  const n = chemin.length, sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const uni = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, vec = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const T = chemin.map((p, i) => uni(ferme ? sub(chemin[(i + 1) % n], chemin[(i - 1 + n) % n]) : sub(chemin[Math.min(n - 1, i + 1)], chemin[Math.max(0, i - 1)])));
+  let N = haut || (Math.abs(T[0][2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+  const R = chemin.map((p, i) => {
+    N = uni(sub(haut || N, T[i].map(v => v * dot(haut || N, T[i])))); const B = vec(T[i], N), [sp, sq] = ech ? ech[i] : [1, 1];
+    return section.map(([a, b]) => p.map((v, k) => v + N[k] * a * sp + B[k] * b * sq));
+  });
+  return anneaux(R, ferme);
+}
 
-module.exports = { galbe, fuseau };
+module.exports = { galbe, fuseau, anneaux, cercle, gaine };

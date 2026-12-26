@@ -1,4 +1,4 @@
-// Cuisine Schmidt, plan technique du 22/05/2026 (n° 26HV26125). Cotes en millimètres.
+// Cuisine Schmidt, plan technique du 22/05/2026. Cotes en millimètres.
 // Repère cuisiniste : "angle de référence A" = angle Mur 2 / Mur 3.
 //   u = distance au Mur 3, le long du Mur 2 (mur sud du séjour, vers l'est)
 //   v = distance au Mur 2, le long du Mur 3 (mur ouest du séjour, vers le nord)
