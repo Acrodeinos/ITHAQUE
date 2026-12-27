@@ -517,8 +517,8 @@ console.log("Triangles du modèle :",objets.reduce((t,o)=>t+o.tri.length,0));
  console.log("Table terrasse :",m(Math.max(...a)-Math.min(...a)),"x",m(Math.max(...b)-Math.min(...b)),"m | côté façade",m(Math.min(...b)),"| côté jardin",m(largeur-Math.max(...b)),"| jusqu'à la porte-fenêtre chambre 1",m(pa-Math.max(...a)))}
 {const poly=pre=>objets.filter(o=>o.id.startsWith(pre)&&o.z1>200),dist=(A,B)=>{let d=1e9;for(const[P,Q]of[[A,B],[B,A]])for(const p of P)Q.forEach((a,i)=>{const b=Q[(i+1)%Q.length],ex=b[0]-a[0],ey=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*ex+(p[1]-a[1])*ey)/(ex*ex+ey*ey||1)));d=Math.min(d,Math.hypot(p[0]-a[0]-t*ex,p[1]-a[1]-t*ey))});return d};
  const mini=(A,B)=>(Math.min(...A.flatMap(a=>B.map(b=>dist(a.base,b.base))))/1000).toFixed(2);
- const tab=poly("TAB1"),ch=[1,2,3,4].map(i=>poly("CH"+i+"_")),murs_=objets.filter(o=>o.balise=="Murs"||o.balise=="Ouvertures"&&o.z0<700),ilot=objets.filter(o=>/Îlot/.test(o.nom||"")),bas=objets.filter(o=>/Meuble bas|Plan de travail/.test(o.nom||"")),sofas=objets.filter(o=>/^S[AB]/.test(o.id));
- console.log("Table : diamètre 1,30 m | façade",mini(tab,murs_),"| îlot",mini(tab,ilot),"| meubles bas",mini(tab,bas),"| canapés",mini(tab,sofas));
+ const tab=poly("TAB1"),ch=[1,2,3,4,5,6].map(i=>poly("CH"+i+"_")),murs_=objets.filter(o=>o.balise=="Murs"||o.balise=="Ouvertures"&&o.z0<700),ilot=objets.filter(o=>/Îlot/.test(o.nom||"")),bas=objets.filter(o=>/Meuble bas|Plan de travail/.test(o.nom||"")),sofas=objets.filter(o=>/^S[AB]/.test(o.id));
+ console.log("Table ovale 1,80 x 1,00 m | façade",mini(tab,murs_),"| îlot",mini(tab,ilot),"| meubles bas",mini(tab,bas),"| canapés",mini(tab,sofas));
  console.log("Chaises : façade",mini(ch.flat(),murs_),"| îlot",mini(ch.flat(),ilot),"| canapés",mini(ch.flat(),sofas));}
 console.log("Canapé Orion :",ORION.largeur/1000,"x",ORION.profondeur/1000,"m | jusqu’à la porte",((278.6-ORION.est)*K/1000).toFixed(2),"m | devant, jusqu’à la fenêtre",((645.2-ORION.face)*K/1000).toFixed(2),"m");
 {// canapés : encombrement réel et dégagements

@@ -66,7 +66,7 @@ module.exports = function cuisine() {
       else box(nom + " - poignée", "inox", 620, 635, v0 + 150, v1 - 150, z1 - 50, z1 - 35);
     }
   };
-  colonne("Colonne rangement et cave à vin", 720, 1317, [[100, 820, "electro"], [824, 1110, "taupe"], [1114, 2180, "taupe", "n"]]);
+  colonne("Colonne rangement et cave à vin", 720, 1317, [[100, 820, "electro"], [824, 2180, "taupe", "n"]]);
   colonne("Colonne réfrigérateur-congélateur", 1317, 1915, [[100, 820, "taupe"], [824, 2180, "taupe", "s"]]);
   colonne("Colonne four et micro-ondes", 1915, 2512, [[100, 370, "taupe"], [374, 555, "taupe"], [559, 755, "taupe"], [763, 1359, "electro"], [1365, 1744, "electro"], [1750, 2180, "taupe"]]);
 

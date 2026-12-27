@@ -2,7 +2,7 @@
 // enveloppant en tissu bouclé, ici en gris à sa demande (la fiche consultée la montre en beige). Fiche : L 57 x H 78 x P 45 cm,
 // assise à 48 cm, accoudoirs à 70 cm. Formes reconstituées d'après les photos. Repère local : f vers le dossier, y largeur.
 module.exports = function chaises(maille, mm, K, places, table) {
-  const { C, A3, RT } = table;
+  const { C, A3 } = table;
   const droit = tri => { const o = tri[0][0], v = tri.reduce((t, f) => { const [a, b, c] = f.map(p => p.map((x, i) => x - o[i])); return t + a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]); }, 0);
     return v < 0 ? tri.map(([a, b, c]) => [a, c, b]) : tri; };
   const tube = R => { const N = R[0].length, t = [];
